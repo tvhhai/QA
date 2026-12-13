@@ -2,7 +2,7 @@
 
 Project này **cố ý viết đơn giản, hơi lặp code**. Mỗi bài tự đứng một mình để bạn đọc từ trên xuống dưới mà không phải nhảy qua nhiều file. Việc "tối ưu, tổ chức lại code" (Page Object, base class, báo cáo...) để **sau khi bạn quen** — xem mục cuối.
 
-Bài 1–6 đã chạy thử: **44 test, đều đạt** (Bài 7 thêm 5 test cố ý yếu, xem bên dưới) (Java 17, Playwright 1.65.2, JUnit 6.1.3).
+Bài 1–6 đã chạy thử: **79 test, đều đạt** (Bài 7 thêm 5 test cố ý yếu, xem bên dưới) (Java 17, Playwright 1.65.2, JUnit 6.1.3).
 
 ---
 
@@ -34,10 +34,10 @@ cd C:\Users\Admin\Desktop\WorkSpace\QA\01-lam-quen
 01-lam-quen/
 ├─ pom.xml                         <- khai báo: dùng Java mấy, thư viện nào (Maven đọc file này)
 ├─ src/main/java/lamquen/
-│   ├─ KiemTraMatKhau.java         <- "code ứng dụng" để tập test (Bài 1)
+│   ├─ PasswordValidator.java       <- "code ứng dụng" để tập test (Bài 1)
 │   └─ TinhTienDonHang.java        <- code ứng dụng cho Bài 7
 └─ src/test/java/lamquen/          <- TOÀN BỘ code test của bạn
-    ├─ Bai1MatKhauTest.java
+    ├─ PasswordValidatorTest.java
     ├─ Bai2MoTrangWebTest.java
     ├─ Bai3ThemViecTest.java
     ├─ Bai4CacCaseBaoQuatTest.java
@@ -83,13 +83,13 @@ BUILD SUCCESS
 Để chạy **một bài**:
 
 ```powershell
-mvn test -Dtest=Bai1MatKhauTest
+mvn test -Dtest=PasswordValidatorTest
 ```
 
 Để chạy **đúng một test** trong bài:
 
 ```powershell
-mvn test -Dtest=Bai1MatKhauTest#dai7KyTu_thiKhongHopLe
+mvn test -Dtest=PasswordValidatorTest#length7_isRejected
 ```
 
 Để **thấy trình duyệt chạy** (cho các bài có web, rất nên làm khi mới học):
@@ -102,19 +102,19 @@ mvn test -Dtest=Bai3ThemViecTest -Dheaded=true
 
 ## Bài 1 - Test một hàm Java thuần (chưa cần trình duyệt)
 
-**File:** `src/main/java/lamquen/KiemTraMatKhau.java` (code cần test) và `src/test/java/lamquen/Bai1MatKhauTest.java` (code test).
+**File:** `src/main/java/lamquen/PasswordValidator.java`, `PasswordError.java` (các quy tắc, mỗi quy tắc một regex), `ValidationResult.java` (kết quả dạng `sealed` + `record`) là code cần test, và `src/test/java/lamquen/PasswordValidatorTest.java` (code test).
 
 **Chạy:**
 
 ```powershell
-mvn test -Dtest=Bai1MatKhauTest
+mvn test -Dtest=PasswordValidatorTest
 ```
 
 **Học được gì:**
 
 1. Một test gồm 3 bước **Chuẩn bị -> Thực hiện -> Kiểm tra** (xem test đầu tiên, có đánh số 1-2-3).
 2. `assertTrue(x)` nghĩa là "x phải đúng", `assertFalse(x)` là "x phải sai". Sai thì test đỏ.
-3. Tên test mô tả được kết quả mong đợi: `dai7KyTu_thiKhongHopLe`. Đọc tên là biết test kiểm tra gì.
+3. Tên test mô tả được kết quả mong đợi: `length7_isRejected`. Đọc tên là biết test kiểm tra gì.
 
 **Đây là chỗ để học TƯ DUY QA.** Quy tắc chỉ có 4 dòng nhưng có 10 test, chia nhóm:
 
@@ -122,12 +122,19 @@ mvn test -Dtest=Bai1MatKhauTest
 |---|---|---|
 | Luồng đúng | `Abcdef12` | Dữ liệu chuẩn thì chạy đúng không? |
 | Phá từng quy tắc | thiếu hoa / thiếu số / có khoảng trắng | Từng quy tắc có thật sự được kiểm tra? **Mỗi test chỉ phá một quy tắc** để biết chính xác quy tắc nào hỏng. |
-| Giá trị biên | 7 ký tự và 8 ký tự | Ngay sát ranh giới thì sao? Lỗi "lệch một" (`<` thay vì `<=`) hay nằm ở đây. |
-| Dữ liệu bẩn | `null`, chuỗi rỗng, 1000 ký tự, tiếng Việt | Người dùng nhập bậy thì app có sập không? |
+| Giá trị biên | 7/8 ký tự (tối thiểu) và 32/33 ký tự (tối đa) | Ngay sát ranh giới thì sao? Lỗi "lệch một" (`<` thay vì `<=`) hay nằm ở đây. |
+| Dữ liệu bẩn | `null`, chuỗi rỗng, chuỗi 1000 ký tự | Người dùng nhập bậy thì app có sập không? |
+| Mọi loại khoảng trắng | tab, xuống dòng | Yêu cầu nói "khoảng trắng", có phải chỉ là dấu cách? Chỗ mơ hồ này nên hỏi lại người viết yêu cầu. |
+| **Vị trí** ký tự | chữ hoa chỉ ở cuối, chữ số chỉ ở đầu | Có lỗi nào kiểu "chỉ kiểm tra ký tự đầu/cuối" mà các test trên bỏ sót? (Có: đã kiểm chứng bằng cách làm hỏng code.) |
+| Ký tự đặc biệt | thiếu, ở đầu, ở cuối | Quy tắc mới: phải có ít nhất một ký tự đặc biệt. |
+| **Tiếng Việt và Unicode** | `Mật#Khẩu9!` dạng gộp và dạng tách, khoảng trắng không ngắt dòng, chữ `Ａ` toàn chiều rộng, emoji | Mật khẩu chỉ được dùng ASCII. Hai chuỗi nhìn giống hệt nhau vẫn có thể khác nhau về mặt lưu trữ (gộp/tách dấu): cả hai phải bị từ chối như nhau. |
+| **Phòng thủ / tấn công** | `' OR 1=1 --`, `<script>`, `${jndi:...}`, byte null, chuỗi 10 triệu ký tự | Hàm kiểm tra không được văng lỗi hay chạy chậm với dữ liệu do kẻ tấn công tạo. Lưu ý: "hợp lệ về dạng" không có nghĩa "an toàn"; phòng thủ thật nằm ở truy vấn có tham số, băm mật khẩu, không ghi log. |
+| Kiểu kết quả `record`/`sealed`, `Optional` | `check(...)` ra `Valid` hoặc `Invalid`, `firstError(...)` | Xem chú thích trong `ValidationResult.java` và `PasswordValidator.java`. |
+| Báo lỗi đúng và đủ | `validate("abc")` ra 4 mã lỗi đúng thứ tự | Không chỉ "đúng/sai" mà còn phải nói đúng LÝ DO sai. Test so sánh **mã lỗi** (`TOO_SHORT`...) chứ không so câu chữ, nên sửa câu hiển thị không làm test đỏ giả. |
 
-**Thử ngay:** mở `KiemTraMatKhau.java`, đổi `matKhau.length() < 8` thành `< 7`, chạy lại. Test `dai7KyTu_thiKhongHopLe` sẽ đỏ. Đây chính là cách test "bắt bug". Nhớ sửa lại sau khi thử.
+**Thử ngay:** mở `PasswordError.java`, đổi `MIN_LENGTH = 8` thành `7`, chạy lại. Test `length7_isRejected` sẽ đỏ. Đây chính là cách test "bắt bug". Nhớ sửa lại sau khi thử.
 
-**Bài tập:** viết thêm một test: mật khẩu `"ABCDEFG1"` (toàn chữ hoa + 1 số) phải hợp lệ.
+**Bài tập:** viết thêm một test: mật khẩu `"ABCDEFG1!"` (toàn chữ hoa + 1 số + 1 ký tự đặc biệt) phải hợp lệ.
 
 ---
 
