@@ -1,0 +1,59 @@
+// ĐÁP ÁN BÀI 7 - chỉ mở sau khi bạn đã tự làm.
+// Để dùng: đổi tên file thành Bai7DapAnTest.java và chép vào src/test/java/lamquen/
+package lamquen;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+class Bai7DapAnTest {
+
+    // R3 - giá trị biên của phí giao hàng (tính trên số tiền SAU giảm)
+    @ParameterizedTest
+    @CsvSource({"499999,529999", "500000,500000", "500001,500001"})
+    void bienMienPhiGiaoHang(int tong, int mongDoi) {
+        assertEquals(mongDoi, TinhTienDonHang.tinh(tong, null));
+    }
+
+    // R2 - biên ngưỡng áp dụng mã: 199.999 chưa giảm, 200.000 mới giảm
+    @Test
+    void bienNguongApDungMa() {
+        assertEquals(229_999, TinhTienDonHang.tinh(199_999, "GIAM10")); // 199.999 + 30.000
+        assertEquals(210_000, TinhTienDonHang.tinh(200_000, "GIAM10")); // 180.000 + 30.000
+    }
+
+    // R2 - trần giảm 100.000: đơn 2.000.000 giảm 10% = 200.000 nhưng chỉ giảm 100.000
+    @Test
+    void tranGiamToiDa() {
+        assertEquals(1_900_000, TinhTienDonHang.tinh(2_000_000, "GIAM10"));
+    }
+
+    // R2 - không phân biệt hoa/thường
+    @Test
+    void maGiamKhongPhanBietHoaThuong() {
+        assertEquals(900_000, TinhTienDonHang.tinh(1_000_000, "giam10"));
+    }
+
+    // R2 - mã sai hoặc rỗng thì không giảm
+    @Test
+    void maSaiHoacRongKhongGiam() {
+        assertEquals(1_000_000, TinhTienDonHang.tinh(1_000_000, "ABC"));
+        assertEquals(1_000_000, TinhTienDonHang.tinh(1_000_000, ""));
+    }
+
+    // R3 - phí giao hàng tính SAU giảm: 540.000 giảm 54.000 còn 486.000 (< 500.000) nên PHẢI trả phí 30.000
+    @Test
+    void phiGiaoHangTinhSauKhiGiam() {
+        assertEquals(516_000, TinhTienDonHang.tinh(540_000, "GIAM10"));
+    }
+
+    // R1 - tổng tiền không hợp lệ
+    @ParameterizedTest
+    @CsvSource({"0", "-1", "-500000"})
+    void tongTienKhongHopLe_baoLoi(int tong) {
+        assertThrows(IllegalArgumentException.class, () -> TinhTienDonHang.tinh(tong, null));
+    }
+}
