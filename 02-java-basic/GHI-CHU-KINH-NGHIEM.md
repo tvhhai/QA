@@ -54,8 +54,8 @@ Cách ngắn hơn: `result.merge(c, 1, Integer::sum)`. Cả 4 hàm nằm trong `
 
 Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPath tốt không phải "tìm được phần tử hôm nay" mà là **hôm sau dev đổi giao diện vẫn tìm được**. Hệ thống chấm bằng cách đổi giao diện 9 kiểu rồi chạy lại XPath của bạn, nên mỗi nguyên tắc dưới đây đều có một phép thử tương ứng.
 
-> **Nguồn của các nguyên tắc**
-Đa phần là quy tắc của chính khóa Coach (Study Guide, các mã XP001…XP015). Chỗ nào là quy ước riêng của khóa (không phải ai cũng theo ngoài đời) thì có ghi chú.
+> **Hai tầng quy tắc**
+**Nguyên tắc chung** (ngoài đời, mục tiêu: dev sửa giao diện thì test ít phải sửa) là phần chính của trang này. **Luật riêng của Coach** (chấm điểm ở XPath Lab) có chỗ chặt hơn, được đánh dấu "[Coach]". Khi làm bài/ thi trên Coach thì theo luật Coach; khi viết test thật thì theo nguyên tắc chung.
 
 ### Công thức nền
 
@@ -71,15 +71,17 @@ Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPa
 | lên phần tử cha | `..` hoặc `parent::*` | `//td[...]/..` |
 
 
-### Thang ưu tiên chọn neo (từ tốt nhất xuống)
+### Thang ưu tiên chọn neo (từ bền nhất xuống)
 
-1. **`@id` tĩnh** (`sidenav`, `employeeTable`, `menu_item_logout`): ổn định nhất.
-2. **Thuộc tính ngữ nghĩa**: `@name`, `@type`, `@placeholder`. Ví dụ ô Username: `//input[@name = "username"]`.
-3. **Một token class cố định** với `contains(@class, "…")`, không bao giờ dùng cả chuỗi class.
-4. **ARIA role** (`@role = "alert"`) thay cho chuỗi nhiều class dễ vỡ.
-5. **Text** của phần tử, luôn bọc `normalize-space()`.
+1. **Thuộc tính dành riêng cho test**: `data-testid`, `data-test`, `data-qa`. Dev cam kết không đổi, nên bền nhất. Nếu app chưa có thì **xin dev thêm** (rẻ hơn nhiều so với sửa test mỗi lần dev đổi giao diện). Trong lab Coach thường không có, nên bỏ qua bước này.
+2. **`@id` tĩnh** (`sidenav`, `employeeTable`, `menu_item_logout`), miễn là id không sinh tự động.
+3. **Thuộc tính ngữ nghĩa**: `@name`, `@type`, `@placeholder`, `@aria-label`, `@role`. Ví dụ ô Username: `//input[@name = "username"]`.
+4. **Một token class cố định** với `contains(@class, "…")`, không dùng cả chuỗi class; và chỉ khi class đó mang nghĩa chức năng (ví dụ `spinner`), không phải class trang trí (`mt-2`, `text-lg`).
+5. **Text hiển thị** (`normalize-space() = "Save"`): dễ đọc nhưng **vỡ khi đổi câu chữ hoặc đa ngôn ngữ**, nên đứng sau các neo trên.
 6. Với bảng/dialog: neo vào **phần tử chứa** rồi đi xuống (xem phần Scope).
 
+> **Trong Playwright thì sao?**
+Playwright ưu tiên locator theo vai trò/nhãn (`getByRole`, `getByLabel`, `getByTestId`) hơn XPath, vì chúng bám vào ý nghĩa của phần tử chứ không bám vào cấu trúc HTML. XPath dùng khi các cách đó không đủ (đi theo trục, bảng phức tạp).
 
 ### Những thứ KHÔNG nên viết (và phép thử bắt lỗi)
 
@@ -95,23 +97,35 @@ Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPa
 | gắn chặt `h5`, `span`, `div`, `p` | dev đổi `h5` thành `h4` khi chỉnh CSS | `*` khi đã có neo | M9 đổi thẻ trình bày |
 
 
-### Khi đã có neo, dùng `*` thay tên thẻ
+### Tên thẻ: nên ghi hay bỏ?
+
+Nguyên tắc chung: **ghi tên thẻ khi tên thẻ là một phần ý nghĩa của phần tử; bỏ (dùng `*`) khi nó chỉ là cách trình bày.**
+
+| Loại thẻ | Ví dụ | Nên |
+|---|---|---|
+| **Ngữ nghĩa/chức năng**: nút, link, ô nhập, bảng, landmark | `button`, `a`, `input`, `select`, `textarea`, `label`, `option`, `table`, `tr`, `td`, `th`, `nav`, `header`, `footer`, `main`, `aside` | **giữ**: dev ít khi đổi `button` thành thẻ khác, và giữ tên thẻ giúp khỏi bắt nhầm phần tử khác cùng id/text |
+| **Trình bày/khung**: chỉ để chia bố cục hoặc định kiểu chữ | `div`, `span`, `p`, `h1`–`h6` | **bỏ** khi đã có neo (id/thuộc tính/text): dev hay đổi `h5` thành `h4` hay `span` thành `div` khi chỉnh CSS |
 
 ```
-tránh:   //div[@id = "employeeTable"]
-nên:     //*[@id = "employeeTable"]
+nên:     //button[@id = "menu_item_logout"]      (button: thẻ chức năng)
+nên:     //*[@id = "employeeTable"]               (div chỉ là khung)
+tránh:   //div[@id = "employeeTable"]             (bám vào thẻ trình bày)
 ```
 
-Lý do: tên thẻ `div`/`span`/`h5`/`p` là chi tiết **trình bày**, dễ bị đổi. Đây là quy ước của khóa (XP008); nhiều team ngoài đời vẫn viết tên thẻ cho dễ đọc, nên coi đây là cách an toàn khi theo chuẩn Coach.
+**[Coach]** XP008 chấm trừ điểm nếu bạn ghi thẻ trình bày khi đã có neo; 4 nhóm thẻ ngữ nghĩa ở bảng trên được giữ.
 
-**4 nhóm thẻ được giữ tên cụ thể** vì ý nghĩa của chúng ổn định:
 
-- thẻ nghiệp vụ: `button`, `a`
-- thẻ nhập liệu: `input`, `select`, `textarea`, `label`, `option`
-- thẻ bảng: `table`, `tr`, `td`, `th`
-- thẻ ARIA landmark: `nav`, `header`, `footer`, `main`, `aside`
+### Quy tắc chung để ít phải sửa lại sau này
 
-Ví dụ hợp lệ: `//aside[@id = "sidenav"]`, `//button[@id = "menu_item_logout"]`, `//input[@name = "username"]`.
+1. **Một locator chỉ mô tả một điều: phần tử này là gì.** Đừng nhét vị trí, hình dáng, cả chuỗi bố cục vào.
+2. **Ngắn và tương đối**: neo ổn định ở gần phần tử rồi đi vài bước, tránh chuỗi dài `//div/div/ul/li/span` (đổi bố cục là vỡ cả chuỗi).
+3. **Duy nhất**: chạy thử phải ra **đúng 1 phần tử** ("1 of 1"). Ra 0 là sai, ra nhiều là dễ chọn nhầm khi trang thêm phần tử giống nhau.
+4. **Tránh thứ thay đổi theo lần chạy**: id sinh tự động, class có hậu tố số, text có thời gian/ngày/số đếm.
+5. **Tránh thứ phụ thuộc dữ liệu**: số thứ tự dòng, "ô đầu tiên". Neo bằng giá trị ổn định của dòng (mã đơn, email).
+6. **Khoanh vùng khi có nhiều bản giống nhau** (nút Save ở nhiều dialog): chọn container trước (`//*[@role = "dialog"]`), rồi tìm nút bên trong.
+7. **Tập trung một chỗ**: đặt locator vào Page Object (một class cho một trang). Dev đổi giao diện thì chỉ sửa ở một file.
+8. **Khi locator hỏng, sửa neo, đừng thêm điều kiện cho "đỡ lỗi"**: thêm `[2]` hay `and ...` chỉ che vấn đề rồi vỡ lại sau.
+9. **Trao đổi với dev**: thêm `data-testid` cho các phần tử quan trọng (nút, ô nhập, vùng kết quả) là cách giảm sửa test hiệu quả nhất.
 
 
 ### Scope: tìm đúng chỗ khi có nhiều bản trùng
