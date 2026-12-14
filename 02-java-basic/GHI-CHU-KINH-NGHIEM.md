@@ -57,6 +57,7 @@ Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPa
 > **Hai tầng quy tắc**
 **Nguyên tắc chung** (ngoài đời, mục tiêu: dev sửa giao diện thì test ít phải sửa) là phần chính của trang này. **Luật riêng của Coach** (chấm điểm ở XPath Lab) có chỗ chặt hơn, được đánh dấu "[Coach]". Khi làm bài/ thi trên Coach thì theo luật Coach; khi viết test thật thì theo nguyên tắc chung.
 
+
 ### Công thức nền
 
 | Cần | Viết | Ví dụ |
@@ -82,6 +83,7 @@ Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPa
 
 > **Trong Playwright thì sao?**
 Playwright ưu tiên locator theo vai trò/nhãn (`getByRole`, `getByLabel`, `getByTestId`) hơn XPath, vì chúng bám vào ý nghĩa của phần tử chứ không bám vào cấu trúc HTML. XPath dùng khi các cách đó không đủ (đi theo trục, bảng phức tạp).
+
 
 ### Những thứ KHÔNG nên viết (và phép thử bắt lỗi)
 
@@ -154,8 +156,70 @@ Hàng đổi thứ tự thì vẫn đúng (qua phép thử M7), vì không dùng
 
 `[1]` sau trục là chọn "cái gần nhất" theo thứ tự trục, không phải đếm vị trí trên cả trang, nên vẫn chấp nhận được khi dùng cùng trục với một neo rõ ràng.
 
-> **Mẫu `//tr[...]//button` mình suy ra từ đề, chưa chạy thử trên lab**
-Các mẫu ở phần Scope và Trục viết từ cú pháp XPath chuẩn và mô tả đề L3 ("neo vào text rồi đi lên hàng"). Khi làm bài L3–L4 thật mình sẽ chạy thử rồi bổ sung ở đây.
+> **Mẫu `//tr[...]//button` đã chạy thử: không dùng được trên lab**
+Bảng trong lab là các `<div role="row">`, không có `<tr>`. Gõ `//tr[...]` ra **0 phần tử**. Phải dùng `*[@role = "row"]`. Xem mục "Đáp án đã chạy đúng" bên dưới.
+
+
+### Đáp án đã chạy đúng trên lab (L1–L3, đều 100/100)
+
+Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải.
+
+| Bài | Đề tóm tắt | XPath |
+|---|---|---|
+| L1-04 | ô Username | `//input[@name = "username"]` |
+| L1-05 | ô Password | `//input[@name = "password"]` |
+| L1-06 | nút Login | `//button[@type = "submit"]` |
+| L1-07 | ô search ở sidebar | `//input[@placeholder = "Search"]` |
+| L1-08 | spinner | `//*[contains(@class, "spinner-container")]` |
+| L1-09 | banner lỗi | `//*[@role = "alert"]` |
+| L1-10 | dropdown user | `//*[contains(@class, "oxd-userdropdown-tab")]` |
+| L2-01 | "Forgot your password?" | `//*[normalize-space(text()) = "Forgot your password?"]` |
+| L2-02 | link trong footer | `//footer//a[normalize-space() = "OrangeHRM, Inc"]` |
+| L2-03 | breadcrumb "PIM" ở header | `//header//*[normalize-space(text()) = "PIM"]` |
+| L2-04 | menu "PIM" ở sidebar | `//*[@id = "sidenav"]//a[normalize-space() = "PIM"]` |
+| L2-05 | tab "Employee List" | `//header//a[normalize-space() = "Employee List"]` |
+| L2-06 | tiêu đề dialog | `//*[@role = "dialog"]//*[normalize-space(text()) = "Confirm Leave Assignment"]` |
+| L2-07 | nút Save trong dialog | `//*[@role = "dialog"]//button[normalize-space() = "Save"]` |
+| L2-08 | nội dung toast | `//*[contains(@class, "oxd-toast")]//*[normalize-space(text()) = "Successfully Saved"]` |
+| L2-09 | option "Admin" trong listbox | `//*[@role = "listbox"]//*[@role = "option" and normalize-space() = "Admin"]` |
+| L2-10 | ô First Name trong form | `//form//input[@name = "firstName"]` |
+| L3-01 | ô theo label "Employee Id" | `//label[normalize-space() = "Employee Id"]/parent::*/following-sibling::*//input` |
+| L3-02 | ô "Employee Name" | cùng mẫu L3-01, đổi tên label |
+| L3-03 | giá trị đang chọn của "Job Title" | `//label[normalize-space() = "Job Title"]/parent::*/following-sibling::*//*[contains(@class, "oxd-select-text-input")]` |
+| L3-04 | nút gạt "Create Login Details" | `//*[normalize-space(text()) = "Create Login Details"]/following-sibling::*//*[contains(@class, "oxd-switch-input")]` |
+| L3-05 | radio "Enabled" trong nhóm Status | `//label[normalize-space() = "Status"]/ancestor::*[contains(@class, "oxd-input-group")]//label[normalize-space() = "Enabled"]/*[contains(@class, "oxd-radio-input")]` |
+| L3-06 | textarea "Comments" | `//label[normalize-space() = "Comments"]/parent::*/following-sibling::*//textarea` |
+| L3-07 | nút Edit của dòng ID 0312 | `//*[normalize-space(text()) = "0312"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-pencil")]]` |
+| L3-08 | nút Delete của dòng fiona.grace | `//*[normalize-space(text()) = "fiona.grace"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-trash")]]` |
+| L3-09 | (Java) mọi ô của cột N | xem phần Java bên dưới |
+
+#### Mấu chốt rút ra
+
+1. **Label + trục**: ô nhập không có id/name thì neo vào `label`, đi `parent::*` rồi `following-sibling::*` rồi xuống ô. Mẫu này dùng cho cả input, textarea, dropdown.
+2. **Dòng bảng**: neo vào text của ô, rồi **`ancestor::*[@role = "row"]`**, rồi xuống nút. Phải dùng đúng trục (`ancestor::`), nếu viết kiểu `//*[@role = "row"][.//...]` thì khớp được nhưng **bị trừ còn 50/100** (luật XP010 bắt dùng trục).
+3. **Nút trong cùng một dòng giống nhau** (Edit và Delete): phân biệt bằng icon bên trong, `button[.//*[contains(@class, "bi-pencil")]]`.
+4. **Scope dialog/listbox/toast**: neo vào `@role = "dialog"`, `@role = "listbox"` hoặc class của container rồi đi xuống.
+5. **Dòng của bảng là `div role="row"`**, không phải `tr`.
+6. **Nhóm radio/checkbox**: neo vào label của nhóm, `ancestor::` lên khung nhóm (`oxd-input-group`) rồi mới đi xuống label con. Bản đầu của L3-05 (`parent::*/following-sibling::*` rồi `//label`) bị **50/100**: dài thừa (XP011) và `//` đi xuống không có khung chứa (XP009).
+
+#### Java: viết locator có tham số (L3-09, L3-10)
+
+Đề yêu cầu một phương thức Java trả về XPath, dùng `String.format` với `%s`. Ô soạn thảo là textarea, **gõ trên một dòng, không để comment**, Ctrl+Enter để kiểm tra:
+
+```java
+public static String allValuesOfSpecificColumnInTable(String columnIndex) {
+    return String.format("//*[@role = \"table\"]//*[@role = \"row\"]/*[@role = \"cell\"][%s]", columnIndex);
+}
+```
+
+Với tham số cột = `2` ra 3/3 phần tử, đúng đề. Dùng số thứ tự ở đây là ngoại lệ được phép (cột dữ liệu, "data-index"). Check khớp 3/3.
+
+### Còn dang dở (làm tiếp lần sau)
+
+- **L3-09** (Java): Check đã khớp. Bộ đếm Solved nhảy lên 29, nhiều khả năng bài này đã được nộp; vào kiểm tra lại cho chắc.
+- Còn từ **L3-10** đến L4 và 17 bài Automation Testing Practice (tổng 51 bài, đã Solved 29).
+- Cổng thi M2: **9/25** bài L3–L4 không hint. Không dùng Reveal Hint.
+
 
 ### Mẹo nhỏ
 
