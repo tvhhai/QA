@@ -1,0 +1,30 @@
+{
+  "name": "java-basic-docs",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@antv/g6": "^5.1.1",
+    "@primeuix/themes": "2.0.3",
+    "@shikijs/engine-javascript": "^4.6.1",
+    "@shikijs/langs": "^4.6.1",
+    "@shikijs/themes": "^4.6.1",
+    "@vueuse/core": "^15.1.0",
+    "markdown-it": "^15.0.3",
+    "pinia": "^4.1.0",
+    "primeicons": "7.0.0",
+    "primevue": "4.5.5",
+    "shiki": "^4.6.1",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.2"
+  }
+}
