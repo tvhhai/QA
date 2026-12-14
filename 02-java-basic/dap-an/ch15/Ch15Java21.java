@@ -67,4 +67,37 @@ public class Ch15Java21 {
                 .toList(); // tạo hết các future trước (chạy song song)
         return futures.stream().map(CompletableFuture::join).toList();
     }
+
+    /**
+     * Bài 7 (bổ sung từ Automation Coach M1 – property truyền bằng -D): đọc property "app.region"; không có thì dùng macDinh.
+     * Truyền từ dòng lệnh: mvn test -Dapp.region=apac   (hoặc java -Dapp.region=apac ...).
+     * System.getProperty(key, macDinh): có -D thì lấy giá trị đó, không có thì lấy mặc định.
+     */
+    public static String docVungHoacMacDinh(String macDinh) {
+        return System.getProperty("app.region", macDinh);
+    }
+
+    /**
+     * Bài 8 (ThreadLocal): mỗi thread có BẢN RIÊNG của giá trị — dùng giữ traceId của từng request để các request
+     * chạy song song không ghi đè lẫn nhau (biến static thường thì DÙNG CHUNG nên lẫn lộn).
+     *
+     * Quan trọng: server dùng THREAD POOL (thread được tái sử dụng), nên cuối request phải gọi clear() (remove)
+     * trong finally. Không thì request sau đọc nhầm traceId cũ và giữ rác trong bộ nhớ (memory leak).
+     * Cần làm: setTraceId -> set(id); getTraceId -> get(); clear -> remove().
+     */
+    public static class NguCanhRequest {
+        private static final ThreadLocal<String> CURRENT_TRACE_ID = new ThreadLocal<>();
+
+        public static void setTraceId(String id) {
+            CURRENT_TRACE_ID.set(id);
+        }
+
+        public static String getTraceId() {
+            return CURRENT_TRACE_ID.get();
+        }
+
+        public static void clear() {
+            CURRENT_TRACE_ID.remove();
+        }
+    }
 }

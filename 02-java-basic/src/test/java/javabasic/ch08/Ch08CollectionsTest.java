@@ -50,4 +50,33 @@ class Ch08CollectionsTest {
         assertEquals(List.of(), Ch08Collections.giaoNhau(List.of(1, 2), List.of(3, 4)));
         assertEquals(List.of(), Ch08Collections.giaoNhau(List.of(), List.of(1)));
     }
+
+    @Test
+    @DisplayName("Bai 6: viTriTuMot (indexOf, -1 khong phai 0)")
+    void bai6_viTriTuMot() {
+        List<String> headers = List.of("ID", "Name", "Dept");
+        assertEquals(1, Ch08Collections.viTriTuMot(headers, "ID"));
+        assertEquals(2, Ch08Collections.viTriTuMot(headers, "Name"));
+        assertEquals(-1, Ch08Collections.viTriTuMot(headers, "X"));
+    }
+
+    @Test
+    @DisplayName("Bai 7: inMap giu thu tu LinkedHashMap")
+    void bai7_inMap() {
+        Map<String, Object> m = new java.util.LinkedHashMap<>();
+        m.put("Step 3", "Pay");
+        m.put("Step 1", "Login");
+        m.put("Step 2", null);
+        assertEquals(List.of("Step 3=Pay", "Step 1=Login", "Step 2=null"), Ch08Collections.inMap(m));
+    }
+
+    @Test
+    @DisplayName("Bai 8: layO (map long List)")
+    void bai8_layO() {
+        Map<String, List<String>> grid = Map.of("Department", List.of("Finance", "Engineering", "QA"));
+        assertEquals("QA", Ch08Collections.layO(grid, "Department", 2));
+        assertEquals("Finance", Ch08Collections.layO(grid, "Department", 0));
+        org.junit.jupiter.api.Assertions.assertThrows(IndexOutOfBoundsException.class,
+                () -> Ch08Collections.layO(grid, "Department", 3));
+    }
 }

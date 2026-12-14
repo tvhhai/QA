@@ -71,4 +71,35 @@ class Ch15Java21Test {
         assertEquals(List.of(1, 4, 9, 16), Ch15Java21.binhPhuongSongSong(List.of(1, 2, 3, 4)));
         assertEquals(List.of(), Ch15Java21.binhPhuongSongSong(List.of()));
     }
+
+    @Test
+    @DisplayName("Bai 7: docVungHoacMacDinh (-Dapp.region)")
+    void bai7_docVung() {
+        try {
+            System.clearProperty("app.region");
+            assertEquals("us-east", Ch15Java21.docVungHoacMacDinh("us-east"));
+            System.setProperty("app.region", "apac");
+            assertEquals("apac", Ch15Java21.docVungHoacMacDinh("us-east"));
+        } finally {
+            System.clearProperty("app.region"); // tra lai nhu cu cho cac test khac
+        }
+    }
+
+    @Test
+    @DisplayName("Bai 8: ThreadLocal - moi thread mot ban rieng")
+    void bai8_threadLocal() throws Exception {
+        Ch15Java21.NguCanhRequest.setTraceId("main-1");
+        try {
+            java.util.concurrent.atomic.AtomicReference<String> thayOThreadKhac =
+                    new java.util.concurrent.atomic.AtomicReference<>("chua-chay");
+            Thread t = new Thread(() -> thayOThreadKhac.set(Ch15Java21.NguCanhRequest.getTraceId()));
+            t.start();
+            t.join();
+            org.junit.jupiter.api.Assertions.assertNull(thayOThreadKhac.get());
+            assertEquals("main-1", Ch15Java21.NguCanhRequest.getTraceId());
+        } finally {
+            Ch15Java21.NguCanhRequest.clear();
+        }
+        org.junit.jupiter.api.Assertions.assertNull(Ch15Java21.NguCanhRequest.getTraceId());
+    }
 }

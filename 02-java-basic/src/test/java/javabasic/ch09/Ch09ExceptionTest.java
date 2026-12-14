@@ -57,4 +57,31 @@ class Ch09ExceptionTest {
         assertEquals("loi", e.getMessage());
         assertEquals(List.of("mo", "dong"), log);
     }
+
+    @Test
+    @DisplayName("Bai 5: catch (Exception) khong bat Error, finally van chay")
+    void bai5_errorVsException() {
+        StringBuilder log = new StringBuilder();
+        org.junit.jupiter.api.Assertions.assertThrows(OutOfMemoryError.class, () -> Ch09Exception.chayDemoError(log));
+        org.junit.jupiter.api.Assertions.assertEquals("Cleanup;", log.toString());
+    }
+
+    @Test
+    @DisplayName("Bai 6: laChecked")
+    void bai6_laChecked() {
+        org.junit.jupiter.api.Assertions.assertTrue(Ch09Exception.laChecked(java.io.IOException.class));
+        org.junit.jupiter.api.Assertions.assertTrue(Ch09Exception.laChecked(Exception.class));
+        org.junit.jupiter.api.Assertions.assertFalse(Ch09Exception.laChecked(IllegalArgumentException.class));
+        org.junit.jupiter.api.Assertions.assertFalse(Ch09Exception.laChecked(NullPointerException.class));
+        org.junit.jupiter.api.Assertions.assertFalse(Ch09Exception.laChecked(OutOfMemoryError.class));
+    }
+
+    @Test
+    @DisplayName("Bai 7: kiemTraTatCa gom het loi roi moi nem")
+    void bai7_kiemTraTatCa() {
+        org.junit.jupiter.api.Assertions.assertDoesNotThrow(() -> Ch09Exception.kiemTraTatCa(List.of("a", "b")));
+        IllegalArgumentException ex = org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> Ch09Exception.kiemTraTatCa(java.util.Arrays.asList("a", "", null)));
+        org.junit.jupiter.api.Assertions.assertEquals("1: empty\n2: empty", ex.getMessage());
+    }
 }

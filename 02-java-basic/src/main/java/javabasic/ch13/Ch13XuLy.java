@@ -2,6 +2,8 @@ package javabasic.ch13;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 /**
  * CHƯƠNG 13 – Regex, text block, ngày giờ (java.time), BigDecimal.
@@ -67,5 +69,27 @@ public class Ch13XuLy {
      */
     public static BigDecimal tongCoVat(List<String> gia) {
         throw new UnsupportedOperationException("TODO Bai 6");
+    }
+
+    /**
+     * Bài 7 (bổ sung từ Automation Coach M1 – LocalDate bất biến): ngayGoc cộng thêm soNgay ngày, định dạng "yyyy-MM-dd".
+     * Ví dụ: 2026-11-10 + 3 -> "2026-11-13".
+     *
+     * LocalDate BẤT BIẾN (immutable): plusDays() KHÔNG sửa object cũ mà trả về object MỚI.
+     * Gọi ngay.plusDays(3); mà không dùng/gán kết quả thì bị vứt đi, ngay vẫn như cũ.
+     */
+    public static String ngayTuongLai(LocalDate ngayGoc, int soNgay) {
+        throw new UnsupportedOperationException("TODO Bai 7");
+    }
+
+    /**
+     * Bài 8 (cộng tháng vào ngày 31): đoạn
+     *   LocalDate start = LocalDate.of(2026, 1, 31);
+     *   LocalDate next = start.plusMonths(1);
+     * Trả về chuỗi "<start> -> <next>". Tháng 2/2026 chỉ có 28 ngày nên LocalDate KHÔNG ném lỗi mà lùi về ngày
+     * cuối tháng hợp lệ; còn start không đổi vì bất biến. Kết quả mong đợi: "2026-01-31 -> 2026-02-28".
+     */
+    public static String traceCuoiThang() {
+        throw new UnsupportedOperationException("TODO Bai 8");
     }
 }

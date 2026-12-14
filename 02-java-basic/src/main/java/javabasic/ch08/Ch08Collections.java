@@ -49,4 +49,32 @@ public class Ch08Collections {
     public static List<Integer> giaoNhau(List<Integer> a, List<Integer> b) {
         throw new UnsupportedOperationException("TODO Bai 5");
     }
+
+    /**
+     * Bài 6 (bổ sung từ Automation Coach M1): vị trí 1-based của target trong headers; không có thì -1.
+     * Ví dụ: ["ID","Name","Dept"], "Name" -> 2; "X" -> -1
+     *
+     * indexOf: phần tử đầu = 0, KHÔNG có = -1. Hiển thị cho người thì +1.
+     * Bẫy: quên kiểm tra -1 thì "không tìm thấy" + 1 = 0 – nhìn như một vị trí hợp lệ. Phải check < 0 trước.
+     */
+    public static int viTriTuMot(List<String> headers, String target) {
+        throw new UnsupportedOperationException("TODO Bai 6");
+    }
+
+    /**
+     * Bài 7: chuyển map thành danh sách "key=value" THEO ĐÚNG THỨ TỰ duyệt của map; value null -> "null".
+     * Truyền LinkedHashMap thì ra đúng thứ tự put. HashMap thì KHÔNG đảm bảo thứ tự (TreeMap thì sắp theo key).
+     */
+    public static List<String> inMap(Map<String, Object> fields) {
+        throw new UnsupportedOperationException("TODO Bai 7");
+    }
+
+    /**
+     * Bài 8 (map lồng): bảng lưu theo cột: tên cột -> danh sách giá trị các dòng. Lấy giá trị ô ở cột column, dòng row (0-based).
+     * Ví dụ: Department = [Finance, Engineering, QA]; layO(grid, "Department", 2) -> "QA".
+     * row quá lớn thì IndexOutOfBoundsException (cứ để ném ra, đừng nuốt).
+     */
+    public static String layO(Map<String, List<String>> grid, String column, int row) {
+        throw new UnsupportedOperationException("TODO Bai 8");
+    }
 }

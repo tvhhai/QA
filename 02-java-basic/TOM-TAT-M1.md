@@ -1,7 +1,7 @@
 # Tóm tắt M1 – Automation Coach (đọc cái này thay vì điền từng section)
 
 10 lesson · 30 câu Q&A · 10 bài Live Coding. Mỗi lesson bên dưới có: **ý chính → bẫy hay gặp → ví dụ → code mẫu**.
-Muốn tập tay thì làm bài trong `src/main/java/coachm1/lNN/` (đáp án ở `dap-an/lNN/`).
+Muốn tập tay thì làm bài ghi "bổ sung từ Automation Coach M1" trong các chương của project này (bảng ở cuối file).
 
 ---
 
@@ -188,3 +188,20 @@ CURRENT_TRACE_ID.set(id);   CURRENT_TRACE_ID.get();   CURRENT_TRACE_ID.remove();
 Code checkpoint đã làm: `shouldRetry` (`isFlaky && attempts < 3`), `countPassed` (`"PASSED".equals(r)`), `extractDomain` (trim → substring sau `@` → lowercase), class `Credentials` (private + `this`), `SalesReport extends BaseReport` (`super("Sales")`, override `getTitle()` viết hoa), `describe` (instanceof String/Integer), `countByStatus` (LinkedHashMap + `getOrDefault`), `parsePort` (catch `NumberFormatException` → -1), `readEnvOrDefault` (`System.getProperty`, null/blank → fallback, else trim).
 
 > Mẹo khi nộp code trên Coach: để code sạch, **đừng chèn comment tiếng Việt** vào bài checkpoint, lần có comment bị chấm hụt 1/3.
+
+## Bài tập tương ứng (đã gộp vào 02-java-basic)
+
+Mỗi bài ghi "bổ sung từ Automation Coach M1" trong javadoc. Làm trong file khung của chương, chạy `mvn test -Dtest=<TênClass>Test`.
+
+| Lesson | Bài tập |
+|---|---|
+| 1 | `ch01` bài 6–7 (`==` vs `equals`, null-safe) · `ch06` bài 5 (`this`) |
+| 2 | `ch02` bài 6–8 (`&&` vs `&`, `x++ + ++x`) |
+| 3 | `ch03` bài 7–9 (break/continue, switch fall-through, guard clause) |
+| 4 | `ch04` bài 7–9 (`split("\\s+")`, `String.format`, String bất biến) · `ch05` bài 6–7 (overloading) |
+| 5 | `ch06` bài 5–6 (`this`, getter trả bản sao) |
+| 6 | `ch07` bài 6 (Template Method) |
+| 7 | `ch07` bài 7–8 (`instanceof`, `Boolean.TRUE.equals`) · `ch09` bài 7 (gom lỗi) |
+| 8 | `ch08` bài 6–8 (`indexOf`, `LinkedHashMap`, map lồng) |
+| 9 | `ch13` bài 7–8 (`LocalDate` bất biến) · `ch09` bài 5–6 (Error vs Exception, checked/unchecked) |
+| 10 | `ch15` bài 7–8 (`-D`, `ThreadLocal`) + ghi chú Maven GAV ở cuối chương 15 |

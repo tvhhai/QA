@@ -64,4 +64,24 @@ class Ch04MangChuoiTest {
         assertFalse(Ch04MangChuoi.laAnagram("abc", "abd"));
         assertFalse(Ch04MangChuoi.laAnagram("aab", "ab"));
     }
+
+    @Test
+    @DisplayName("Bai 7: hoCuoi (trim + split \\s+)")
+    void bai7_hoCuoi() {
+        assertEquals("Nguyen", Ch04MangChuoi.hoCuoi(" Minh   Van   Nguyen "));
+        assertEquals("An", Ch04MangChuoi.hoCuoi("An"));
+    }
+
+    @Test
+    @DisplayName("Bai 8: maHoaDon (String.format)")
+    void bai8_maHoaDon() {
+        assertEquals("INV-QA-0042", Ch04MangChuoi.maHoaDon("qa", 42));
+        assertEquals("INV-DEV-0007", Ch04MangChuoi.maHoaDon("Dev", 7));
+    }
+
+    @Test
+    @DisplayName("Bai 9: chuanHoaTen (String bat bien)")
+    void bai9_chuanHoaTen() {
+        assertEquals("QA LEAD", Ch04MangChuoi.chuanHoaTen("  qa lead  "));
+    }
 }

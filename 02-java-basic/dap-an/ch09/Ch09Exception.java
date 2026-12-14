@@ -45,4 +45,51 @@ public class Ch09Exception {
             log.add("dong"); // chạy trong MỌI trường hợp
         }
     }
+
+    /**
+     * Bài 5 (bổ sung từ Automation Coach M1 – Error vs Exception): Error (OutOfMemoryError...) KHÔNG phải Exception;
+     * cả hai là anh em dưới Throwable. Viết method ghi log vào StringBuilder:
+     *   try { throw new OutOfMemoryError("Heap exhausted"); }
+     *   catch (Exception e) { log.append("Caught Exception;"); }   // KHÔNG bắt được Error nên dòng này không chạy
+     *   finally { log.append("Cleanup;"); }                        // finally LUÔN chạy
+     * Error vẫn bay ra khỏi method (test dùng assertThrows(OutOfMemoryError.class, ...)); log chỉ có "Cleanup;".
+     */
+    public static void chayDemoError(StringBuilder log) {
+        try {
+            throw new OutOfMemoryError("Heap exhausted");
+        } catch (Exception e) {
+            log.append("Caught Exception;");
+        } finally {
+            log.append("Cleanup;");
+        }
+    }
+
+    /**
+     * Bài 6 (checked hay unchecked?): true nếu loại exception là CHECKED (bắt buộc throws/try-catch).
+     * Checked = con của Exception nhưng KHÔNG phải con của RuntimeException (vd IOException).
+     * Unchecked = RuntimeException và con (IllegalArgumentException, NullPointerException...), hoặc Error.
+     * Gợi ý: Exception.class.isAssignableFrom(type) và RuntimeException.class.isAssignableFrom(type).
+     */
+    public static boolean laChecked(Class<? extends Throwable> type) {
+        return Exception.class.isAssignableFrom(type) && !RuntimeException.class.isAssignableFrom(type);
+    }
+
+    /**
+     * Bài 7 (gom lỗi): kiểm tra từng phần tử của fields; phần tử null hoặc rỗng thì ghi lỗi "<chỉ số>: empty".
+     * KHÔNG ném ngay ở phần tử đầu tiên; GOM hết, SAU vòng lặp nếu có lỗi mới throw
+     * new IllegalArgumentException(String.join("\n", errors)). Người gọi thấy HẾT lỗi một lần.
+     * Ví dụ: ["a", "", null] -> ném lỗi có message "1: empty\n2: empty"
+     */
+    public static void kiemTraTatCa(List<String> fields) {
+        List<String> errors = new java.util.ArrayList<>();
+        for (int i = 0; i < fields.size(); i++) {
+            String f = fields.get(i);
+            if (f == null || f.isEmpty()) {
+                errors.add(i + ": empty");
+            }
+        }
+        if (!errors.isEmpty()) {
+            throw new IllegalArgumentException(String.join("\n", errors));
+        }
+    }
 }

@@ -64,4 +64,26 @@ class Ch02RenhNhanhTest {
         assertEquals("LE", Ch02RenhNhanh.chanLe(7));
         assertEquals("LE", Ch02RenhNhanh.chanLe(-3));
     }
+
+    @Test
+    @DisplayName("Bai 6: containsSuccess (&& short-circuit)")
+    void bai6_containsSuccess() {
+        assertFalse(Ch02RenhNhanh.containsSuccess(null));
+        assertTrue(Ch02RenhNhanh.containsSuccess("Login Success"));
+        assertFalse(Ch02RenhNhanh.containsSuccess("Failed"));
+    }
+
+    @Test
+    @DisplayName("Bai 7: & don KHONG short-circuit -> NPE voi null")
+    void bai7_containsSuccessKhongShortCircuit() {
+        assertThrows(NullPointerException.class, () -> Ch02RenhNhanh.containsSuccessKhongShortCircuit(null));
+        assertTrue(Ch02RenhNhanh.containsSuccessKhongShortCircuit("Success"));
+        assertFalse(Ch02RenhNhanh.containsSuccessKhongShortCircuit("nope"));
+    }
+
+    @Test
+    @DisplayName("Bai 8: trace x++ + ++x")
+    void bai8_traceTangTruocSau() {
+        assertEquals("7 12", Ch02RenhNhanh.traceTangTruocSau());
+    }
 }

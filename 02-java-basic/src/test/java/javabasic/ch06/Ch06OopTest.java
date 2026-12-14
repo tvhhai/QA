@@ -72,4 +72,23 @@ class Ch06OopTest {
         new DoiTuongDem();
         assertEquals(truoc + 3, DoiTuongDem.soLuongDaTao());
     }
+
+    @Test
+    @DisplayName("Bai 5: this.env = env")
+    void bai5_thisField() {
+        Ch06Oop.CauHinh h = new Ch06Oop.CauHinh();
+        assertEquals("informal", h.getEnv());
+        h.setEnvironment("staging");
+        assertEquals("staging", h.getEnv());
+    }
+
+    @Test
+    @DisplayName("Bai 6: getMembers tra ban sao (defensive copy)")
+    void bai6_defensiveCopy() {
+        Ch06Oop.DanhSachThanhVien ds = new Ch06Oop.DanhSachThanhVien();
+        ds.add("An");
+        ds.add("Binh");
+        ds.getMembers().clear();
+        assertEquals(2, ds.getMembers().size());
+    }
 }

@@ -149,4 +149,60 @@ public class Ch07DaHinh {
             return ma + ":" + ten;
         }
     }
+
+    /**
+     * Bài 6 (bổ sung từ Automation Coach M1 – Template Method): lớp cha abstract viết KHUNG chung một lần,
+     * lớp con chỉ điền chỗ khác nhau (formatRow). export(rows) trả "REPORT" rồi mỗi dòng đã format, nối bằng "\n".
+     * Ví dụ với lớp con format "- <dòng>": rows = {"a","b"} -> "REPORT\n- a\n- b".
+     * Phần chung ở cha (không lặp code), phần khác nhau ở con (abstract).
+     */
+    public abstract static class XuatBaoCao {
+        protected abstract String formatRow(String row);
+
+        public final String export(String[] rows) {
+            StringBuilder sb = new StringBuilder("REPORT");
+            for (String r : rows) {
+                sb.append('\n').append(formatRow(r));
+            }
+            return sb.toString();
+        }
+    }
+
+    /** Lớp con mẫu: định dạng "- <dòng>". (Có sẵn.) */
+    public static class XuatGachDauDong extends XuatBaoCao {
+        @Override
+        protected String formatRow(String row) {
+            return "- " + row;
+        }
+    }
+
+    /**
+     * Bài 7 (kiểu Object, instanceof): dữ liệu từ JSON/Map<String,Object> có thể là String, Integer, Boolean hoặc null.
+     * moTa(Object value): "text:" + value cho String, "number:" + value cho Integer, "unknown" cho mọi thứ khác (kể cả null).
+     * Dùng instanceof KIỂM TRA TRƯỚC rồi mới ép kiểu; ép bừa (String) 42 sẽ ném ClassCastException lúc chạy.
+     * Lưu ý: null instanceof X luôn là false.
+     */
+    public static String moTa(Object value) {
+        if (value instanceof String) {
+            return "text:" + value;
+        }
+        if (value instanceof Integer) {
+            return "number:" + value;
+        }
+        return "unknown";
+    }
+
+    /**
+     * Bài 8: định dạng một cặp key/value: value đúng là Boolean.TRUE -> "key=ENABLED"; còn lại "key=" + giá trị dạng chuỗi.
+     * ("debug", true) -> "debug=ENABLED"; ("port", 8080) -> "port=8080"; ("x", null) -> "x=null".
+     *
+     * Hai "vũ khí" an toàn: Boolean.TRUE.equals(value) (chỉ true khi đúng Boolean true; null/String đều false, không ném lỗi)
+     * và String.valueOf(value) (không bao giờ ném lỗi; null -> "null").
+     */
+    public static String formatEntry(String key, Object value) {
+        if (Boolean.TRUE.equals(value)) {
+            return key + "=ENABLED";
+        }
+        return key + "=" + String.valueOf(value);
+    }
 }

@@ -55,4 +55,18 @@ class Ch05MethodTest {
         Ch05Method.hoanVi(a, 1, 1);
         assertArrayEquals(new int[] {3, 2, 1}, a);
     }
+
+    @Test
+    @DisplayName("Bai 6: formatGia (overloading)")
+    void bai6_formatGia() {
+        assertEquals("12.50 USD", Ch05Method.formatGia(12.5));
+        assertEquals("12.50 VND", Ch05Method.formatGia(12.5, "VND"));
+        assertEquals("3.00 EUR", Ch05Method.formatGia(3, "EUR"));
+    }
+
+    @Test
+    @DisplayName("Bai 7: byte -> overload int (widening truoc boxing)")
+    void bai7_layMoTaCuaByte() {
+        assertEquals("int", Ch05Method.layMoTaCuaByte());
+    }
 }

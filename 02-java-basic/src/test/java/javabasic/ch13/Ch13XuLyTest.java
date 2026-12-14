@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import java.time.LocalDate;
 
 class Ch13XuLyTest {
 
@@ -59,5 +60,18 @@ class Ch13XuLyTest {
         assertEquals(new BigDecimal("0.33"), Ch13XuLy.tongCoVat(List.of("0.1", "0.2")));
         assertEquals(new BigDecimal("27.50"), Ch13XuLy.tongCoVat(List.of("19.99", "5.01")));
         assertEquals(new BigDecimal("0.00"), Ch13XuLy.tongCoVat(List.of()));
+    }
+
+    @Test
+    @DisplayName("Bai 7: ngayTuongLai (LocalDate bat bien)")
+    void bai7_ngayTuongLai() {
+        assertEquals("2026-11-13", Ch13XuLy.ngayTuongLai(LocalDate.of(2026, 11, 10), 3));
+        assertEquals("2027-01-01", Ch13XuLy.ngayTuongLai(LocalDate.of(2026, 12, 30), 2));
+    }
+
+    @Test
+    @DisplayName("Bai 8: cong thang vao ngay 31")
+    void bai8_traceCuoiThang() {
+        assertEquals("2026-01-31 -> 2026-02-28", Ch13XuLy.traceCuoiThang());
     }
 }
