@@ -192,7 +192,7 @@ Code checkpoint đã làm: `shouldRetry` (`isFlaky && attempts < 3`), `countPass
 
 ## Bài tập tương ứng (đã gộp vào 02-java-basic)
 
-Mỗi bài ghi "bổ sung từ Automation Coach M1" trong javadoc. Làm trong file khung của chương, chạy `mvn test -Dtest=<TênClass>Test`.
+Mỗi bài ghi "bổ sung từ Automation Coach M1" trong javadoc. Làm trong file khung của chương, chạy file `<TênClass>Chay.java` (hoặc `.\tools\chay.ps1 chNN`) để xem kết quả in ra.
 
 | Lesson | Bài tập |
 |---|---|

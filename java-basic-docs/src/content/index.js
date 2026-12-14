@@ -6,7 +6,6 @@ const rawChapters = import.meta.glob('./chapters/*.md', { query: '?raw', import:
 // File Java thật của project ../02-java-basic: web hiển thị đúng code mà bạn sẽ mở trong IDE.
 const JAVA = '../../../02-java-basic/'
 const stubFiles = import.meta.glob('../../../02-java-basic/src/main/java/javabasic/ch*/*.java', { query: '?raw', import: 'default' })
-const testFiles = import.meta.glob('../../../02-java-basic/src/test/java/javabasic/ch*/*.java', { query: '?raw', import: 'default' })
 const solutionFiles = import.meta.glob('../../../02-java-basic/dap-an/ch*/*.java', { query: '?raw', import: 'default' })
 
 const rawPages = import.meta.glob('./pages/*.md', { query: '?raw', import: 'default', eager: true })
@@ -36,7 +35,7 @@ export function getChapters() {
       exerciseCount: sections.reduce((n, s) => n + s.exercises.length, 0),
       files: {
         stub: `src/main/java/javabasic/${meta.id}/${meta.cls}.java`,
-        test: `src/test/java/javabasic/${meta.id}/${meta.cls}Test.java`,
+        chay: `src/main/java/javabasic/${meta.id}/${meta.cls}Chay.java`,
         solution: `dap-an/${meta.id}/${meta.cls}.java`,
       },
     }))
@@ -46,9 +45,9 @@ export function getChapters() {
 
 export const getChapter = (id) => getChapters().find((c) => c.id === id)
 
-/** Đọc nội dung file Java (stub | test | solution) của một chương. */
+/** Đọc nội dung file Java (stub | chay | solution) của một chương. */
 export async function loadJava(chapter, kind) {
-  const table = { stub: stubFiles, test: testFiles, solution: solutionFiles }[kind]
+  const table = { stub: stubFiles, chay: stubFiles, solution: solutionFiles }[kind]
   const rel = chapter.files[kind]
   const key = Object.keys(table).find((k) => k.endsWith('/' + rel))
   if (!key) return `// Không tìm thấy ${rel}`

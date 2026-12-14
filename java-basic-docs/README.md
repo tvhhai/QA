@@ -1,7 +1,7 @@
 # Java Basic cho QA – web tài liệu
 
 Web học Java (cơ bản + nâng cao Java 21): 15 chương, 2 trang tham khảo (Java ↔ JS/TS, Java 17 vs 21), mỗi chương chia section, có sơ đồ **AntV G6**, bài tập + gợi ý, đánh dấu / ghi chú / tiến độ (lưu trong trình duyệt), tìm kiếm, cheatsheet, dark mode.
-Bài tập thật nằm ở `../02-java-basic` — web đọc trực tiếp các file `.java` ở đó (đề, test, đáp án).
+Bài tập thật nằm ở `../02-java-basic` — web đọc trực tiếp các file `.java` ở đó (đề, file chạy thử, đáp án) và có sẵn output thật của từng ví dụ (chạy `02-java-basic/tools/lay-output.ps1` để cập nhật).
 
 ## Chạy
 

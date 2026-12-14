@@ -1,35 +1,59 @@
-# 02-java-basic – Bài tập Java basic (có test chấm tự động)
+# 02-java-basic – Bài tập Java basic (chạy code, in kết quả ra màn hình)
 
-15 chương · 108 bài tập · 110 test JUnit (chương 12–15 là phần nâng cao, cần Java 21). Mỗi chương là một file Java **khung (stub)** có sẵn đề; bạn viết code cho tới khi test chuyển **xanh**.
+15 chương · 108 bài tập (chương 12–15 là phần nâng cao, cần Java 21). Mỗi chương là một file Java **khung (stub)** có sẵn đề; bạn viết code rồi **chạy chương trình để xem kết quả in ra** — không dùng test/JUnit.
 
-Tài liệu đọc (lý thuyết, sơ đồ, gợi ý) nằm ở web `../java-basic-docs` (xem README ở đó).
+Tài liệu đọc (lý thuyết, sơ đồ, gợi ý, và **output thật của từng ví dụ**) nằm ở web `../java-basic-docs` (xem README ở đó).
 
-Các bài ghi *"bổ sung từ Automation Coach M1"* là ví dụ lấy từ khóa Automation Coach (bẫy hay gặp: `==` vs `equals`, `&&` vs `&`, `x++ + ++x`, `LocalDate` bất biến, `ThreadLocal`...). Bản tóm tắt cả 10 lesson: [TOM-TAT-M1.md](TOM-TAT-M1.md) (cũng có trang "Tóm tắt Automation Coach M1" trên web tài liệu).
+Các bài ghi *"bổ sung từ Automation Coach M1"* là ví dụ lấy từ khóa Automation Coach (bẫy hay gặp: `==` vs `equals`, `&&` vs `&`, `x++ + ++x`, `LocalDate` bất biến, `ThreadLocal`...). Bản tóm tắt cả 10 lesson: [TOM-TAT-M1.md](TOM-TAT-M1.md).
 
-## Cách làm
+## Cách làm bài tập
 
 1. Mở thư mục `02-java-basic` bằng IntelliJ / VS Code (cần **JDK 21** (khuyên dùng Eclipse Temurin, miễn phí cho doanh nghiệp) và Maven; kiểm tra bằng `java -version` và `mvn -v`).
 2. Mở file chương, ví dụ `src/main/java/javabasic/ch01/Ch01CoBan.java`.
 3. Thay các dòng `throw new UnsupportedOperationException("TODO ...")` bằng code thật.
-4. Chạy test của riêng chương đó (PowerShell, đứng ở `02-java-basic`):
+4. Chạy thử chương đó — bấm **Run** ở hàm `main` của `Ch01CoBanChay.java` trong IDE, hoặc dùng PowerShell (đứng ở `02-java-basic`):
 
 ```powershell
-mvn test -Dtest=Ch01CoBanTest
+.\tools\chay.ps1 ch01
 ```
 
-Chạy một bài: `mvn test -Dtest=Ch01CoBanTest#bai1_tinhTuoi`. Chạy tất cả: `mvn test`.
+Kết quả in ra từng dòng, ví dụ:
 
-> Ban đầu **mọi test đều đỏ** — đó là bình thường (chưa có code). Đừng sửa file trong `src/test`.
+```
+▶ Bai 1: tinhTuoi
+  ✓ Ch01CoBan.tinhTuoi(2000, 2024)  ->  24        (đúng)
+  ✗ Ch01CoBan.tinhTuoi(1990, 2024)  ->  0   (mong đợi: 34)   (chưa đúng, sửa lại)
+  … chưa làm: TODO Bai 2                            (bài còn để nguyên throw)
+=== Tổng kết: 10 đúng, 1 chưa đúng, 3 bài chưa làm ===
+```
+
+Mục tiêu: hết dòng `✗` và `… chưa làm`. Đừng sửa file `*Chay.java` (nó chỉ gọi code của bạn với dữ liệu mẫu và in kết quả).
+
+## Chạy ví dụ trong tài liệu
+
+Mỗi ví dụ trên web đều có file Java chạy được ở `src/main/java/javabasic/vidu/ViDuNN.java` (NN = số chương). Chạy:
+
+```powershell
+.\tools\chay.ps1 vidu05
+```
+
+Output in ra chính là phần "Kết quả khi chạy" dưới mỗi ví dụ trên web. Sửa ví dụ rồi chạy lại để tự thử nghiệm.
 
 ## Cấu trúc
 
 ```
 02-java-basic/
 ├─ pom.xml
-├─ src/main/java/javabasic/chXX/   <- ĐỀ BÀI: bạn viết code ở đây
-├─ src/test/java/javabasic/chXX/   <- test chấm bài (có sẵn, không sửa)
-├─ dap-an/chXX/                    <- đáp án (tự thử trước khi xem!)
-└─ tools/verify.sh                 <- kiểm tra bộ bài: stub đỏ, đáp án xanh
+├─ src/main/java/javabasic/
+│  ├─ chXX/        <- ĐỀ BÀI (ChXXTen.java: bạn viết code) + ChXXTenChay.java (chạy thử, in ✓/✗)
+│  ├─ vidu/        <- ViDuNN.java: ví dụ của từng chương, chạy là thấy output
+│  └─ chay/        <- Chay.java: hàm in kết quả dùng chung (không cần đọc)
+├─ dap-an/chXX/    <- đáp án (tự thử trước khi xem!)
+└─ tools/
+   ├─ chay.ps1        <- chạy 1 chương (ch05) hoặc 1 ví dụ (vidu05)
+   ├─ verify.ps1      <- kiểm tra bộ bài: phủ đáp án lên rồi chạy hết, phải 0 chưa đúng
+   ├─ lay-output.ps1  <- chạy mọi ViDuNN rồi cập nhật khối "Kết quả" trên web tài liệu
+   └─ chen-output.py  <- (lay-output.ps1 gọi) chèn output vào java-basic-docs
 ```
 
 | Chương | Chủ đề | Class |
@@ -52,10 +76,10 @@ Chạy một bài: `mvn test -Dtest=Ch01CoBanTest#bai1_tinhTuoi`. Chạy tất c
 
 ## Kiểm tra đáp án
 
-`bash tools/verify.sh` copy dự án ra thư mục tạm, chạy test với bản khung (phải đỏ) rồi phủ `dap-an/` lên (phải xanh 110/110). Không đụng vào bài làm của bạn.
+`.\tools\verify.ps1` copy dự án ra thư mục tạm, phủ `dap-an/` lên rồi chạy mọi `*Chay` — tất cả phải báo `0 chưa đúng, 0 bài chưa làm`. Không đụng vào bài làm của bạn.
 
 ## Lưu ý về JDK (Java 21)
 
-- Dự án đặt `maven.compiler.release` = **21**; Maven dùng JDK ở biến `JAVA_HOME`. Nếu máy có nhiều JDK (8/17/21), trỏ `JAVA_HOME` về JDK 21 trước khi chạy `mvn test`, nếu không sẽ báo lỗi `release version 21 not supported`.
+- Dự án đặt `maven.compiler.release` = **21**; Maven dùng JDK ở biến `JAVA_HOME`. Nếu máy có nhiều JDK (8/17/21), trỏ `JAVA_HOME` về JDK 21 trước khi chạy, nếu không sẽ báo lỗi `release version 21 not supported`.
 - Chương 1–11 là cú pháp Java 17 trở xuống, **chạy y nguyên trên 21**. Chương 12–15 dùng thêm Jackson (đã khai báo trong `pom.xml`) và tính năng Java 21.
 - Xem trang "Java 17 vs 21" trên web tài liệu để biết khác biệt và rủi ro khi nâng.

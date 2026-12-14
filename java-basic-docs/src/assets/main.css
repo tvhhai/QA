@@ -146,6 +146,10 @@ a { color: var(--accent); }
 /* code */
 .code-block { margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--code-bg); }
 .code-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); font: 600 11.5px var(--font-mono); color: var(--muted); letter-spacing: .02em; }
+.out-block { margin: -8px 0 16px; border: 1px solid color-mix(in srgb, #16a34a 35%, var(--line)); border-radius: 0 0 12px 12px; overflow: hidden; background: color-mix(in srgb, #16a34a 6%, var(--code-bg)); }
+.out-head { display: flex; align-items: center; gap: 7px; padding: 5px 14px; font: 600 11.5px var(--font-mono); color: #16a34a; letter-spacing: .04em; border-bottom: 1px dashed var(--line); }
+.out-head i { font-size: 10px; }
+.out-block pre { margin: 0; padding: 10px 16px; overflow-x: auto; font: 13.5px/1.6 var(--font-mono); white-space: pre; color: var(--text); }
 .code-lang { text-transform: uppercase; letter-spacing: .06em; }
 .copy-btn { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; font: 600 12px var(--font-sans); text-transform: none; letter-spacing: 0; padding: 4px 10px; border-radius: 8px; color: var(--muted); }
 .copy-btn:hover { background: var(--accent-soft); color: var(--accent); }

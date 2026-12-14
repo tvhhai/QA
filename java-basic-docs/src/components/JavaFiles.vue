@@ -29,7 +29,7 @@ function unlock() { unlocked.value = true; ensure('solution') }
   <Tabs v-model:value="tab" class="files-panel">
     <TabList>
       <Tab value="stub"><i class="pi pi-file-edit" style="margin-right:6px"></i>Đề (khung code)</Tab>
-      <Tab value="test"><i class="pi pi-check-square" style="margin-right:6px"></i>Test chấm bài</Tab>
+      <Tab value="chay"><i class="pi pi-play" style="margin-right:6px"></i>Chạy thử (in kết quả)</Tab>
       <Tab value="solution"><i class="pi pi-lock-open" style="margin-right:6px"></i>Đáp án</Tab>
     </TabList>
     <TabPanels>
@@ -37,9 +37,9 @@ function unlock() { unlocked.value = true; ensure('solution') }
         <Message severity="info" :closable="false" size="small">Mở file này trong IDE, thay các dòng <code>throw new UnsupportedOperationException</code> bằng code thật.</Message>
         <div v-html="html.stub"></div>
       </TabPanel>
-      <TabPanel value="test">
-        <Message severity="secondary" :closable="false" size="small">File test có sẵn — <b>đừng sửa</b>. Test xanh = bạn làm đúng.</Message>
-        <div v-html="html.test"></div>
+      <TabPanel value="chay">
+        <Message severity="secondary" :closable="false" size="small">File chạy thử có sẵn — <b>đừng sửa</b>. Chạy nó (hàm <code>main</code>) sẽ in <code>✓</code> / <code>✗</code> từng ví dụ để bạn tự so với kết quả mong đợi.</Message>
+        <div v-html="html.chay"></div>
       </TabPanel>
       <TabPanel value="solution">
         <div v-if="!unlocked" class="empty">
