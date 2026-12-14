@@ -1,8 +1,10 @@
 # 02-java-basic – Bài tập Java basic (có test chấm tự động)
 
-15 chương · 80 bài tập · 82 test JUnit (chương 12–15 dùng các tính năng Java 21; dự án yêu cầu JDK 25). Mỗi chương là một file Java **khung (stub)** có sẵn đề; bạn viết code cho tới khi test chuyển **xanh**.
+15 chương · 108 bài tập · 110 test JUnit (chương 12–15 dùng các tính năng Java 21; dự án yêu cầu JDK 25). Mỗi chương là một file Java **khung (stub)** có sẵn đề; bạn viết code cho tới khi test chuyển **xanh**.
 
 Tài liệu đọc (lý thuyết, sơ đồ, gợi ý) nằm ở web `../java-basic-docs` (xem README ở đó).
+
+Các bài ghi *"bổ sung từ Automation Coach M1"* là ví dụ lấy từ khóa Automation Coach (bẫy hay gặp: `==` vs `equals`, `&&` vs `&`, `x++ + ++x`, `LocalDate` bất biến, `ThreadLocal`...). Bản tóm tắt cả 10 lesson: [TOM-TAT-M1.md](TOM-TAT-M1.md) (cũng có trang "Tóm tắt Automation Coach M1" trên web tài liệu).
 
 ## Cách làm
 
@@ -50,7 +52,7 @@ Chạy một bài: `mvn test -Dtest=Ch01CoBanTest#bai1_tinhTuoi`. Chạy tất c
 
 ## Kiểm tra đáp án
 
-`bash tools/verify.sh` copy dự án ra thư mục tạm, chạy test với bản khung (phải đỏ) rồi phủ `dap-an/` lên (phải xanh 82/82). Không đụng vào bài làm của bạn.
+`bash tools/verify.sh` copy dự án ra thư mục tạm, chạy test với bản khung (phải đỏ) rồi phủ `dap-an/` lên (phải xanh 110/110). Không đụng vào bài làm của bạn.
 
 ## Lưu ý về JDK (Java 25)
 

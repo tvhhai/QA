@@ -54,4 +54,34 @@ public class Ch04MangChuoi {
     public static boolean laAnagram(String a, String b) {
         throw new UnsupportedOperationException("TODO Bai 6");
     }
+
+    /**
+     * Bài 7 (bổ sung từ Automation Coach M1): lấy HỌ CUỐI (từ cuối cùng) của họ tên, tên có thể thừa khoảng trắng.
+     * Ví dụ: " Minh   Van   Nguyen " -> "Nguyen"
+     *
+     * Gợi ý: trim() bỏ khoảng trắng 2 đầu, rồi split("\\s+") (\\s+ = một hoặc nhiều khoảng trắng).
+     * Bẫy: split(" ") (1 dấu cách) với nhiều dấu cách sẽ sinh phần tử rỗng "" làm lệch chỉ số.
+     */
+    public static String hoCuoi(String hoTen) {
+        throw new UnsupportedOperationException("TODO Bai 7");
+    }
+
+    /**
+     * Bài 8: mã hóa đơn dạng "INV-<PHONGBAN>-<số 4 chữ số>": maHoaDon("qa", 42) -> "INV-QA-0042".
+     * Gợi ý: String.format("INV-%s-%04d", ...) — %s = chuỗi, %04d = số nguyên rộng 4, đệm số 0 bên trái.
+     */
+    public static String maHoaDon(String phongBan, int soThuTu) {
+        throw new UnsupportedOperationException("TODO Bai 8");
+    }
+
+    /**
+     * Bài 9 (String bất biến): chuẩn hóa tên: bỏ khoảng trắng hai đầu và viết HOA toàn bộ.
+     * chuanHoaTen("  qa lead  ") -> "QA LEAD".
+     *
+     * Bẫy: name.trim(); name.toUpperCase();  (không gán lại) KHÔNG làm đổi name, vì String bất biến —
+     * các method này trả về String MỚI. Phải dùng kết quả trả về.
+     */
+    public static String chuanHoaTen(String ten) {
+        throw new UnsupportedOperationException("TODO Bai 9");
+    }
 }

@@ -69,4 +69,26 @@ public class Ch01CoBan {
         double rate = passed / (double) total * 100;
         System.out.println(rate);
     }
+
+    /**
+     * Bài 6 (bổ sung từ Automation Coach M1): So sánh 2 chuỗi theo CẢ HAI cách, trả về dạng "<a == b> / <a.equals(b)>".
+     * Ví dụ: a = "Admin", b = new String("Admin")  ->  "false / true"
+     *
+     * Nhớ: "==" so ĐỊA CHỈ (hai biến có trỏ cùng một object không); new String(...) luôn tạo object MỚI nên ra false.
+     * ".equals" so NỘI DUNG nên ra true. Vì vậy so chuỗi thì LUÔN dùng equals.
+     */
+    public static String soSanhChuoi(String a, String b) {
+        throw new UnsupportedOperationException("TODO Bai 6");
+    }
+
+    /**
+     * Bài 7 (bổ sung từ Automation Coach M1): true nếu text (bỏ khoảng trắng 2 đầu) bằng "Active", KHÔNG phân biệt hoa thường.
+     * text = null thì trả false, KHÔNG được ném NullPointerException.
+     * Ví dụ: " Active " -> true; "active" -> true; null -> false; "Inactive" -> false
+     *
+     * Gợi ý: gọi equals trên chuỗi cố định ("Active".equalsIgnoreCase(x)) hoặc kiểm tra null trước rồi mới trim().
+     */
+    public static boolean isStatusActive(String text) {
+        throw new UnsupportedOperationException("TODO Bai 7");
+    }
 }

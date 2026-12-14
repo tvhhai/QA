@@ -46,4 +46,34 @@ public class Ch02RenhNhanh {
     public static String chanLe(int n) {
         throw new UnsupportedOperationException("TODO Bai 5");
     }
+
+    /**
+     * Bài 6 (bổ sung từ Automation Coach M1 – short-circuit): true nếu text KHÁC null VÀ chứa "Success". text = null thì trả false.
+     * Dùng && (hai dấu): vế trái sai thì vế phải KHÔNG chạy, nên text.contains(...) không bao giờ gọi trên null.
+     */
+    public static boolean containsSuccess(String text) {
+        throw new UnsupportedOperationException("TODO Bai 6");
+    }
+
+    /**
+     * Bài 7 (bẫy & đơn): viết y hệt bài 6 nhưng dùng toán tử & (MỘT dấu).
+     * & đơn KHÔNG short-circuit: cả hai vế luôn được tính. text = null thì text.contains(...) vẫn chạy -> NullPointerException.
+     * (Test kiểm tra đúng điều này. Trong code thật hầu như luôn dùng &&.)
+     */
+    public static boolean containsSuccessKhongShortCircuit(String text) {
+        throw new UnsupportedOperationException("TODO Bai 7");
+    }
+
+    /**
+     * Bài 8 (đọc trace tăng trước/sau): đoạn code
+     *   int x = 5;
+     *   int y = x++ + ++x;
+     *   System.out.println(x + " " + y);
+     * Trả về chuỗi được in ra. Kết quả mong đợi: "7 12".
+     *
+     * x++ : dùng giá trị CŨ (5) rồi mới tăng x lên 6.  ++x : tăng x lên 7 TRƯỚC rồi mới dùng (7).  y = 5 + 7 = 12.
+     */
+    public static String traceTangTruocSau() {
+        throw new UnsupportedOperationException("TODO Bai 8");
+    }
 }

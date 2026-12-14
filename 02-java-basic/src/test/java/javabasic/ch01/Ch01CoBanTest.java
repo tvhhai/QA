@@ -45,4 +45,21 @@ class Ch01CoBanTest {
         assertEquals(22.9, Ch01CoBan.bmi(70, 1.75), 0.0001);
         assertEquals(18.5, Ch01CoBan.bmi(60, 1.80), 0.0001);
     }
+
+    @Test
+    @DisplayName("Bai 6: soSanhChuoi (== so dia chi, equals so noi dung)")
+    void bai6_soSanhChuoi() {
+        assertEquals("false / true", Ch01CoBan.soSanhChuoi("Admin", new String("Admin")));
+        assertEquals("true / true", Ch01CoBan.soSanhChuoi("Admin", "Admin"));
+        assertEquals("false / false", Ch01CoBan.soSanhChuoi("Admin", "admin"));
+    }
+
+    @Test
+    @DisplayName("Bai 7: isStatusActive (an toan voi null)")
+    void bai7_isStatusActive() {
+        org.junit.jupiter.api.Assertions.assertFalse(Ch01CoBan.isStatusActive(null));
+        org.junit.jupiter.api.Assertions.assertTrue(Ch01CoBan.isStatusActive(" Active "));
+        org.junit.jupiter.api.Assertions.assertTrue(Ch01CoBan.isStatusActive("active"));
+        org.junit.jupiter.api.Assertions.assertFalse(Ch01CoBan.isStatusActive("Inactive"));
+    }
 }

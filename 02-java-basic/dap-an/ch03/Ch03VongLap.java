@@ -1,5 +1,7 @@
 package javabasic.ch03;
 
+import java.util.List;
+
 /** ĐÁP ÁN chương 3 – thử tự làm trước khi xem! */
 public class Ch03VongLap {
 
@@ -57,5 +59,80 @@ public class Ch03VongLap {
             sau = tiep;
         }
         return truoc;
+    }
+
+    /**
+     * Bài 7 (bổ sung từ Automation Coach M1 – trace break/continue): vòng for i = 0..4, mỗi vòng:
+     *  - i == 2 thì continue (bỏ qua vòng này, KHÔNG cộng, KHÔNG in)
+     *  - i == 4 thì break (thoát hẳn vòng lặp)
+     *  - ngược lại: sum += i và in "i " (có dấu cách phía sau)
+     * Sau vòng lặp in "Done:" + sum. Trả về TOÀN BỘ chuỗi đã in. Kết quả mong đợi: "0 1 3 Done:4".
+     *
+     * continue = nhảy sang vòng kế; break = dừng cả vòng lặp.
+     */
+    public static String traceBreakContinue() {
+        StringBuilder out = new StringBuilder();
+        int sum = 0;
+        for (int i = 0; i < 5; i++) {
+            if (i == 2) {
+                continue;
+            }
+            if (i == 4) {
+                break;
+            }
+            sum += i;
+            out.append(i).append(' ');
+        }
+        out.append("Done:").append(sum);
+        return out.toString();
+    }
+
+    /**
+     * Bài 8 (switch fall-through): chạy đoạn
+     *   switch (status) {
+     *     case "PASSED":  print("P");
+     *     case "FAILED":  print("F");
+     *     case "SKIPPED": print("S"); break;
+     *     default:        print("D");
+     *   }
+     * Trả về chuỗi được in. status = "FAILED" -> "FS"; "PASSED" -> "PFS"; "SKIPPED" -> "S"; khác -> "D".
+     * Quên break thì chương trình "chạy tuột" xuống case bên dưới cho tới khi gặp break.
+     */
+    public static String traceSwitchFallThrough(String status) {
+        StringBuilder out = new StringBuilder();
+        switch (status) {
+            case "PASSED":
+                out.append("P");
+            case "FAILED":
+                out.append("F");
+            case "SKIPPED":
+                out.append("S");
+                break;
+            default:
+                out.append("D");
+        }
+        return out.toString();
+    }
+
+    /**
+     * Bài 9 (guard clause + unreachable code): tìm mã đơn ĐẦU TIÊN bắt đầu bằng prefix (sau khi trim).
+     *  - Phần tử null hoặc rỗng/toàn khoảng trắng: BỎ QUA bằng continue (guard clause).
+     *  - Không có cái nào khớp: throw new IllegalArgumentException("No matching order: " + prefix).
+     * Ví dụ: ["", null, " ORD-7 ", "ORD-9"], "ORD" -> "ORD-7"
+     *
+     * Bẫy: KHÔNG viết "return ..." ngay sau "throw ..." – throw xong method đã thoát, dòng sau là
+     * "unreachable statement" và javac báo lỗi biên dịch.
+     */
+    public static String timDonDauTien(List<String> maDon, String prefix) {
+        for (String code : maDon) {
+            if (code == null || code.isBlank()) {
+                continue;
+            }
+            String trimmed = code.trim();
+            if (trimmed.startsWith(prefix)) {
+                return trimmed;
+            }
+        }
+        throw new IllegalArgumentException("No matching order: " + prefix);
     }
 }
