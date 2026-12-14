@@ -1,12 +1,12 @@
 # 02-java-basic – Bài tập Java basic (có test chấm tự động)
 
-15 chương · 80 bài tập · 82 test JUnit (chương 12–15 là phần nâng cao, cần Java 21). Mỗi chương là một file Java **khung (stub)** có sẵn đề; bạn viết code cho tới khi test chuyển **xanh**.
+15 chương · 80 bài tập · 82 test JUnit (chương 12–15 dùng các tính năng Java 21; dự án yêu cầu JDK 25). Mỗi chương là một file Java **khung (stub)** có sẵn đề; bạn viết code cho tới khi test chuyển **xanh**.
 
 Tài liệu đọc (lý thuyết, sơ đồ, gợi ý) nằm ở web `../java-basic-docs` (xem README ở đó).
 
 ## Cách làm
 
-1. Mở thư mục `02-java-basic` bằng IntelliJ / VS Code (cần **JDK 21** (khuyên dùng Eclipse Temurin, miễn phí cho doanh nghiệp) và Maven; kiểm tra bằng `java -version` và `mvn -v`).
+1. Mở thư mục `02-java-basic` bằng IntelliJ / VS Code (cần **JDK 25** (khuyên dùng Eclipse Temurin, miễn phí cho doanh nghiệp) và Maven; kiểm tra bằng `java -version` và `mvn -v`).
 2. Mở file chương, ví dụ `src/main/java/javabasic/ch01/Ch01CoBan.java`.
 3. Thay các dòng `throw new UnsupportedOperationException("TODO ...")` bằng code thật.
 4. Chạy test của riêng chương đó (PowerShell, đứng ở `02-java-basic`):
@@ -52,8 +52,8 @@ Chạy một bài: `mvn test -Dtest=Ch01CoBanTest#bai1_tinhTuoi`. Chạy tất c
 
 `bash tools/verify.sh` copy dự án ra thư mục tạm, chạy test với bản khung (phải đỏ) rồi phủ `dap-an/` lên (phải xanh 82/82). Không đụng vào bài làm của bạn.
 
-## Lưu ý về JDK (Java 21)
+## Lưu ý về JDK (Java 25)
 
-- Dự án đặt `maven.compiler.release` = **21**; Maven dùng JDK ở biến `JAVA_HOME`. Nếu máy có nhiều JDK (8/17/21), trỏ `JAVA_HOME` về JDK 21 trước khi chạy `mvn test`, nếu không sẽ báo lỗi `release version 21 not supported`.
-- Chương 1–11 là cú pháp Java 17 trở xuống, **chạy y nguyên trên 21**. Chương 12–15 dùng thêm Jackson (đã khai báo trong `pom.xml`) và tính năng Java 21.
+- Dự án đặt `maven.compiler.release` = **25**; Maven dùng JDK ở biến `JAVA_HOME`. Nếu máy có nhiều JDK, trỏ `JAVA_HOME` và cấu hình IDE về JDK 25 trước khi chạy `mvn test`, nếu không sẽ báo lỗi `release version 25 not supported`.
+- Chương 1–11 là cú pháp Java 17 trở xuống, chạy được trên 25. Chương 12–15 dùng thêm Jackson (đã khai báo trong `pom.xml`) và các tính năng Java 21.
 - Xem trang "Java 17 vs 21" trên web tài liệu để biết khác biệt và rủi ro khi nâng.

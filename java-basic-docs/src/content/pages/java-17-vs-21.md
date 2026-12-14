@@ -20,7 +20,7 @@ summary: Java 21 có ổn định không, đáng nâng lên không, cú pháp m�
 | **25** (2025) | ✅ | LTS mới hơn (chốt thêm: scoped values, flexible constructor bodies, viết chương trình nhỏ không cần khai báo class…) |
 
 :::tip Nên chọn gì để học?
-**Học trên Java 21.** Nó gói gọn mọi thứ hiện đại đang được dùng, và là nền chung hợp lý nhất hiện nay. Code Java 21 **chạy được nguyên trên 25** nên không phải học lại. Còn công ty dùng 8/11/17 thì phần lớn kiến thức vẫn dùng được — chỉ cần biết tính năng nào "từ bản nào mới có" (bảng bên dưới).
+**Dự án này dùng Java 25 LTS.** Java 21 vẫn là nền tảng ổn định để học các tính năng trong chương 15, và code Java 21 chạy được trên 25. Với công ty dùng 8/11/17, phần lớn kiến thức vẫn dùng được — chỉ cần biết tính năng nào "từ bản nào mới có" (bảng bên dưới).
 :::
 
 :::note Nên cài bản JDK nào (bản quyền)?
@@ -113,8 +113,8 @@ mvn -v               # xem Maven đang dùng JDK nào (dòng "Java version")
 echo $env:JAVA_HOME  # thư mục JDK mà Maven/IDE sẽ dùng
 ```
 
-- Trong `pom.xml`: `<maven.compiler.release>21</maven.compiler.release>` quyết định bản **ngôn ngữ** biên dịch.
-- Máy có nhiều JDK (8/17/21): đổi bằng biến `JAVA_HOME` (hoặc công cụ như `scoop reset temurin21-jdk`), và chọn JDK trong IDE (IntelliJ: *Project Structure → SDK*).
+- Trong `pom.xml`: `<maven.compiler.release>25</maven.compiler.release>` quyết định bản **ngôn ngữ** biên dịch.
+- Dự án này cần JDK 25. Nếu máy có nhiều JDK, đặt `JAVA_HOME` về JDK 25 và chọn cùng JDK trong IDE (IntelliJ: *Project Structure → SDK*).
 - Chạy thử một file không cần Maven (từ Java 11): `java Hello.java`.
 
 :::qa
