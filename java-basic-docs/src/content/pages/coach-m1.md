@@ -190,6 +190,52 @@ Code checkpoint đã làm: `shouldRetry` (`isFlaky && attempts < 3`), `countPass
 
 > Mẹo khi nộp code trên Coach: để code sạch, **đừng chèn comment tiếng Việt** vào bài checkpoint, lần có comment bị chấm hụt 1/3.
 
+## Bài thi M1 (đạt 84%) – chỗ bị trừ điểm, đừng lặp lại
+
+Kết quả thi: **67/80 = 84%** (PASSED ≥ 80%). Nhưng topic **Collections Map** chỉ **30%** nên bị gắn nhãn "Reteach", và hai điều kiện phụ "mọi topic ≥ 60%" và "P0 ≥ 70%" ghi ✗ 5/6.
+
+| Câu | Điểm | Mất điểm vì | Cách tránh |
+|---|---|---|---|
+| Q1 `containsDuplicate` | 8/10 | gõ `Interger`, `reuturn`, `new HashSet()` thiếu `<>` | gõ chậm tên class, dùng `new HashSet<>()` |
+| **Q2 `countCharacters`** | **3/10** | **thiếu `}` đóng khối `if`** → vòng `for` và `return` nằm trong `if` (không bao giờ chạy); thêm `toChartArray` và thiếu `;` | đóng ngoặc ngay khi mở; kết thúc bằng đọc lại từng `{` `}` |
+| Q4 `findMinAndMax` | 8/10 | thiếu `;` sau `throw` và sau `return` | đọc lại cuối mỗi câu lệnh |
+| Q5 `removeVowels` | 8/10 | gõ `StringBuider` | `StringBuilder` (có chữ **l**) |
+| Q3, Q6, Q7, Q8 | 10/10 | – | – |
+
+:::danger Lỗi nặng nhất: ngoặc sai chỗ
+Một dấu `}` thiếu có thể làm cả hàm hỏng logic (Q2 mất 7 điểm), nặng hơn nhiều so với gõ sai chính tả (mỗi lỗi chỉ -1). Với ô nhập là textarea nhỏ, hãy viết xong rồi **đọc lại từ trên xuống**, đếm `{` bằng `}`.
+:::
+
+Bản đúng của cả 4 câu (chạy được, in kết quả):
+
+```java
+static Map<Character, Integer> countCharacters(String input) {
+    Map<Character, Integer> result = new LinkedHashMap<>();
+    if (input == null || input.isEmpty()) {
+        return result;
+    }                                         // <-- đóng if TẠI ĐÂY
+    for (char c : input.toCharArray()) {
+        result.put(c, result.getOrDefault(c, 0) + 1);
+    }
+    return result;
+}
+```
+```output
+{b=1, a=3, n=2}
+{}
+{}
+```
+
+Cách ngắn hơn: `result.merge(c, 1, Integer::sum)`. Cả 4 hàm nằm trong `02-java-basic/src/main/java/javabasic/vidu/ViDuM1Thi.java`; chạy bằng `.\tools\chay.ps1 vidum1thi`.
+
+:::tip Checklist trước khi nộp code trên Coach
+1. Đếm `{` và `}` cho bằng nhau, mỗi `if`/`for` đóng đúng chỗ.
+2. Mỗi câu lệnh `return` / `throw` / gán có `;`.
+3. Tên class và method: `StringBuilder`, `Integer`, `toCharArray`, `HashSet<>`.
+4. Có xử lý `null` / rỗng **trước** khi dùng.
+5. Không để comment tiếng Việt trong code nộp (từng bị chấm sai).
+:::
+
 ## Bài tập tương ứng (đã gộp vào 02-java-basic)
 
 Mỗi bài ghi "bổ sung từ Automation Coach M1" trong javadoc. Làm trong file khung của chương, chạy file `<TênClass>Chay.java` (hoặc `.\tools\chay.ps1 chNN`) để xem kết quả in ra.
