@@ -143,6 +143,7 @@ Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải.
 | L3-02 | ô "Employee Name" | cùng mẫu L3-01, đổi tên label |
 | L3-03 | giá trị đang chọn của "Job Title" | `//label[normalize-space() = "Job Title"]/parent::*/following-sibling::*//*[contains(@class, "oxd-select-text-input")]` |
 | L3-04 | nút gạt "Create Login Details" | `//*[normalize-space(text()) = "Create Login Details"]/following-sibling::*//*[contains(@class, "oxd-switch-input")]` |
+| L3-05 | radio "Enabled" trong nhóm Status | `//label[normalize-space() = "Status"]/ancestor::*[contains(@class, "oxd-input-group")]//label[normalize-space() = "Enabled"]/*[contains(@class, "oxd-radio-input")]` |
 | L3-06 | textarea "Comments" | `//label[normalize-space() = "Comments"]/parent::*/following-sibling::*//textarea` |
 | L3-07 | nút Edit của dòng ID 0312 | `//*[normalize-space(text()) = "0312"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-pencil")]]` |
 | L3-08 | nút Delete của dòng fiona.grace | `//*[normalize-space(text()) = "fiona.grace"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-trash")]]` |
@@ -155,7 +156,7 @@ Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải.
 3. **Nút trong cùng một dòng giống nhau** (Edit và Delete): phân biệt bằng icon bên trong, `button[.//*[contains(@class, "bi-pencil")]]`.
 4. **Scope dialog/listbox/toast**: neo vào `@role = "dialog"`, `@role = "listbox"` hoặc class của container rồi đi xuống.
 5. **Dòng của bảng là `div role="row"`**, không phải `tr`.
-6. **Đừng gắn thêm điều kiện thừa**: L3-05 viết dài và dư bị trừ 50 điểm (xem mục còn dang dở).
+6. **Nhóm radio/checkbox**: neo vào label của nhóm, `ancestor::` lên khung nhóm (`oxd-input-group`) rồi mới đi xuống label con. Bản đầu của L3-05 (`parent::*/following-sibling::*` rồi `//label`) bị **50/100**: dài thừa (XP011) và `//` đi xuống không có khung chứa (XP009).
 
 ### Java: viết locator có tham số (L3-09, L3-10)
 
@@ -167,14 +168,13 @@ public static String allValuesOfSpecificColumnInTable(String columnIndex) {
 }
 ```
 
-Với tham số cột = `2` ra 3/3 phần tử, đúng đề. Dùng số thứ tự ở đây là ngoại lệ được phép (cột dữ liệu, "data-index"). Bài này đã Check khớp nhưng **chưa Submit**.
+Với tham số cột = `2` ra 3/3 phần tử, đúng đề. Dùng số thứ tự ở đây là ngoại lệ được phép (cột dữ liệu, "data-index"). Check khớp 3/3.
 
 ## Còn dang dở (làm tiếp lần sau)
 
-- **L3-05** (radio "Enabled" trong nhóm Status): mới được 50/100 vì XPath dài, dư. Mẫu đã thử: `//*[normalize-space(text()) = "Status"]/parent::*/following-sibling::*//label[normalize-space() = "Enabled"]//*[contains(@class, "oxd-radio-input")]`. Cần rút gọn (bỏ `parent::*`/`following-sibling::*` bằng `following::` hoặc neo thẳng vào nhóm), làm lại bằng "← Edit XPath".
-- **L3-09** (Java): Check đã khớp, cần Submit.
-- Còn từ **L3-10** đến L4 và 17 bài Automation Testing Practice (tổng 51 bài, đã Solved 27).
-- Cổng thi M2: **7/25** bài L3–L4 không hint. Không dùng Reveal Hint.
+- **L3-09** (Java): Check đã khớp. Bộ đếm Solved nhảy lên 29, nhiều khả năng bài này đã được nộp; vào kiểm tra lại cho chắc.
+- Còn từ **L3-10** đến L4 và 17 bài Automation Testing Practice (tổng 51 bài, đã Solved 29).
+- Cổng thi M2: **9/25** bài L3–L4 không hint. Không dùng Reveal Hint.
 
 
 ## Mẹo nhỏ
