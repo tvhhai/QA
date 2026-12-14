@@ -39,6 +39,10 @@ const md = new MarkdownIt({ html: false, linkify: true, breaks: false })
 md.renderer.rules.fence = (tokens, idx) => {
   const t = tokens[idx]
   const lang = (t.info || '').trim().split(/\s+/)[0] || 'text'
+  if (lang === 'output') {
+    // khối "Kết quả": output thật khi chạy ví dụ (sinh bởi 02-java-basic/tools/lay-output)
+    return `<div class="out-block"><div class="out-head"><i class="pi pi-play"></i><span>Kết quả khi chạy</span></div><pre>${esc(t.content.replace(/\n$/, ''))}</pre></div>`
+  }
   return wrapCode(t.content.replace(/\n$/, ''), lang)
 }
 // bảng cuộn ngang được trên màn hình nhỏ

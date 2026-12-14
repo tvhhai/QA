@@ -40,10 +40,10 @@ const open = (id) => router.push({ name: 'chapter', params: { id } })
   <div>
     <section class="hero">
       <h1>Ôn Java trong {{ chapters.length }} chương</h1>
-      <p>Tài liệu ngắn gọn + bài tập có test chấm tự động, viết cho người học QA (Automation) — đọc vừa đủ để cầm được Playwright + JUnit.</p>
+      <p>Tài liệu ngắn gọn + bài tập chạy code thật (in kết quả ra màn hình) + output từng ví dụ, viết cho người học QA (Automation) — đọc vừa đủ để cầm được Playwright + JUnit.</p>
       <div class="hero-stats">
         <div class="stat"><b>{{ chapters.length }}</b><span>chương</span></div>
-        <div class="stat"><b>{{ sums.exs }}</b><span>bài tập có test</span></div>
+        <div class="stat"><b>{{ sums.exs }}</b><span>bài tập chạy thử</span></div>
         <div class="stat"><b>{{ sums.pct }}%</b><span>tiến độ của bạn</span></div>
       </div>
       <div class="hero-actions">

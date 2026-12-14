@@ -203,7 +203,7 @@ export const diagrams = {
   'tc-architecture': {
     dir: 'LR', height: 270,
     nodes: [
-      n('test', 'Ch11QuanLyTestCaseTest\n(JUnit)', 'purple'),
+      n('test', 'Ch11QuanLyTestCaseChay\n(main in kết quả)', 'purple'),
       n('ql', 'QuanLy\nthem / timTheoId\nlocTheoStatus / baoCao', 'main', { w: 200 }),
       n('tc', 'TestCase\nid, ten, status', 'blue'),
       n('st', '«enum» Status\nPASS | FAIL | SKIP', 'green'),

@@ -62,10 +62,10 @@ function go(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smoot
         <div class="how-to">
           <div class="step"><b>1</b><div>Mở thư mục <code>02-java-basic</code> bằng IDE (IntelliJ / VS Code), mở file <code>{{ chapter.files.stub }}</code>.</div></div>
           <div class="step"><b>2</b><div>Viết code thay các dòng <code>TODO</code> theo đề ở trên.</div></div>
-          <div class="step"><b>3</b><div>Chạy test của riêng chương này (PowerShell, đứng ở <code>02-java-basic</code>):</div></div>
+          <div class="step"><b>3</b><div>Chạy thử chương này — bấm <b>Run</b> ở hàm <code>main</code> của <code>{{ chapter.cls }}Chay</code> trong IDE, hoặc dùng PowerShell (đứng ở <code>02-java-basic</code>):</div></div>
         </div>
-        <div class="code-block"><div class="code-head"><span>powershell</span><button type="button" class="copy-btn" data-copy><i class="pi pi-copy"></i><span>Sao chép</span></button></div><pre class="shiki"><code>mvn test -Dtest={{ chapter.cls }}Test</code></pre></div>
-        <p style="color:var(--muted);font-size:14px">Đỏ → sửa → chạy lại cho tới khi <b>BUILD SUCCESS</b>. Xem nội dung 3 file bên dưới (đề, test, đáp án):</p>
+        <div class="code-block"><div class="code-head"><span>powershell</span><button type="button" class="copy-btn" data-copy><i class="pi pi-copy"></i><span>Sao chép</span></button></div><pre class="shiki"><code>.\tools\chay.ps1 {{ chapter.id }}</code></pre></div>
+        <p style="color:var(--muted);font-size:14px">Chương trình in từng dòng <code>✓ biểu_thức -&gt; kết_quả</code> (đúng) hoặc <code>✗ ... (mong đợi: ...)</code> (chưa đúng); bài chưa làm hiện <code>… chưa làm</code>. Sửa → chạy lại cho tới khi hết <code>✗</code>. Xem nội dung 3 file bên dưới (đề, chạy thử, đáp án):</p>
         <JavaFiles :chapter="chapter" />
       </section>
 
