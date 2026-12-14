@@ -1,103 +1,129 @@
 ---
 id: coach-m2
-title: Coach M2 – XPath Lab (luật chấm điểm)
+title: XPath – kinh nghiệm viết cho bền (Coach M2)
 icon: pi pi-sitemap
-summary: Cách thao tác giao diện XPath Lab, các luật chấm (XP001…), lỗi bị trừ điểm đã gặp và mẫu XPath chuẩn để lần sau được 100/100.
+summary: Các nguyên tắc viết XPath rút ra từ XPath Lab: chọn neo nào, cái gì dễ vỡ và vì sao, đi theo bảng/hàng thế nào.
 ---
 
-Module 2 của Automation Coach là **XPath Lab**: 51 bài (34 OrangeHRM + 17 Automation Testing Practice), level L1–L4. Điều kiện mở khóa kỳ thi M2: **làm đúng ≥ 80% các bài L3–L4, không dùng hint (25 bài)**. Bài L1–L2 chỉ luyện, không tính vào điều kiện đó.
+Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPath tốt không phải "tìm được phần tử hôm nay" mà là **hôm sau dev đổi giao diện vẫn tìm được**. Hệ thống chấm bằng cách đổi giao diện 9 kiểu rồi chạy lại XPath của bạn, nên mỗi nguyên tắc dưới đây đều có một phép thử tương ứng.
+
+:::note Hai tầng quy tắc
+**Nguyên tắc chung** (ngoài đời, mục tiêu: dev sửa giao diện thì test ít phải sửa) là phần chính của trang này. **Luật riêng của Coach** (chấm điểm ở XPath Lab) có chỗ chặt hơn, được đánh dấu "[Coach]". Khi làm bài/ thi trên Coach thì theo luật Coach; khi viết test thật thì theo nguyên tắc chung.
+:::
 
 
-## Giao diện: thao tác từng bước
+## Công thức nền
 
-| Vùng | Là gì | Dùng để |
+| Cần | Viết | Ví dụ |
 |---|---|---|
-| Trái – **Task & Console** | đề bài + ô đen "YOUR XPATH EXPRESSION" | đọc dòng `Target:`, gõ XPath |
-| **Check XPath (Enter)** | kiểm tra thử | xem khớp mấy phần tử, **chưa tính điểm** |
-| **Submit Answer** | nộp chính thức | ra điểm /100 ở tab **Score** |
-| **Reveal Hint** | gợi ý | **đừng bấm** ở L3–L4: bài đó bị loại khỏi điều kiện thi |
-| **New Variant** | xáo lại trang mẫu | kiểm tra xem XPath có bền không |
-| Phải trên – **PAGE PREVIEW** | trang web mẫu | phần tử khớp có khung chấm chấm |
-| Phải dưới – **ELEMENTS** | cây HTML | tìm thẻ, id, class, text của phần tử cần chọn |
+| tìm ở bất kỳ đâu | `//` | `//input` |
+| lọc theo thuộc tính | `[@attr = "giá trị"]` | `//input[@name = "username"]` |
+| bất kỳ tên thẻ | `*` | `//*[@id = "employeeTable"]` |
+| class chứa một token | `contains(@class, "token")` | `//*[contains(@class, "spinner")]` |
+| bắt đầu bằng | `starts-with(@attr, "abc")` | `//*[starts-with(@id, "menu_")]` |
+| text, bỏ khoảng trắng thừa | `normalize-space() = "..."` | `//td[normalize-space() = "John"]` |
+| kết hợp điều kiện | `and`, `or`, `not(...)` | `//*[@role = "alert" and not(@hidden)]` |
+| lên phần tử cha | `..` hoặc `parent::*` | `//td[...]/..` |
 
-Quy trình mỗi bài: đọc `Target:` → tìm phần tử trong ELEMENTS → gõ XPath, Enter → thấy **"1 of 1 · MATCHED"** → Submit → xem tab **Score** (điểm, mục *Best-practice rules*) → sửa nếu bị trừ (nút **← Edit XPath**).
 
-:::warn Lỗi 409 khi nộp
-Một lần mình để trang đứng 2 phút rồi Submit thì server trả **409 Conflict**, Check cũng hỏng. Cách tránh: Check xong nộp ngay, đừng để trang đứng. Nếu vẫn bị, thử tải lại trang; vẫn không được thì bấm **Request Help** ở Learning Path.
+## Thang ưu tiên chọn neo (từ bền nhất xuống)
+
+1. **Thuộc tính dành riêng cho test**: `data-testid`, `data-test`, `data-qa`. Dev cam kết không đổi, nên bền nhất. Nếu app chưa có thì **xin dev thêm** (rẻ hơn nhiều so với sửa test mỗi lần dev đổi giao diện). Trong lab Coach thường không có, nên bỏ qua bước này.
+2. **`@id` tĩnh** (`sidenav`, `employeeTable`, `menu_item_logout`), miễn là id không sinh tự động.
+3. **Thuộc tính ngữ nghĩa**: `@name`, `@type`, `@placeholder`, `@aria-label`, `@role`. Ví dụ ô Username: `//input[@name = "username"]`.
+4. **Một token class cố định** với `contains(@class, "…")`, không dùng cả chuỗi class; và chỉ khi class đó mang nghĩa chức năng (ví dụ `spinner`), không phải class trang trí (`mt-2`, `text-lg`).
+5. **Text hiển thị** (`normalize-space() = "Save"`): dễ đọc nhưng **vỡ khi đổi câu chữ hoặc đa ngôn ngữ**, nên đứng sau các neo trên.
+6. Với bảng/dialog: neo vào **phần tử chứa** rồi đi xuống (xem phần Scope).
+
+:::tip Trong Playwright thì sao?
+Playwright ưu tiên locator theo vai trò/nhãn (`getByRole`, `getByLabel`, `getByTestId`) hơn XPath, vì chúng bám vào ý nghĩa của phần tử chứ không bám vào cấu trúc HTML. XPath dùng khi các cách đó không đủ (đi theo trục, bảng phức tạp).
 :::
 
 
-## Cách được điểm: thứ tự ưu tiên chọn locator
+## Những thứ KHÔNG nên viết (và phép thử bắt lỗi)
 
-Tên bài L1 cho thấy "thang ưu tiên" của khóa (ưu tiên từ trên xuống):
-
-1. **`@id` tĩnh** (ví dụ `sidenav`, `employeeTable`) – ổn định nhất.
-2. **Thuộc tính ngữ nghĩa ổn định**: `@name`, `@type`, `@placeholder`.
-3. **Một token class cố định** bằng `contains(@class, "…")` – không dùng `@class = "..."` nguyên chuỗi.
-4. **ARIA role** thay cho chuỗi nhiều class dễ vỡ.
-5. Text: dùng `normalize-space()`; với bảng, neo vào hàng bằng text của ô rồi đi theo trục (L3–L4).
-
-Tránh: số thứ tự `[1]`/`[N]`, đường dẫn tuyệt đối `/html/body/div/div`, id sinh tự động (`oxd-input-45`).
-
-
-## Lỗi định dạng bị trừ điểm (đã gặp thật)
-
-| Luật | Lỗi | Trừ | Sai | Đúng |
-|---|---|---|---|---|
-| **A.4.12** khoảng trắng trong predicate | dấu `=` và `,` dính liền | -3 | `//button[@id="menu_item_logout"]` | `//button[@id = "menu_item_logout"]` |
-| **XP008** tag economy | khóa chặt vào thẻ trình bày (`div`, `span`, `h5`, `p`) khi đã có neo | -4 | `//div[@id = "employeeTable"]` | `//*[@id = "employeeTable"]` |
-
-**Khoảng trắng:** có một dấu cách **trước và sau** mỗi `=`, và **sau** mỗi dấu `,`:
-
-| Dính liền (bị trừ) | Đúng chuẩn |
-|---|---|
-| `//input[@name='username']` | `//input[@name = 'username']` |
-| `//div[contains(@class,'spinner')]` | `//*[contains(@class, 'spinner')]` |
-| `//td[normalize-space()='John']` | `//td[normalize-space() = 'John']` |
-
-**Khi nào được giữ tên thẻ cụ thể** (4 ngoại lệ của luật XP008, theo ONBOARDING §2.2 A.4.8):
-
-- thẻ nghiệp vụ: `button`, `a`
-- thẻ nhập liệu: `input`, `select`, `textarea`, `label`, `option`
-- thẻ bảng: `table`, `tr`, `td`, `th`
-- thẻ ARIA landmark: `nav`, `header`, `footer`, `main`, `aside`
-
-Ngoài các thẻ này, đã có neo (id/class/text/thuộc tính) thì dùng **`*`**.
-
-
-## Bảng luật XP và 9 phép thử "trang bị đổi"
-
-Sau khi nộp, hệ thống đổi giao diện theo 9 cách (M1–M9) và kiểm tra xem XPath còn tìm đúng phần tử không:
-
-| Mã | Phép thử | Luật liên quan | Phòng bằng cách |
+| Đừng | Vì sao hỏng | Thay bằng | Phép thử |
 |---|---|---|---|
-| M1 | đảo thứ tự các phần tử anh em | XP002 | không dùng `[1]`, `[N]` |
-| M2 | chèn phần tử giống hệt đứng trước | XP002 | neo bằng thuộc tính/text, không dùng vị trí |
-| M3 | bọc thêm một `<div>` | XP003 | không dùng đường dẫn tuyệt đối `/html/body/...` |
-| M4 | đổi hậu tố id tự sinh (`oxd-input-45` → `-902`) | XP004 | không dùng id động |
-| M5 | thêm class trạng thái vào `@class` | XP005 | dùng `contains(@class, "token")`, không `@class = "..."` |
-| M6 | thêm xuống dòng/khoảng trắng vào text | XP007 | dùng `normalize-space()` |
-| M7 | đảo thứ tự hàng bảng | XP010 | neo hàng bằng text, không bằng số hàng |
-| M8 | thêm control trùng ở vùng nền | XP009 | khoanh phạm vi vào dialog/bảng/thẻ chứa nó |
-| M9 | đổi thẻ `h1–h6`, `span`, `div`, `p` | XP008 | dùng `*` thay tên thẻ trình bày |
-
-Các mã XP001, XP006, XP011–XP015 còn có luật riêng (hiện trong phần *Rules* của mỗi bài, bấm vào để mở Study Guide); mình chưa ghi nội dung vì chưa gặp lỗi liên quan.
+| `//li[3]`, `(//td)[2]` (số thứ tự) | dev thêm/đảo phần tử là lệch | neo bằng thuộc tính hoặc text | M1 đảo thứ tự, M2 chèn phần tử giống hệt trước nó |
+| `/html/body/div/div/div/...` | chỉ cần bọc thêm một `<div>` là vỡ | `//` + neo ổn định | M3 bọc thêm `<div>` |
+| `@id = "oxd-input-45"` (id sinh tự động) | lần tải sau số khác | `@name`, `@placeholder`, hoặc text | M4 đổi hậu tố id |
+| `@class = "btn btn-primary active"` (so cả chuỗi) | thêm một class trạng thái là sai | `contains(@class, "btn-primary")` | M5 thêm class trạng thái |
+| `text() = "Save"` (so text thô) | text có xuống dòng/khoảng trắng thừa | `normalize-space() = "Save"` | M6 pad khoảng trắng vào text |
+| chọn theo "dòng thứ N" của bảng | dữ liệu đổi thứ tự | neo hàng bằng text của ô (xem Scope) | M7 đảo thứ tự hàng |
+| tìm nút chung chung trên cả trang | có bản trùng ở nơi khác (nền, dialog ẩn) | khoanh vùng vào container trước | M8 nhân đôi control ở vùng nền |
+| gắn chặt `h5`, `span`, `div`, `p` | dev đổi `h5` thành `h4` khi chỉnh CSS | `*` khi đã có neo | M9 đổi thẻ trình bày |
 
 
-## Nhật ký các bài đã làm
+## Tên thẻ: nên ghi hay bỏ?
 
-| Bài | Đề | Đáp án đã nộp | Điểm | Điểm trừ |
-|---|---|---|---|---|
-| XP-L1-01 | thanh menu trái `<aside id="sidenav">` | `//aside[@id = "sidenav"]` (gợi ý) | Solved ✓ | – (`aside` thuộc nhóm được giữ tên thẻ) |
-| XP-L1-02 | nút Logout trong sidepanel | `//button[@id="menu_item_logout"]` | 97/100 | thiếu khoảng trắng quanh `=` (A.4.12) |
-| XP-L1-03 | bảng nhân viên `id="employeeTable"` | `//div[@id = "employeeTable"]` | 96/100 | dùng `div` thay vì `*` (XP008) |
+Nguyên tắc chung: **ghi tên thẻ khi tên thẻ là một phần ý nghĩa của phần tử; bỏ (dùng `*`) khi nó chỉ là cách trình bày.**
 
-Gợi ý chuẩn cho hai bài trên: `//button[@id = "menu_item_logout"]` và `//*[@id = "employeeTable"]` (đủ 100/100).
+| Loại thẻ | Ví dụ | Nên |
+|---|---|---|
+| **Ngữ nghĩa/chức năng**: nút, link, ô nhập, bảng, landmark | `button`, `a`, `input`, `select`, `textarea`, `label`, `option`, `table`, `tr`, `td`, `th`, `nav`, `header`, `footer`, `main`, `aside` | **giữ**: dev ít khi đổi `button` thành thẻ khác, và giữ tên thẻ giúp khỏi bắt nhầm phần tử khác cùng id/text |
+| **Trình bày/khung**: chỉ để chia bố cục hoặc định kiểu chữ | `div`, `span`, `p`, `h1`–`h6` | **bỏ** khi đã có neo (id/thuộc tính/text): dev hay đổi `h5` thành `h4` hay `span` thành `div` khi chỉnh CSS |
 
-:::tip Thói quen để được 100/100 từ đầu
-1. Tìm neo ổn định nhất theo thang ưu tiên ở trên.
-2. Gõ **có khoảng trắng** quanh `=` và sau `,`.
-3. Nếu thẻ không thuộc 4 nhóm ngoại lệ thì thay bằng `*`.
-4. Check ra **"1 of 1"** rồi nộp ngay, không để trang đứng.
-5. Không dùng Reveal Hint ở L3–L4.
+```
+nên:     //button[@id = "menu_item_logout"]      (button: thẻ chức năng)
+nên:     //*[@id = "employeeTable"]               (div chỉ là khung)
+tránh:   //div[@id = "employeeTable"]             (bám vào thẻ trình bày)
+```
+
+**[Coach]** XP008 chấm trừ điểm nếu bạn ghi thẻ trình bày khi đã có neo; 4 nhóm thẻ ngữ nghĩa ở bảng trên được giữ.
+
+
+## Quy tắc chung để ít phải sửa lại sau này
+
+1. **Một locator chỉ mô tả một điều: phần tử này là gì.** Đừng nhét vị trí, hình dáng, cả chuỗi bố cục vào.
+2. **Ngắn và tương đối**: neo ổn định ở gần phần tử rồi đi vài bước, tránh chuỗi dài `//div/div/ul/li/span` (đổi bố cục là vỡ cả chuỗi).
+3. **Duy nhất**: chạy thử phải ra **đúng 1 phần tử** ("1 of 1"). Ra 0 là sai, ra nhiều là dễ chọn nhầm khi trang thêm phần tử giống nhau.
+4. **Tránh thứ thay đổi theo lần chạy**: id sinh tự động, class có hậu tố số, text có thời gian/ngày/số đếm.
+5. **Tránh thứ phụ thuộc dữ liệu**: số thứ tự dòng, "ô đầu tiên". Neo bằng giá trị ổn định của dòng (mã đơn, email).
+6. **Khoanh vùng khi có nhiều bản giống nhau** (nút Save ở nhiều dialog): chọn container trước (`//*[@role = "dialog"]`), rồi tìm nút bên trong.
+7. **Tập trung một chỗ**: đặt locator vào Page Object (một class cho một trang). Dev đổi giao diện thì chỉ sửa ở một file.
+8. **Khi locator hỏng, sửa neo, đừng thêm điều kiện cho "đỡ lỗi"**: thêm `[2]` hay `and ...` chỉ che vấn đề rồi vỡ lại sau.
+9. **Trao đổi với dev**: thêm `data-testid` cho các phần tử quan trọng (nút, ô nhập, vùng kết quả) là cách giảm sửa test hiệu quả nhất.
+
+
+## Scope: tìm đúng chỗ khi có nhiều bản trùng
+
+Ví dụ đề L3 "nút Edit trong hàng của John Smith": đừng đếm vị trí hàng. Neo vào **text của ô**, rồi đi lên hàng, rồi đi xuống nút:
+
+```
+//tr[.//*[normalize-space() = "John Smith"]]//button
+```
+
+Đọc từng khúc:
+- `//tr[...]`: chọn các hàng `<tr>` thỏa điều kiện trong `[...]`.
+- `.//*[normalize-space() = "John Smith"]`: bên trong hàng đó (`.//`) có phần tử nào mà text sau khi bỏ khoảng trắng thừa đúng là "John Smith".
+- `//button`: từ hàng đó đi xuống tìm nút.
+
+Hàng đổi thứ tự thì vẫn đúng (qua phép thử M7), vì không dùng số thứ tự.
+
+**Trục (axes)** hay dùng khi cần đi ngang/lên:
+
+| Trục | Nghĩa | Ví dụ |
+|---|---|---|
+| `following-sibling::` | anh em đứng sau | `//td[normalize-space() = "John"]/following-sibling::td[1]` (ô kế bên) |
+| `preceding-sibling::` | anh em đứng trước | |
+| `ancestor::` | tổ tiên | `//button/ancestor::tr` |
+| `parent::` hoặc `..` | cha trực tiếp | |
+
+`[1]` sau trục là chọn "cái gần nhất" theo thứ tự trục, không phải đếm vị trí trên cả trang, nên vẫn chấp nhận được khi dùng cùng trục với một neo rõ ràng.
+
+:::warn Mẫu `//tr[...]//button` mình suy ra từ đề, chưa chạy thử trên lab
+Các mẫu ở phần Scope và Trục viết từ cú pháp XPath chuẩn và mô tả đề L3 ("neo vào text rồi đi lên hàng"). Khi làm bài L3–L4 thật mình sẽ chạy thử rồi bổ sung ở đây.
 :::
+
+
+## Mẹo nhỏ
+
+- Check ra **"1 of 1"** mới là đúng; "0" là sai, "5" là quá rộng.
+- `normalize-space()` (không đối số) là text của chính phần tử; `.` là toàn bộ text gồm cả con cháu.
+- Nháy: được dùng `'...'` hoặc `"..."`, chọn cái không trùng với nháy ngoài.
+- Dùng **New Variant** để xáo trang mẫu và xem XPath của mình có bền không trước khi nộp.
+
+
+## Phụ lục ngắn: giao diện XPath Lab
+
+Trái: đề + ô nhập (Check = thử, Submit = nộp, Reveal Hint = gợi ý, **đừng dùng ở L3–L4** vì bài đó bị loại khỏi điều kiện thi). Phải trên: trang mẫu (phần tử khớp có khung chấm chấm). Phải dưới: cây HTML. Mở khóa kỳ thi M2 cần ≥ 80% bài L3–L4 làm không hint (25 bài). Kiểu định dạng: khóa còn trừ điểm nếu `=` và `,` trong predicate viết dính liền, nên viết `[@id = "x"]`, `contains(@class, "x")`.
