@@ -1,39 +1,17 @@
 <script setup lang="ts">
-// Vẽ biểu đồ bằng AntV G6 v5. Nhận `spec` (tên trong lib/diagrams.js) hoặc `data` trực tiếp (dùng cho roadmap).
 import { onBeforeUnmount, onMounted, ref, watch, computed } from 'vue'
-import { Graph, NodeEvent, type NodeData, type EdgeData, type IElementEvent } from '@antv/g6'
-import { useDark } from '@vueuse/core'
-import { diagrams, type DNode, type DEdge, type DiagramSpec, type Kind } from '@/lib/diagrams'
+import type { Graph, NodeData, EdgeData, IElementEvent } from '@antv/g6'
+import { LIGHT, DARK } from '@/theme/diagrams'
+import { isDark } from '@/theme'
+import { diagrams, type DNode, type DEdge, type DiagramSpec } from '@/lib/diagrams'
 
 const props = withDefaults(defineProps<{ spec?: string; data?: DiagramSpec | null; caption?: string }>(), { spec: '', data: null, caption: '' })
 const emit = defineEmits<{ 'node-click': [id: string] }>()
 
-const isDark = useDark({ selector: 'html', attribute: 'class', valueDark: 'app-dark', valueLight: '' })
 const root = ref<HTMLDivElement | null>(null)
 let graph: Graph | null = null
 
 const def = computed<DiagramSpec | undefined>(() => props.data || diagrams[props.spec])
-type Pal = Record<Kind, string[]> & { edge: string; edgeText: string; bg: string }
-
-const LIGHT: Pal = {
-  main: ['#fff1e0', '#f97316', '#7c2d12'],
-  blue: ['#e0f2fe', '#0ea5e9', '#0c4a6e'],
-  green: ['#dcfce7', '#22c55e', '#14532d'],
-  red: ['#fee2e2', '#ef4444', '#7f1d1d'],
-  purple: ['#ede9fe', '#8b5cf6', '#4c1d95'],
-  gray: ['#f1f5f9', '#94a3b8', '#1e293b'],
-  edge: '#94a3b8', edgeText: '#475569', bg: '#ffffff',
-}
-const DARK: Pal = {
-  main: ['#431407', '#fb923c', '#ffedd5'],
-  blue: ['#082f49', '#38bdf8', '#e0f2fe'],
-  green: ['#052e16', '#4ade80', '#dcfce7'],
-  red: ['#450a0a', '#f87171', '#fee2e2'],
-  purple: ['#2e1065', '#a78bfa', '#ede9fe'],
-  gray: ['#1e293b', '#64748b', '#e2e8f0'],
-  edge: '#64748b', edgeText: '#cbd5e1', bg: '#0f172a',
-}
-
 function sizeOf(node: DNode): [number, number] {
   const lines = String(node.label).split('\n')
   const longest = Math.max(...lines.map((l) => [...l].length))
@@ -42,7 +20,9 @@ function sizeOf(node: DNode): [number, number] {
   return node.shape === 'ellipse' ? [w + 16, h + 6] : [w, h]
 }
 
-function build() {
+// Giữ chỗ cho sơ đồ ngay khi mở liên kết đến bài tập phía dưới.
+async function build() {
+  const { Graph, NodeEvent } = await import('@antv/g6')
   destroy()
   const d = def.value
   if (!d || !root.value) return
@@ -76,7 +56,7 @@ function build() {
         labelLineHeight: 18,
         labelPlacement: 'center',
         cursor: () => (d.interactive ? 'pointer' : 'default'),
-        shadowColor: 'rgba(0,0,0,0.12)',
+        shadowColor: pal.shadow,
         shadowBlur: 6,
         shadowOffsetY: 2,
       },

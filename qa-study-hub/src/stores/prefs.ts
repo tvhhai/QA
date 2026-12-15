@@ -4,9 +4,8 @@ import { useStorage } from '@vueuse/core'
 export type FontSize = 'sm' | 'md' | 'lg'
 export type ReadWidth = 'narrow' | 'normal' | 'wide'
 
-// Tùy chọn giao diện của người đọc, lưu localStorage: nhóm sidebar đang mở, cỡ chữ, bề ngang đọc, section đang thu gọn.
+// Tùy chọn giao diện của người đọc, lưu localStorage: cỡ chữ, bề ngang đọc, section đang thu gọn.
 export const usePrefs = defineStore('prefs', () => {
-  const navOpen = useStorage<Record<string, boolean>>('jbd-nav-open', {})
   const font = useStorage<FontSize>('jbd-doc-font', 'md')
   const width = useStorage<ReadWidth>('jbd-doc-width', 'normal')
   const showToc = useStorage('jbd-doc-toc', true)
@@ -19,5 +18,5 @@ export const usePrefs = defineStore('prefs', () => {
   }
   const setAllFolded = (ids: string[], v: boolean) => ids.forEach((id) => setFolded(id, v))
 
-  return { navOpen, font, width, showToc, folded, isFolded, setFolded, setAllFolded }
+  return { font, width, showToc, folded, isFolded, setFolded, setAllFolded }
 })
