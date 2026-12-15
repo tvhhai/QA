@@ -110,6 +110,10 @@ Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPa
 | `preceding-sibling::` | anh em đứng **trước**, cùng cha | ngang |
 | `following::` | mọi phần tử đứng sau trong tài liệu | sau |
 | `self::` (`.`) | chính nó | |
+| `.//*` | mọi con cháu **bên trong phần tử hiện tại** (dấu `.` đặt điểm xuất phát tại đó) | xuống nhiều cấp |
+| `//*` (không có `.`) | mọi phần tử **trên toàn trang** (xuất phát từ gốc) | cả trang |
+
+Trong `[ ... ]`, muốn nhìn **vào trong phần tử đang xét** thì mở đầu bằng `.//`, ví dụ `button[.//*[contains(@class, 'bi-pencil')]]` = nút có icon bút chì **bên trong nó**. Nếu viết `button[//*[...]]` (không có `.`) thì `//` xuất phát từ gốc trang, điều kiện thành "cả trang có icon" và mọi nút đều thỏa.
 
 **Thuật ngữ về cách viết locator và kiểm thử:**
 
@@ -226,8 +230,7 @@ Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải.
 
 | Bài | Đề tóm tắt | XPath | Cách nghĩ |
 |---|---|---|---|
-| L1-04 | ô Username | `//input[@name = "username"]` | thuộc tính `name` ổn định, ghi thẻ `input` vì là ô nhập |
-| L1-05 | ô Password | `//input[@name = "password"]` | giống L1-04, đổi giá trị `name` |
+| L1-04 (và L1-05) | ô Username (Password đổi `name`) | `//input[@name = "username"]` | thuộc tính `name` ổn định, ghi thẻ `input` vì là ô nhập |
 | L1-06 | nút Login | `//button[@type = "submit"]` | nút đăng nhập có `type="submit"` |
 | L1-07 | ô search ở sidebar | `//input[@placeholder = "Search"]` | ô chỉ có placeholder là dấu hiệu duy nhất |
 | L1-08 | spinner | `//*[contains(@class, "spinner-container")]` | lấy 1 token class chức năng; thẻ là `div` (trình bày) nên dùng `*` |
@@ -243,8 +246,7 @@ Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải.
 | L2-08 | nội dung toast | `//*[contains(@class, "oxd-toast")]//*[normalize-space(text()) = "Successfully Saved"]` | khoanh vào container toast rồi lấy text |
 | L2-09 | option "Admin" trong listbox | `//*[@role = "listbox"]//*[@role = "option" and normalize-space() = "Admin"]` | "Admin" xuất hiện nhiều nơi, lấy đúng cái là `option` trong `listbox` |
 | L2-10 | ô First Name trong form | `//form//input[@name = "firstName"]` | khoanh vào `form`, dùng `name` thay vì `@value` (value thay đổi) |
-| L3-01 | ô theo label "Employee Id" | `//label[normalize-space() = "Employee Id"]/parent::*/following-sibling::*//input` | label và ô nằm ở hai khối anh em: label, lên cha, sang khối kế, xuống input |
-| L3-02 | ô "Employee Name" | cùng mẫu L3-01, đổi tên label | cùng mẫu L3-01 |
+| L3-01 (và L3-02) | ô theo label "Employee Id" (L3-02 đổi tên label) | `//label[normalize-space() = "Employee Id"]/parent::*/following-sibling::*//input` | label và ô nằm ở hai khối anh em: label, lên cha, sang khối kế, xuống input |
 | L3-03 | giá trị đang chọn của "Job Title" | `//label[normalize-space() = "Job Title"]/parent::*/following-sibling::*//*[contains(@class, "oxd-select-text-input")]` | cùng mẫu L3-01 nhưng đích là div giá trị đang chọn (class `oxd-select-text-input`) |
 | L3-04 | nút gạt "Create Login Details" | `//*[normalize-space(text()) = "Create Login Details"]/following-sibling::*//*[contains(@class, "oxd-switch-input")]` | chữ ở thẻ `p`, nút gạt nằm trong khối anh em kế sau |
 | L3-05 | radio "Enabled" trong nhóm Status | `//label[normalize-space() = "Status"]/ancestor::*[contains(@class, "oxd-input-group")]//label[normalize-space() = "Enabled"]/*[contains(@class, "oxd-radio-input")]` | label "Status", lên khung nhóm, xuống label "Enabled", lấy ô tròn bên trong |
@@ -252,6 +254,9 @@ Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải.
 | L3-07 | nút Edit của dòng ID 0312 | `//*[normalize-space(text()) = "0312"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-pencil")]]` | neo ô ID, lên dòng, xuống nút có icon bút chì |
 | L3-08 | nút Delete của dòng fiona.grace | `//*[normalize-space(text()) = "fiona.grace"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-trash")]]` | như L3-07 nhưng icon thùng rác |
 | L3-09 | (Java) mọi ô của cột N | xem phần Java bên dưới | Java trả về chuỗi XPath, `%s` là số cột |
+| L3-10 | (Java) ô nhập theo label bất kỳ | `//label[normalize-space() = "%s"]/parent::*/following-sibling::*//input` | như L3-01 nhưng tên label là tham số `%s` |
+| L3-11 | (Java) nút Edit theo tên | `//*[@role = 'table']//*[normalize-space() = '%s']/ancestor::*[@role = 'row']//button[.//*[contains(@class, 'bi-pencil')]]` | như L3-07 nhưng tên là `%s` |
+| OHRM-07 (bài 31) | nút Edit của "John Smith" | `//*[@role = "table"]//*[normalize-space() = "John Smith"]/following-sibling::*[@role = "cell"]//button[@id = "pim-edit-btn-john-smith"]` | neo ô tên, sang ô anh em, xuống nút; **phải có khung bảng** |
 
 #### Giải thích nhanh các bài L3 (đọc đề rồi nghĩ theo các bước này)
 
@@ -282,7 +287,7 @@ Cách giải: tìm label bằng text, `parent::*` lên khối nhãn, `following-
 5. **Dòng của bảng là `div role="row"`**, không phải `tr`.
 6. **Nhóm radio/checkbox**: neo vào label của nhóm, `ancestor::` lên khung nhóm (`oxd-input-group`) rồi mới đi xuống label con. Bản đầu của L3-05 (`parent::*/following-sibling::*` rồi `//label`) bị **50/100**: dài thừa (XP011) và `//` đi xuống không có khung chứa (XP009).
 
-#### Java: viết locator có tham số (L3-09, L3-10)
+#### Java: viết locator có tham số (L3-09, 10, 11)
 
 Đề yêu cầu một phương thức Java trả về XPath, dùng `String.format` với `%s`. Ô soạn thảo là textarea, **gõ trên một dòng, không để comment**, Ctrl+Enter để kiểm tra:
 
@@ -294,10 +299,36 @@ public static String allValuesOfSpecificColumnInTable(String columnIndex) {
 
 Với tham số cột = `2` ra 3/3 phần tử, đúng đề. Dùng số thứ tự ở đây là ngoại lệ được phép (cột dữ liệu, "data-index"). Check khớp 3/3.
 
+L3-10: tham số là tên label.
+
+```java
+public static String specificInputField(String label) {
+    return String.format("//label[normalize-space() = \"%s\"]/parent::*/following-sibling::*//input", label);
+}
+```
+
+L3-11: tham số là tên nhân viên. Trong chuỗi Java dùng nháy đơn trong XPath cho khỏi phải escape.
+
+```java
+public static String employeeEditButtonByName(String name) {
+    return String.format("//*[@role = 'table']//*[normalize-space() = '%s']/ancestor::*[@role = 'row']//button[.//*[contains(@class, 'bi-pencil')]]", name);
+}
+```
+
+Lỗi hay gặp khi viết hàm Java locator:
+- Mỗi `%s` phải có một đối số tương ứng trong `String.format`.
+- `%s` nằm **trong dấu nháy** của XPath: `"%s"` hoặc `'%s'`, không để trần.
+- XPath 1.0 **không có `+` để nối chuỗi**, dùng `concat(...)` hoặc truyền đủ `%s`.
+- XPath 1.0 **không có hàm lowercase**: đổi chữ thường ở Java bằng `name.toLowerCase()`, hoặc dùng `translate(...)`.
+- Sau `//` phải có tên thẻ hoặc `*`: `//*[...]`, không phải `//[...]`.
+- Đi lên cha viết `/parent::*` hoặc `/..`, không viết dính `parrent..`.
+- Chọn thẳng phần tử đích (nút) bằng điều kiện `button[.//*[...icon...]]` thay vì lấy icon rồi `/parent::*` (bước thừa bị XP011).
+
 ### Còn dang dở (làm tiếp lần sau)
 
-- **L3-09** (Java): Check đã khớp. Bộ đếm Solved nhảy lên 29, nhiều khả năng bài này đã được nộp; vào kiểm tra lại cho chắc.
-- Còn từ **L3-10** đến L4 và 17 bài Automation Testing Practice (tổng 51 bài, đã Solved 29).
+- **L3-09** (Java): đã nộp (cổng thi đếm được 9/25).
+- **L3-10, L3-11, OHRM-07 (bài 30, 32, 31)**: mình mới Check khớp, không Submit. Cần vào nộp.
+- Còn từ **bài 33** đến L4 và 17 bài Automation Testing Practice (tổng 51 bài, đã Solved 29).
 - Cổng thi M2: **9/25** bài L3–L4 không hint. Không dùng Reveal Hint.
 
 
