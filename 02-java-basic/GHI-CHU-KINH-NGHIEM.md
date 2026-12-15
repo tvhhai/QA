@@ -145,6 +145,8 @@ Ví dụ đề L3 "nút Edit trong hàng của John Smith": đừng đếm vị 
 
 Hàng đổi thứ tự thì vẫn đúng (qua phép thử M7), vì không dùng số thứ tự.
 
+**`/` không có hướng.** Nó chỉ là dấu ngăn giữa hai bước, mỗi bước viết dạng `trục::thẻ`. Không ghi trục thì mặc định là `child::` (xuống con trực tiếp), nên `/input` = `/child::input`; `//input` là xuống con cháu mọi cấp. Có ghi trục thì đi theo trục đó: `/parent::*` đi **lên**, `/following-sibling::*` đi **ngang**, `/ancestor::*` đi **lên nhiều cấp**.
+
 **Trục (axes)** hay dùng khi cần đi ngang/lên:
 
 | Trục | Nghĩa | Ví dụ |
