@@ -1,6 +1,6 @@
 # 02-java-basic – Bài tập Java basic (chạy code, in kết quả ra màn hình)
 
-15 chương · 108 bài tập (chương 12–15 dùng các tính năng Java 21; dự án yêu cầu JDK 25). Mỗi chương là một file Java **khung (stub)** có sẵn đề; bạn viết code rồi **chạy chương trình để xem kết quả in ra** — không dùng test/JUnit.
+15 chương · 108 bài tập (chương 12–15 dùng các tính năng Java 21; dự án yêu cầu JDK 21). Mỗi chương là một file Java **khung (stub)** có sẵn đề; bạn viết code rồi **chạy chương trình để xem kết quả in ra** — không dùng test/JUnit.
 
 Tài liệu đọc (lý thuyết, sơ đồ, gợi ý, và kết quả ngay sau lệnh in hoặc trong khối **Kết quả**) nằm ở web `../qa-study-hub` (xem README ở đó).
 
@@ -8,7 +8,7 @@ Các bài ghi *"bổ sung từ Automation Coach M1"* là ví dụ lấy từ kh�
 
 ## Cách làm bài tập
 
-1. Mở thư mục `02-java-basic` bằng IntelliJ / VS Code (cần **JDK 25** (khuyên dùng Eclipse Temurin, miễn phí cho doanh nghiệp) và Maven; kiểm tra bằng `java -version` và `mvn -v`).
+1. Mở thư mục `02-java-basic` bằng IntelliJ / VS Code (cần **JDK 21** (khuyên dùng Eclipse Temurin, miễn phí cho doanh nghiệp) và Maven; kiểm tra bằng `java -version` và `mvn -v`).
 2. Mở file chương, ví dụ `src/main/java/javabasic/ch01/Ch01CoBan.java`.
 3. Thay các dòng `throw new UnsupportedOperationException("TODO ...")` bằng code thật.
 4. Chạy thử chương đó — bấm **Run** ở hàm `main` của `Ch01CoBanChay.java` trong IDE, hoặc dùng PowerShell (đứng ở `02-java-basic`):
@@ -78,8 +78,8 @@ Output in ra chính là phần "Kết quả khi chạy" dưới mỗi ví dụ t
 
 `.\tools\verify.ps1` copy dự án ra thư mục tạm, phủ `dap-an/` lên rồi chạy mọi `*Chay` — tất cả phải báo `0 chưa đúng, 0 bài chưa làm`. Không đụng vào bài làm của bạn.
 
-## Lưu ý về JDK (Java 25)
+## Lưu ý về JDK (Java 21)
 
-- Dự án đặt `maven.compiler.release` = **25**; Maven dùng JDK ở biến `JAVA_HOME`. Nếu máy có nhiều JDK, trỏ `JAVA_HOME` và cấu hình IDE về JDK 25 trước khi chạy, nếu không sẽ báo lỗi `release version 25 not supported`.
-- Chương 1–11 là cú pháp Java 17 trở xuống, chạy được trên 25. Chương 12–15 dùng thêm Jackson (đã khai báo trong `pom.xml`) và các tính năng Java 21.
+- Dự án đặt `maven.compiler.release` = **21**; Maven dùng JDK ở biến `JAVA_HOME`. Nếu máy có nhiều JDK, trỏ `JAVA_HOME` và cấu hình IDE về JDK 21 trước khi chạy, nếu không sẽ báo lỗi `release version 21 not supported`.
+- Chương 1–11 là cú pháp Java 17 trở xuống, chạy được trên 21. Chương 12–15 dùng thêm Jackson (đã khai báo trong `pom.xml`) và các tính năng Java 21.
 - Xem trang "Java 17 vs 21" trên web tài liệu để biết khác biệt và rủi ro khi nâng.

@@ -10,8 +10,8 @@
   <version>1.0.0</version>
 
   <properties>
-    <!-- Java 25 (LTS), including the Java 21 features used in the advanced chapters. -->
-    <maven.compiler.release>25</maven.compiler.release>
+    <!-- Java 21 LTS. -->
+    <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 

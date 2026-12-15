@@ -60,7 +60,7 @@ Mở `playwright-java-starter/test-checklist.md` khi test một tính năng. Sau
 
 ### Chuẩn bị môi trường
 
-Cả `02-java-basic` và `playwright-java-starter` trong workspace này dùng **JDK 25**. Đặt Project SDK và Maven runner cùng phiên bản. Có thể dùng Eclipse Temurin. Kiểm tra chính sách và điều khoản của bản JDK được chọn trước khi triển khai.
+Cả `02-java-basic` và `playwright-java-starter` trong workspace này dùng **JDK 21**. Đặt Project SDK và Maven runner cùng phiên bản. Có thể dùng Eclipse Temurin. Kiểm tra chính sách và điều khoản của bản JDK được chọn trước khi triển khai.
 
 ```powershell
 java -version

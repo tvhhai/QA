@@ -1,6 +1,6 @@
 # QA Study Hub – web tài liệu
 
-Web học Java (JDK 25; chương nâng cao giới thiệu tính năng Java 21): 15 chương, đối chiếu JS/TS trong từng phần, trang tham khảo Java 17 vs 21, mỗi chương chia section, có sơ đồ **AntV G6**, bài tập + gợi ý, đánh dấu / ghi chú / tiến độ (lưu trong trình duyệt), tìm kiếm, cheatsheet, dark mode.
+Web học Java (JDK 21; chương nâng cao giới thiệu tính năng Java 21): 15 chương, đối chiếu JS/TS trong từng phần, trang tham khảo Java 17 vs 21, mỗi chương chia section, có sơ đồ **AntV G6**, bài tập + gợi ý, đánh dấu / ghi chú / tiến độ (lưu trong trình duyệt), tìm kiếm, cheatsheet, dark mode.
 Bài tập thật nằm ở `../02-java-basic` — web đọc trực tiếp các file `.java` ở đó (đề, file chạy thử, đáp án). Kết quả nằm ngay sau lệnh in. Với ví dụ chưa ghi đủ kết quả tại chỗ, chạy `02-java-basic/tools/lay-output.ps1` để cập nhật khối kết quả riêng.
 
 ## Chạy
