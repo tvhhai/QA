@@ -40,7 +40,7 @@ md.renderer.rules.fence = (tokens, idx) => {
   const lang = (t.info || '').trim().split(/\s+/)[0] || 'text'
   if (lang === 'output') {
     // khối "Kết quả": output thật khi chạy ví dụ (sinh bởi 02-java-basic/tools/lay-output)
-    return `<div class="out-block"><div class="out-head"><i class="pi pi-play"></i><span>Kết quả khi chạy</span></div><pre>${esc(t.content.replace(/\n$/, ''))}</pre></div>`
+    return `<div class="out-block"><div class="out-head"><i class="pi pi-play"></i><span>Kết quả từ chương trình ví dụ</span></div><pre>${esc(t.content.replace(/\n$/, ''))}</pre></div>`
   }
   return wrapCode(t.content.replace(/\n$/, ''), lang)
 }
@@ -76,6 +76,7 @@ export function parseFrontMatter(raw: string): { meta: Meta; body: string } {
 }
 
 type Pending =
+  | { kind: 'quiz'; title: string; lines: string[] }
   | { kind: 'callout'; variant: CalloutVariant; title: string; lines: string[] }
   | { kind: 'exercise'; id: string; title: string; level: Level; lines: string[] }
 
@@ -94,6 +95,16 @@ export function parseBlocks(body: string): Block[] {
     if (/^```/.test(line)) inFence = !inFence
     if (!inFence && !block) {
       let m: RegExpMatchArray | null
+      if ((m = line.match(/^::(division|duration)\s+(.+)$/))) {
+        flushMd()
+        blocks.push({ type: m[1] === 'division' ? 'division' : 'duration', title: m[2] })
+        continue
+      }
+      if ((m = line.match(/^:::quiz\s+(.+)$/))) {
+        flushMd()
+        block = { kind: 'quiz', title: m[1], lines: [] }
+        continue
+      }
       if ((m = line.match(DIAGRAM_RE))) { flushMd(); blocks.push({ type: 'diagram', key: m[1], caption: m[2] || '' }); continue }
       if ((m = line.match(CALLOUT_RE))) { flushMd(); block = { kind: 'callout', variant: m[1] as CalloutVariant, title: m[2], lines: [] }; continue }
       if ((m = line.match(EXERCISE_RE))) {
@@ -103,7 +114,17 @@ export function parseBlocks(body: string): Block[] {
         continue
       }
     } else if (!inFence && block && line.trim() === ':::') {
-      if (block.kind === 'callout') {
+      if (block.kind === 'quiz') {
+        const options = block.lines.filter(line => line.trim()).map(line => {
+          const match = line.match(/^- \[([ x])\] (.+?) \| (.+)$/)
+          if (!match) throw new Error('Lựa chọn không hợp lệ: ' + line)
+          return { correct: match[1] === 'x', label: renderInline(match[2]), feedback: renderInline(match[3]) }
+        })
+        if (options.length < 2 || options.filter(o => o.correct).length !== 1) {
+          throw new Error('Câu hỏi cần ít nhất hai lựa chọn và một đáp án đúng: ' + block.title)
+        }
+        blocks.push({ type: 'quiz', title: block.title, options })
+      } else if (block.kind === 'callout') {
         blocks.push({ type: 'callout', variant: block.variant, title: block.title, html: renderMd(block.lines.join('\n')) })
       } else {
         const [statement, hintPart = ''] = block.lines.join('\n').split(/^---hint---$/m)
@@ -123,10 +144,17 @@ export function parseBlocks(body: string): Block[] {
 /** Gắn id cho các <h3> trong section để mục lục trỏ tới được. */
 function indexHeadings(section: Section): Heading[] {
   const headings: Heading[] = []
+  let practice = 0
+  let heading = 0
   for (const b of section.blocks) {
+    if (b.type === 'quiz' || b.type === 'division' || b.type === 'duration') {
+      b.anchor = section.id + '-practice' + (++practice)
+      headings.push({ id: b.anchor, title: b.title })
+      continue
+    }
     if (b.type !== 'html') continue
     b.html = b.html.replace(/<h3>([\s\S]*?)<\/h3>/g, (_all, inner: string) => {
-      const id = `${section.id}-h${headings.length + 1}`
+      const id = `${section.id}-h${++heading}`
       headings.push({ id, title: plain(inner) })
       return `<h3 id="${id}" class="anchor-h">${inner}</h3>`
     })
@@ -150,7 +178,7 @@ export function parseDoc(raw: string): { meta: Meta; intro: Block[]; sections: S
   const sections: Section[] = parts.map((p, i) => {
     const s: Section = { id: `${meta.id}-s${i + 1}`, title: p.title, blocks: parseBlocks(p.lines.join('\n')), text: '', exercises: [], headings: [] }
     s.headings = indexHeadings(s)
-    s.text = plain(s.blocks.map((b) => ('html' in b ? b.html : '')).join(' '))
+    s.text = plain(s.blocks.map((b) => ('html' in b ? b.html : 'title' in b ? b.title : '')).join(' '))
     s.exercises = s.blocks.filter((b): b is ExerciseBlock => b.type === 'exercise')
     return s
   })
