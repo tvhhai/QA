@@ -1,24 +1,21 @@
-<script setup>
+<script setup lang="ts">
 // Vẽ biểu đồ bằng AntV G6 v5. Nhận `spec` (tên trong lib/diagrams.js) hoặc `data` trực tiếp (dùng cho roadmap).
 import { onBeforeUnmount, onMounted, ref, watch, computed } from 'vue'
-import { Graph, NodeEvent } from '@antv/g6'
+import { Graph, NodeEvent, type NodeData, type EdgeData, type IElementEvent } from '@antv/g6'
 import { useDark } from '@vueuse/core'
-import { diagrams } from '../lib/diagrams'
+import { diagrams, type DNode, type DEdge, type DiagramSpec, type Kind } from '@/lib/diagrams'
 
-const props = defineProps({
-  spec: { type: String, default: '' },
-  data: { type: Object, default: null }, // { dir, height, nodes, edges }
-  caption: { type: String, default: '' },
-})
-const emit = defineEmits(['node-click'])
+const props = withDefaults(defineProps<{ spec?: string; data?: DiagramSpec | null; caption?: string }>(), { spec: '', data: null, caption: '' })
+const emit = defineEmits<{ 'node-click': [id: string] }>()
 
 const isDark = useDark({ selector: 'html', attribute: 'class', valueDark: 'app-dark', valueLight: '' })
-const root = ref(null)
-let graph = null
+const root = ref<HTMLDivElement | null>(null)
+let graph: Graph | null = null
 
-const def = computed(() => props.data || diagrams[props.spec])
+const def = computed<DiagramSpec | undefined>(() => props.data || diagrams[props.spec])
+type Pal = Record<Kind, string[]> & { edge: string; edgeText: string; bg: string }
 
-const LIGHT = {
+const LIGHT: Pal = {
   main: ['#fff1e0', '#f97316', '#7c2d12'],
   blue: ['#e0f2fe', '#0ea5e9', '#0c4a6e'],
   green: ['#dcfce7', '#22c55e', '#14532d'],
@@ -27,7 +24,7 @@ const LIGHT = {
   gray: ['#f1f5f9', '#94a3b8', '#1e293b'],
   edge: '#94a3b8', edgeText: '#475569', bg: '#ffffff',
 }
-const DARK = {
+const DARK: Pal = {
   main: ['#431407', '#fb923c', '#ffedd5'],
   blue: ['#082f49', '#38bdf8', '#e0f2fe'],
   green: ['#052e16', '#4ade80', '#dcfce7'],
@@ -37,7 +34,7 @@ const DARK = {
   edge: '#64748b', edgeText: '#cbd5e1', bg: '#0f172a',
 }
 
-function sizeOf(node) {
+function sizeOf(node: DNode): [number, number] {
   const lines = String(node.label).split('\n')
   const longest = Math.max(...lines.map((l) => [...l].length))
   const w = node.w || Math.max(96, Math.min(240, longest * 8.2 + 32))
@@ -51,8 +48,10 @@ function build() {
   if (!d || !root.value) return
   const pal = isDark.value ? DARK : LIGHT
   const fixed = d.nodes.some((nd) => nd.x != null) // có toạ độ sẵn → không chạy layout
-  const nodes = d.nodes.map((nd) => ({ id: nd.id, data: nd, ...(fixed ? { style: { x: nd.x, y: nd.y } } : {}) }))
-  const edges = d.edges.map((ed, i) => ({ id: `e${i}`, source: ed.s, target: ed.t, data: ed }))
+  const nodes: NodeData[] = d.nodes.map((nd) => ({ id: nd.id, data: nd as unknown as Record<string, unknown>, ...(fixed ? { style: { x: nd.x, y: nd.y } } : {}) }))
+  const edges: EdgeData[] = d.edges.map((ed, i) => ({ id: `e${i}`, source: ed.s, target: ed.t, data: ed as unknown as Record<string, unknown> }))
+  const N = (n: NodeData) => n.data as unknown as DNode
+  const E = (e: EdgeData) => e.data as unknown as DEdge
   const vertical = d.dir === 'TB' || d.dir === 'BT'
 
   graph = new Graph({
@@ -63,15 +62,15 @@ function build() {
     background: 'transparent',
     animation: false,
     node: {
-      type: (n) => (n.data.shape === 'ellipse' ? 'ellipse' : 'rect'),
+      type: (n: NodeData) => (N(n).shape === 'ellipse' ? 'ellipse' : 'rect'),
       style: {
-        size: (n) => sizeOf(n.data),
+        size: (n: NodeData) => sizeOf(N(n)),
         radius: 10,
         lineWidth: 1.6,
-        fill: (n) => pal[n.data.kind][0],
-        stroke: (n) => pal[n.data.kind][1],
-        labelText: (n) => n.data.label,
-        labelFill: (n) => pal[n.data.kind][2],
+        fill: (n: NodeData) => pal[N(n).kind][0],
+        stroke: (n: NodeData) => pal[N(n).kind][1],
+        labelText: (n: NodeData) => N(n).label,
+        labelFill: (n: NodeData) => pal[N(n).kind][2],
         labelFontSize: 13,
         labelFontWeight: 600,
         labelLineHeight: 18,
@@ -86,11 +85,11 @@ function build() {
       type: fixed ? 'line' : vertical ? 'cubic-vertical' : 'cubic-horizontal',
       style: {
         lineWidth: 1.8,
-        stroke: (ed) => (ed.data.kind ? pal[ed.data.kind][1] : pal.edge),
-        lineDash: (ed) => (ed.data.dashed ? [6, 5] : [0]),
+        stroke: (ed: EdgeData) => { const k = E(ed).kind; return k ? pal[k][1] : pal.edge },
+        lineDash: (ed: EdgeData) => (E(ed).dashed ? [6, 5] : [0]),
         endArrow: true,
         endArrowSize: 8,
-        labelText: (ed) => ed.data.label || '',
+        labelText: (ed: EdgeData) => E(ed).label || '',
         labelFill: pal.edgeText,
         labelFontSize: 11,
         labelBackground: true,
@@ -103,7 +102,7 @@ function build() {
     behaviors: ['drag-canvas', 'drag-element', { type: 'zoom-canvas', trigger: ['Control'] }],
   })
 
-  if (d.interactive) graph.on(NodeEvent.CLICK, (evt) => emit('node-click', evt.target.id))
+  if (d.interactive) graph.on(NodeEvent.CLICK, (evt: IElementEvent) => emit('node-click', String(evt.target.id)))
   graph.render()
 }
 

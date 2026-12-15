@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref, watch } from 'vue'
 import Tabs from 'primevue/tabs'
 import TabList from 'primevue/tablist'
@@ -7,21 +7,22 @@ import TabPanels from 'primevue/tabpanels'
 import TabPanel from 'primevue/tabpanel'
 import Button from 'primevue/button'
 import Message from 'primevue/message'
-import { loadJava } from '../content'
-import { highlightCode } from '../lib/markdown'
+import { loadJava } from '@/content'
+import { highlightCode } from '@/lib/markdown'
+import type { Chapter, JavaKind } from '@/types'
 
-const props = defineProps({ chapter: { type: Object, required: true } })
-const tab = ref('stub')
-const html = ref({})
+const props = defineProps<{ chapter: Chapter }>()
+const tab = ref<string | number>('stub')
+const html = ref<Partial<Record<JavaKind, string>>>({})
 const unlocked = ref(false)
 
-async function ensure(kind) {
+async function ensure(kind: JavaKind) {
   if (html.value[kind]) return
   const code = await loadJava(props.chapter, kind)
   html.value[kind] = `<div class="code-block"><div class="code-head"><span>${props.chapter.files[kind]}</span>
     <button type="button" class="copy-btn" data-copy><i class="pi pi-copy"></i><span>Sao chép</span></button></div>${highlightCode(code, 'java')}</div>`
 }
-watch(tab, (k) => { if (k !== 'solution' || unlocked.value) ensure(k) }, { immediate: true })
+watch(tab, (k) => { if (k !== 'solution' || unlocked.value) ensure(k as JavaKind) }, { immediate: true })
 function unlock() { unlocked.value = true; ensure('solution') }
 </script>
 

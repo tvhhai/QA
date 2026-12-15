@@ -1,8 +1,8 @@
-<script setup>
+<script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { useDark } from '@vueuse/core'
 import Button from 'primevue/button'
-import { useProgress } from '../stores/progress'
+import { useProgress } from '@/stores/progress'
 
 const progress = useProgress()
 const isDark = useDark({ selector: 'html', attribute: 'class', valueDark: 'app-dark', valueLight: '' })

@@ -1,15 +1,22 @@
-<script setup>
+<script setup lang="ts">
+// Tìm toàn văn trong chương, trang tài liệu và cheatsheet. Phím tắt: "/" hoặc Ctrl+K.
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import AutoComplete from 'primevue/autocomplete'
-import { searchIndex } from '../content'
+import { onKeyStroke } from '@vueuse/core'
+import AutoComplete, { type AutoCompleteCompleteEvent, type AutoCompleteOptionSelectEvent } from 'primevue/autocomplete'
+import { searchIndex } from '@/content'
+import type { SearchHit } from '@/types'
 
+type Result = SearchHit & { score: number; snippet: string }
 const router = useRouter()
 const query = ref('')
-const results = ref([])
-function search(e) {
+const results = ref<Result[]>([])
+const box = ref<HTMLElement | null>(null)
+const KIND = { chapter: 'pi pi-book', page: 'pi pi-file', cheat: 'pi pi-bolt' }
+
+function search(e: AutoCompleteCompleteEvent) {
   const q = e.query.trim().toLowerCase()
-  if (!q) return (results.value = [])
+  if (!q) { results.value = []; return }
   results.value = searchIndex()
     .map((it) => {
       const inTitle = it.title.toLowerCase().includes(q)
@@ -18,22 +25,34 @@ function search(e) {
     })
     .filter((it) => it.score)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 8)
+    .slice(0, 10)
 }
-function pick(e) {
-  const it = e.value
+function pick(e: AutoCompleteOptionSelectEvent) {
+  const it = e.value as Result
   query.value = ''
-  router.push({ name: 'chapter', params: { id: it.chapterId }, hash: '#' + it.sectionId })
+  if (it.kind === 'chapter') router.push({ name: 'chapter', params: { id: it.parentId }, hash: '#' + it.sectionId })
+  else if (it.kind === 'page') router.push({ name: 'page', params: { id: it.parentId }, hash: '#' + it.sectionId })
+  else router.push({ name: 'cheatsheet', query: { g: it.parentId }, hash: '#' + it.sectionId })
 }
+onKeyStroke(['/', 'k'], (e) => {
+  const typing = /input|textarea/i.test((e.target as HTMLElement)?.tagName ?? '')
+  if ((e.key === '/' && !typing) || (e.key === 'k' && (e.ctrlKey || e.metaKey))) {
+    e.preventDefault()
+    box.value?.querySelector('input')?.focus()
+  }
+})
 </script>
 
 <template>
-  <div class="search-box">
-    <AutoComplete v-model="query" :suggestions="results" optionLabel="title" placeholder="Tìm trong tài liệu…" fluid :delay="150" @complete="search" @option-select="pick">
+  <div ref="box" class="search-box">
+    <AutoComplete v-model="query" :suggestions="results" optionLabel="title" placeholder="Tìm…  ( / hoặc Ctrl+K )" fluid :delay="150" @complete="search" @option-select="pick">
       <template #option="{ option }">
-        <div style="display:flex;flex-direction:column;gap:2px;max-width:340px">
-          <span><b>{{ option.title }}</b></span>
-          <small style="color:var(--muted);white-space:normal">{{ option.chapterTitle }}{{ option.snippet ? ' — ' + option.snippet : '' }}</small>
+        <div style="display:flex;gap:10px;align-items:flex-start;max-width:380px">
+          <i :class="KIND[(option as Result).kind]" style="margin-top:4px;color:var(--accent)"></i>
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+            <b>{{ option.title }}</b>
+            <small style="color:var(--muted);white-space:normal">{{ option.parentTitle }}{{ option.snippet ? ' — ' + option.snippet : '' }}</small>
+          </div>
         </div>
       </template>
     </AutoComplete>

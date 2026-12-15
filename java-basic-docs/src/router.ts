@@ -9,7 +9,7 @@ export default createRouter({
     { path: '/danh-dau', name: 'bookmarks', component: () => import('./views/BookmarksView.vue') },
     { path: '/cheatsheet', name: 'cheatsheet', component: () => import('./views/CheatsheetView.vue') },
   ],
-  scrollBehavior(to, from, saved) {
+  scrollBehavior(to, _from, saved) {
     if (to.hash) return { el: to.hash, top: 80, behavior: 'smooth' }
     return saved || { top: 0 }
   },
