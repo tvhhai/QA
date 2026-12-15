@@ -12,19 +12,93 @@ Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPa
 :::
 
 
-## Công thức nền
+## Công thức nền và các trục hay gặp
+
+Chữ in hoa (`ATTR`, `VAL`, `TEXT`, `TOKEN`) là chỗ bạn thay vào. Mỗi dòng là một mảnh, ghép lại thành XPath.
+
+**Công thức nền**
 
 | Cần | Viết | Ví dụ |
 |---|---|---|
-| tìm ở bất kỳ đâu | `//` | `//input` |
-| lọc theo thuộc tính | `[@attr = "giá trị"]` | `//input[@name = "username"]` |
+| tìm ở bất kỳ đâu trên trang | `//` | `//input` |
 | bất kỳ tên thẻ | `*` | `//*[@id = "employeeTable"]` |
-| class chứa một token | `contains(@class, "token")` | `//*[contains(@class, "spinner")]` |
-| bắt đầu bằng | `starts-with(@attr, "abc")` | `//*[starts-with(@id, "menu_")]` |
-| text, bỏ khoảng trắng thừa | `normalize-space() = "..."` | `//td[normalize-space() = "John"]` |
-| kết hợp điều kiện | `and`, `or`, `not(...)` | `//*[@role = "alert" and not(@hidden)]` |
-| lên phần tử cha | `..` hoặc `parent::*` | `//td[...]/..` |
+| lọc theo thuộc tính | `[@ATTR = "VAL"]` | `//input[@name = "username"]` |
+| class chứa một token | `[contains(@class, "TOKEN")]` | `//*[contains(@class, "spinner")]` |
+| bắt đầu bằng | `[starts-with(@ATTR, "abc")]` | `//*[starts-with(@id, "menu_")]` |
+| text, bỏ khoảng trắng thừa | `[normalize-space() = "TEXT"]` | `//button[normalize-space() = "Save"]` |
+| text chứa một phần | `[contains(normalize-space(), "TEXT")]` | `//*[contains(normalize-space(), "Saved")]` |
+| kết hợp điều kiện | `and`, `or`, `not(...)` | `//*[@role = "option" and normalize-space() = "Admin"]` |
+| chứa phần tử con bên trong | `[.//*[...]]` | `button[.//*[contains(@class, "bi-pencil")]]` |
+| số thứ tự cột dữ liệu | `[N]` | `/*[@role = "cell"][3]` |
+| đếm số phần tử | `count(tập)` | `count(//th[...]/preceding-sibling::th) + 1` = số thứ tự cột của tiêu đề |
 
+**Các trục hay gặp** (cú pháp `trục::thẻ[điều kiện]`, nhớ theo họ hàng)
+
+| Trục | Nghĩa | Hướng | Ví dụ |
+|---|---|---|---|
+| `child::` (mặc định, viết `/`) | con trực tiếp | xuống 1 cấp | `//form/input` |
+| `descendant::` (viết `//`) | con cháu mọi cấp | xuống nhiều cấp | `//form//input` |
+| `parent::` (`..`) | cha trực tiếp | lên 1 cấp | `//label/parent::*` |
+| `ancestor::` | tổ tiên (cha, ông, cụ...) | lên nhiều cấp | `//td/ancestor::*[@role = "row"]` |
+| `following-sibling::` | anh em đứng **sau**, cùng cha | ngang | `//label/parent::*/following-sibling::*` |
+| `preceding-sibling::` | anh em đứng **trước**, cùng cha | ngang | `//label/preceding-sibling::input` |
+| `self::` (`.`) | chính nó | | `.//*` = mọi con cháu bên trong nó |
+
+Ghi nhớ nhanh:
+- `/` chỉ là dấu ngăn giữa các bước, không có hướng. Hướng do **trục** quyết định.
+- Sau `trục::` chỉ viết tên thẻ (hoặc `*`) và `[điều kiện]`. Không viết `/[` hay `//[`.
+- Trục đã trỏ đúng phần tử đích thì dừng, đừng thêm `//input` (L4-02 ra 0 phần tử vì lỗi này).
+- Nhìn vào **bên trong** phần tử đang xét thì dùng `.//` (có dấu `.`). `//` không có `.` là tìm trên cả trang.
+- `[1]` ngay sau trục là "cái gần nhất theo trục", khác với đếm vị trí trên trang.
+
+## Toán tử trong XPath 1.0 (đầy đủ)
+
+Toán tử **không có dạng rút gọn**: `and`, `or`, `div`, `mod` là chữ, không có `&&`, `||`, `!`, `%`. Cái được **viết tắt** là các **trục và bước đi** (bảng cuối mục này), không phải toán tử.
+
+| Nhóm | Toán tử | Nghĩa | Ví dụ | Kết quả đã chạy |
+|---|---|---|---|---|
+| Logic | `and` | và | `//*[@role = "option" and normalize-space() = "Admin"]` | `true() and false()` ra `false` |
+| Logic | `or` | hoặc | `//*[@type = "submit" or @type = "button"]` | `true() or false()` ra `true` |
+| Logic | `not(...)` | phủ định (là **hàm**, không phải toán tử) | `//input[not(@disabled)]` | |
+| So sánh bằng | `=` | bằng | `[@name = "username"]` | |
+| So sánh bằng | `!=` | khác | `[@type != "hidden"]` | `1 != 1` ra `false` |
+| So sánh thứ tự | `<` `<=` `>` `>=` | nhỏ hơn, nhỏ hơn hoặc bằng, lớn hơn, lớn hơn hoặc bằng | `//tr[td[4] > 1000]` | `1 < 2` ra `true` |
+| Cộng trừ | `+` `-` | cộng, trừ | `td[count(...) + 1]` | `7 - 2` ra `5` |
+| Nhân | `*` | nhân (cùng ký hiệu với "mọi thẻ", tùy chỗ đứng) | `3 * 2` | ra `6` |
+| Chia | `div` | chia (kết quả thập phân) | `7 div 2` | ra `3.5` |
+| Chia dư | `mod` | phần dư | `7 mod 3` | ra `1`; hay dùng `[position() mod 2 = 0]` để lấy dòng chẵn |
+| Âm | `-x` | đổi dấu | `-(3)` | ra `-3` |
+| Gộp tập | `\|` | hợp của hai tập phần tử | `//button \| //input` | 360 nút + 2 ô nhập = 362 phần tử |
+| Đường đi | `/` `//` | xuống con, xuống con cháu | `//form/input` | |
+| Điều kiện | `[ ]` | lọc theo điều kiện hoặc số thứ tự | `input[@type = "text"]` | |
+
+**Thứ tự ưu tiên (cao xuống thấp):** `*` `div` `mod`, rồi `+` `-`, rồi `<` `<=` `>` `>=`, rồi `=` `!=`, rồi `and`, rồi `or`. `|` và `-x` được tính trước các phép trên. Vì vậy `a or b and c` được hiểu là `a or (b and c)` (đã chạy: `true() or false() and false()` ra `true`). Trộn `and` với `or` thì **luôn đặt ngoặc** cho dễ đọc.
+
+**Không có trong XPath 1.0:**
+- `==`, `&&`, `||`, `!`, `%`, `+=`, toán tử nối chuỗi `+`: nối chuỗi dùng `concat(a, b)`.
+- `//` **không** phải chia lấy phần nguyên (`7 // 2` báo lỗi cú pháp). Chia nguyên dùng `floor(7 div 2)`.
+- Hàm `ends-with` (chỉ có từ XPath 2.0, trình duyệt báo lỗi), `lower-case`, `matches`. `starts-with` thì **có** (`starts-with("abc","a")` ra `true`).
+- Trong Java dùng `"..."` thì `"` bên trong XPath phải escape `\"`; dùng `'...'` trong XPath cho khỏi phải escape.
+
+**Lưu ý hay gặp:**
+- `-` phải có **khoảng trắng hai bên** khi trừ (`a - 1`). Tên thẻ và thuộc tính được phép chứa dấu `-` (như `data-metric`), nên `a-1` bị hiểu là một cái tên.
+- `*` là "mọi thẻ" khi đứng ở chỗ tên thẻ (`//*`), là phép nhân khi đứng giữa hai số (`3 * 2`).
+- `!=` với một tập phần tử nghĩa là "**có ít nhất một** phần tử khác". Muốn "không có phần tử nào bằng" thì dùng `not(@type = "text")`, đừng dùng `@type != "text"`.
+- `//button[1]` là "nút đầu tiên của **mỗi cha**" (mình chạy ra 341), còn `(//button)[1]` mới là "nút đầu tiên trên cả trang" (ra 1). Thêm ngoặc thì `[1]` áp lên cả tập.
+- Dấu `<` trong tài liệu XML phải viết `&lt;`; trong chuỗi XPath ở Java hay Playwright thì viết `<` bình thường.
+
+**Dạng viết tắt (của bước đi, không phải toán tử):**
+
+| Viết tắt | Đầy đủ | Nghĩa |
+|---|---|---|
+| (bỏ trục) `div` | `child::div` | con trực tiếp (mặc định) |
+| `//` | `/descendant-or-self::node()/` | con cháu mọi cấp |
+| `.` | `self::node()` | chính nó |
+| `..` | `parent::node()` | cha |
+| `@id` | `attribute::id` | thuộc tính `id` |
+| `[3]` | `[position() = 3]` | phần tử thứ 3 |
+| `*` | mọi phần tử | không phân biệt tên thẻ |
+| `text()` | (kiểm tra nút) | nút chữ; còn có `node()` (mọi nút) và `comment()` |
 
 ## Thuật ngữ XPath (Việt, Anh, nghĩa)
 
@@ -52,20 +126,7 @@ Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPa
 | **node-set** | tập phần tử khớp | kết quả của biểu thức; mong đợi đúng 1 phần tử |
 | **match** | khớp | phần tử nằm trong kết quả; "1 of 1" là khớp đúng 1 |
 
-**Các trục hay gặp** (nhớ theo quan hệ họ hàng):
-
-| Tiếng Anh | Nghĩa | Hướng |
-|---|---|---|
-| `child::` (mặc định) | con trực tiếp | xuống 1 cấp |
-| `descendant::` (`//`) | con cháu mọi cấp | xuống nhiều cấp |
-| `parent::` (`..`) | cha trực tiếp | lên 1 cấp |
-| `ancestor::` | cha, ông, cụ... (tổ tiên) | lên nhiều cấp |
-| `following-sibling::` | anh em đứng **sau**, cùng cha | ngang |
-| `preceding-sibling::` | anh em đứng **trước**, cùng cha | ngang |
-| `following::` | mọi phần tử đứng sau trong tài liệu | sau |
-| `self::` (`.`) | chính nó | |
-| `.//*` | mọi con cháu **bên trong phần tử hiện tại** (dấu `.` đặt điểm xuất phát tại đó) | xuống nhiều cấp |
-| `//*` (không có `.`) | mọi phần tử **trên toàn trang** (xuất phát từ gốc) | cả trang |
+Bảng các trục nằm ở mục "Công thức nền và các trục hay gặp" phía trên.
 
 Trong `[ ... ]`, muốn nhìn **vào trong phần tử đang xét** thì mở đầu bằng `.//`, ví dụ `button[.//*[contains(@class, 'bi-pencil')]]` = nút có icon bút chì **bên trong nó**. Nếu viết `button[//*[...]]` (không có `.`) thì `//` xuất phát từ gốc trang, điều kiện thành "cả trang có icon" và mọi nút đều thỏa.
 
@@ -164,15 +225,6 @@ Hàng đổi thứ tự thì vẫn đúng (qua phép thử M7), vì không dùng
 
 **`/` không có hướng.** Nó chỉ là dấu ngăn giữa hai bước, mỗi bước viết dạng `trục::thẻ`. Không ghi trục thì mặc định là `child::` (xuống con trực tiếp), nên `/input` = `/child::input`; `//input` là xuống con cháu mọi cấp. Có ghi trục thì đi theo trục đó: `/parent::*` đi **lên**, `/following-sibling::*` đi **ngang**, `/ancestor::*` đi **lên nhiều cấp**.
 
-**Trục (axes)** hay dùng khi cần đi ngang/lên:
-
-| Trục | Nghĩa | Ví dụ |
-|---|---|---|
-| `following-sibling::` | anh em đứng sau | `//td[normalize-space() = "John"]/following-sibling::td[1]` (ô kế bên) |
-| `preceding-sibling::` | anh em đứng trước | |
-| `ancestor::` | tổ tiên | `//button/ancestor::tr` |
-| `parent::` hoặc `..` | cha trực tiếp | |
-
 `[1]` sau trục là chọn "cái gần nhất" theo thứ tự trục, không phải đếm vị trí trên cả trang, nên vẫn chấp nhận được khi dùng cùng trục với một neo rõ ràng.
 
 :::warn Mẫu `//tr[...]//button` đã chạy thử: không dùng được trên lab
@@ -180,9 +232,9 @@ Bảng trong lab là các `<div role="row">`, không có `<tr>`. Gõ `//tr[...]`
 :::
 
 
-## Đáp án đã chạy đúng trên lab (L1–L3, đều 100/100)
+## Đáp án đã chạy đúng trên lab (L1–L3 và L4-02)
 
-Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải.
+Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải. Các bài chỉ khác tên đã gộp vào một dòng. Mọi dòng L1–L3 đạt 100/100; L3-12, L3-13, L4-02 mới Check (khớp 1/1, không cảnh báo), chưa Submit.
 
 | Bài | Đề tóm tắt | XPath | Cách nghĩ |
 |---|---|---|---|
@@ -202,17 +254,21 @@ Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải.
 | L2-08 | nội dung toast | `//*[contains(@class, "oxd-toast")]//*[normalize-space(text()) = "Successfully Saved"]` | khoanh vào container toast rồi lấy text |
 | L2-09 | option "Admin" trong listbox | `//*[@role = "listbox"]//*[@role = "option" and normalize-space() = "Admin"]` | "Admin" xuất hiện nhiều nơi, lấy đúng cái là `option` trong `listbox` |
 | L2-10 | ô First Name trong form | `//form//input[@name = "firstName"]` | khoanh vào `form`, dùng `name` thay vì `@value` (value thay đổi) |
-| L3-01 (và L3-02) | ô theo label "Employee Id" (L3-02 đổi tên label) | `//label[normalize-space() = "Employee Id"]/parent::*/following-sibling::*//input` | label và ô nằm ở hai khối anh em: label, lên cha, sang khối kế, xuống input |
-| L3-03 | giá trị đang chọn của "Job Title" | `//label[normalize-space() = "Job Title"]/parent::*/following-sibling::*//*[contains(@class, "oxd-select-text-input")]` | cùng mẫu L3-01 nhưng đích là div giá trị đang chọn (class `oxd-select-text-input`) |
+| L3-01 (L3-02, L3-06) | ô theo label "Employee Id" (L3-02 đổi tên label; L3-06 đích là `textarea` "Comments") | `//label[normalize-space() = "Employee Id"]/parent::*/following-sibling::*//input` | label và ô nằm ở hai khối anh em: label, lên cha, sang khối kế, xuống ô. Đổi `input` thành `textarea` cho L3-06 |
+| L3-03 | giá trị đang chọn của "Job Title" | `//label[normalize-space() = "Job Title"]/parent::*/following-sibling::*//*[contains(@class, "oxd-select-text-input")]` | cùng mẫu L3-01, đích là div giá trị đang chọn |
 | L3-04 | nút gạt "Create Login Details" | `//*[normalize-space(text()) = "Create Login Details"]/following-sibling::*//*[contains(@class, "oxd-switch-input")]` | chữ ở thẻ `p`, nút gạt nằm trong khối anh em kế sau |
 | L3-05 | radio "Enabled" trong nhóm Status | `//label[normalize-space() = "Status"]/ancestor::*[contains(@class, "oxd-input-group")]//label[normalize-space() = "Enabled"]/*[contains(@class, "oxd-radio-input")]` | label "Status", lên khung nhóm, xuống label "Enabled", lấy ô tròn bên trong |
-| L3-06 | textarea "Comments" | `//label[normalize-space() = "Comments"]/parent::*/following-sibling::*//textarea` | cùng mẫu L3-01, đích là `textarea` |
-| L3-07 | nút Edit của dòng ID 0312 | `//*[normalize-space(text()) = "0312"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-pencil")]]` | neo ô ID, lên dòng, xuống nút có icon bút chì |
-| L3-08 | nút Delete của dòng fiona.grace | `//*[normalize-space(text()) = "fiona.grace"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-trash")]]` | như L3-07 nhưng icon thùng rác |
-| L3-09 | (Java) mọi ô của cột N | xem phần Java bên dưới | Java trả về chuỗi XPath, `%s` là số cột |
-| L3-10 | (Java) ô nhập theo label bất kỳ | `//label[normalize-space() = "%s"]/parent::*/following-sibling::*//input` | như L3-01 nhưng tên label là tham số `%s` |
-| L3-11 | (Java) nút Edit theo tên | `//*[@role = 'table']//*[normalize-space() = '%s']/ancestor::*[@role = 'row']//button[.//*[contains(@class, 'bi-pencil')]]` | như L3-07 nhưng tên là `%s` |
+| L3-07 (L3-08) | nút Edit của dòng ID 0312 (L3-08: nút Delete của fiona.grace, đổi `bi-pencil` thành `bi-trash`) | `//*[normalize-space(text()) = "0312"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-pencil")]]` | neo ô ID, lên dòng, xuống nút có icon bút chì |
 | OHRM-07 (bài 31) | nút Edit của "John Smith" | `//*[@role = "table"]//*[normalize-space() = "John Smith"]/following-sibling::*[@role = "cell"]//button[@id = "pim-edit-btn-john-smith"]` | neo ô tên, sang ô anh em, xuống nút; **phải có khung bảng** |
+| L3-09 (Java) | mọi ô của cột N | `//*[@role = "table"]//*[@role = "row"]/*[@role = "cell"][%s]` | `%s` là số cột; `[N]` được phép vì là cột dữ liệu |
+| L3-10 (Java) | ô nhập theo label bất kỳ | `//label[normalize-space() = "%s"]/parent::*/following-sibling::*//input` | như L3-01, tên label là `%s` |
+| L3-11 (Java) | nút Edit theo tên | `//*[@role = 'table']//*[normalize-space() = '%s']/ancestor::*[@role = 'row']//button[.//*[contains(@class, 'bi-pencil')]]` | như L3-07, tên là `%s` |
+| L3-12 (Java) | ô theo tên nhân viên và số cột | `//*[@role = 'table']//*[normalize-space() = '%s']/ancestor::*[@role = 'row']/*[@role = 'cell'][%d]` | như L3-11 nhưng dừng ở ô: `%s` tên, `%d` số cột. Bỏ `@role = 'cell'` bị XP002; thay `ancestor::` bằng `[.//...]` bị XP010 |
+| L3-13 (Java) | mục menu theo tab topbar | `//*[normalize-space() = '%s']/following-sibling::*[@role = 'menu']//*[@role = 'menuitem' and normalize-space() = '%s']` | neo tab, sang dropdown anh em, xuống menuitem. Neo bằng `span` thì bị XP008, nên dùng `*` |
+| L4-02 (`XP-TAP-02`, bài 36) | radio "Male" đứng **trước** label | `//label[normalize-space() = "Male"]/preceding-sibling::input[@type = "radio"]` | trục lùi. Không viết `preceding-sibling::*//input`: trục đã trỏ đúng input, `//input` lại tìm bên trong nó nên ra 0 |
+| L4-05 (`XP-TAP-05`, bài 39) | link "Laptops" trong menu hover "Point Me" | `//*[normalize-space() = "Point Me"]/following-sibling::*[contains(@class, "dropdown-content")]//a[normalize-space() = "Laptops"]` | `[...]` chỉ lọc, không đổi phần tử được chọn: muốn lấy link phải đi xuống `//a`. Bước khung cần class cụ thể, nếu chỉ `following-sibling::*` thì dính XP009 |
+| L4-06 (`XP-TAP-06`, bài 40) | giá sách "Master In Java" | `//table[@id = "BookTable"]//*[normalize-space() = "Master In Java"]/following-sibling::*[normalize-space() = "2000"]` | đạt 100/100. Ngoài đời bền hơn: hàng theo tên, cột theo tiêu đề (xem mục `count()`) |
+| L4 `XP-TAP-10` (bài 44) | ô CPU (%) của hàng Chrome, hàng và cột xáo mỗi lần | `//table[@id = "taskTable"]//td[normalize-space() = "Chrome"]/ancestor::tr/td[count(//table[@id = "taskTable"]//th[normalize-space() = "CPU (%)"]/preceding-sibling::th) + 1]` | neo tên, lên hàng, lấy ô ở cột có số thứ tự tính từ tiêu đề. Bản gọn: `…//td[normalize-space() = "Chrome"]/following-sibling::*[@data-metric = "cpu"]` |
 
 ### Giải thích nhanh các bài L3 (đọc đề rồi nghĩ theo các bước này)
 
@@ -243,7 +299,7 @@ Cách giải: tìm label bằng text, `parent::*` lên khối nhãn, `following-
 5. **Dòng của bảng là `div role="row"`**, không phải `tr`.
 6. **Nhóm radio/checkbox**: neo vào label của nhóm, `ancestor::` lên khung nhóm (`oxd-input-group`) rồi mới đi xuống label con. Bản đầu của L3-05 (`parent::*/following-sibling::*` rồi `//label`) bị **50/100**: dài thừa (XP011) và `//` đi xuống không có khung chứa (XP009).
 
-### Java: viết locator có tham số (L3-09, 10, 11)
+### Java: viết locator có tham số (L3-09 đến L3-13)
 
 Đề yêu cầu một phương thức Java trả về XPath, dùng `String.format` với `%s`. Ô soạn thảo là textarea, **gõ trên một dòng, không để comment**, Ctrl+Enter để kiểm tra:
 
@@ -276,15 +332,59 @@ Lỗi hay gặp khi viết hàm Java locator:
 - `%s` nằm **trong dấu nháy** của XPath: `"%s"` hoặc `'%s'`, không để trần.
 - XPath 1.0 **không có `+` để nối chuỗi**, dùng `concat(...)` hoặc truyền đủ `%s`.
 - XPath 1.0 **không có hàm lowercase**: đổi chữ thường ở Java bằng `name.toLowerCase()`, hoặc dùng `translate(...)`.
-- Sau `//` phải có tên thẻ hoặc `*`: `//*[...]`, không phải `//[...]`.
+- Sau `//` hoặc `/` phải có tên thẻ hoặc `*`: `//*[...]`, `/following-sibling::*[...]`, không phải `//[...]` hay `/[...]`. Điều kiện `[...]` dính liền bước, không có `/` ở giữa.
+- Sau `axis::` chỉ viết tên thẻ và điều kiện. Nếu trục đã trỏ đúng phần tử đích thì dừng, đừng thêm `//input` (L4-02 ra 0 phần tử vì lỗi này).
+- Neo bằng `span`, `div`, `p` bị XP008 (thẻ trình bày); neo `*` thì sạch (L3-13).
+- Ô soạn Java không có nút format. Có thể xuống dòng, nhưng mình chỉ thử gõ một dòng; chưa kiểm bản nhiều dòng có được chấm hay không.
 - Đi lên cha viết `/parent::*` hoặc `/..`, không viết dính `parrent..`.
 - Chọn thẳng phần tử đích (nút) bằng điều kiện `button[.//*[...icon...]]` thay vì lấy icon rồi `/parent::*` (bước thừa bị XP011).
+
+### Hàm `count()`: lấy ô theo tên cột (bảng xáo cột)
+
+`count(tập-phần-tử)` trả về **một con số**: tập đó có bao nhiêu phần tử. Con số đặt trong `[ ... ]` thì được hiểu là "phần tử thứ đó". Dùng để hỏi bảng: "tiêu đề này đang ở cột mấy?" rồi lấy ô đúng cột ấy trong hàng cần tìm.
+
+```
+//table[@id = "taskTable"]//td[normalize-space() = "Chrome"]/ancestor::tr/td[count(//table[@id = "taskTable"]//th[normalize-space() = "CPU (%)"]/preceding-sibling::th) + 1]
+```
+
+| Bước | Viết | Làm gì |
+|---|---|---|
+| 1 | `//table[@id = "taskTable"]` | khoanh vào đúng bảng (XP009) |
+| 2 | `//td[normalize-space() = "Chrome"]` | neo vào ô tên "Chrome" |
+| 3 | `/ancestor::tr` | lên đúng hàng của Chrome (XP010: có trục) |
+| 4 | `/td[ ... ]` | xuống các ô của hàng đó, chọn ô thứ N |
+| 5 | `//th[normalize-space() = "CPU (%)"]` | tìm tiêu đề cột CPU |
+| 6 | `/preceding-sibling::th` | các tiêu đề đứng **trước** nó |
+| 7 | `count(...)` | đếm chúng, ví dụ ra 2 |
+| 8 | `+ 1` | cột đầu có 0 tiêu đề phía trước, nên cộng 1: 2 + 1 = cột thứ 3 |
+
+**Ví dụ số (chạy trên bảng thật, trang gốc).** Tiêu đề: `Name | Memory (MB) | CPU (%) | Disk (MB/s) | Network (Mbps)`.
+
+| Phần | Ra gì |
+|---|---|
+| `th[normalize-space() = "CPU (%)"]` | 1 phần tử: tiêu đề "CPU (%)" |
+| `/preceding-sibling::th` | 2 phần tử đứng trước: `Name`, `Memory (MB)` |
+| `count(...)` | **2** |
+| `count(...) + 1` | **3** |
+| `td[3]` của hàng Chrome (`Chrome | 62.4 MB | 7.2% | 0.40 MB/s | 4.1 Mbps`) | **`7.2%`** |
+
+`+ 1` vì `count` chỉ đếm tiêu đề đứng **trước**, mà vị trí cột còn tính cả chính nó. Cột đầu có 0 tiêu đề phía trước, nếu không cộng 1 thì ra `td[0]` và không có ô nào.
+
+Nếu bảng xáo thành `Disk | CPU (%) | Name | ...` thì `count` ra 1, cộng 1 ra 2, lấy `td[2]`; hàng Chrome cũng xáo theo nên ô thứ 2 của hàng đó là ô CPU (mình chưa xáo thử trên lab). Điều kiện để đúng: tiêu đề `th` và ô `td` phải xáo **cùng một cách**. Nếu chỉ header xáo mà body không đổi thì `td[N]` sẽ lệch.
+
+**Lên hàng: `..` hay `ancestor::tr`?** Xáo hàng hay cột không làm `..` hỏng, vì ô "Chrome" vẫn nằm trong đúng `tr` của nó. Chỗ khác nhau là khi dev bọc thêm thẻ quanh chữ (`<td><span>Chrome</span></td>`): neo khớp `span` thì `..` chỉ lên tới ô, còn `ancestor::tr` vẫn lên đúng hàng. Trên bài này `..` Check vẫn 1/1, không cảnh báo, nhưng bài lấy điểm nên giữ `ancestor::tr` cho bền.
+
+Ý tưởng: thứ tự cột bị xáo thì con số tự đổi theo. XP002 (cấm `[N]` cứng) không trừ điểm vì N ở đây được **tính ra**, không gõ cứng.
+
+Bản gọn khi ô có thuộc tính ổn định: `//table[@id = "taskTable"]//td[normalize-space() = "Chrome"]/following-sibling::*[@data-metric = "cpu"]`. Cả hai bản Check đều 1/1, không cảnh báo (chưa Submit). Bản `count()` dùng được cho mọi bảng và an toàn hơn khi Submit thử 9 biến thể DOM; bản `data-metric` ngắn hơn nhưng phụ thuộc dev giữ thuộc tính đó.
+
+Thực tế: có id hoặc `data-testid` thì dùng thẳng. Không có thì hàng theo tên, cột theo tiêu đề như trên. Đừng dùng `[4]` cứng hay chính giá trị cần lấy làm điều kiện tìm.
 
 ## Còn dang dở (làm tiếp lần sau)
 
 - **L3-09** (Java): đã nộp (cổng thi đếm được 9/25).
-- **L3-10, L3-11, OHRM-07 (bài 30, 32, 31)**: mình mới Check khớp, không Submit. Cần vào nộp.
-- Còn từ **bài 33** đến L4 và 17 bài Automation Testing Practice (tổng 51 bài, đã Solved 29).
+- **L3-10, L3-11, L3-12, L3-13, OHRM-07 (bài 30, 32, 33, 34, 31)** và **L4-02 (bài 36)**: mình mới Check khớp, không Submit. Cần vào nộp.
+- Còn từ **bài 35** đến L4 và 17 bài Automation Testing Practice (tổng 51 bài, đã Solved 29).
 - Cổng thi M2: **9/25** bài L3–L4 không hint. Không dùng Reveal Hint.
 
 
