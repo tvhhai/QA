@@ -2,7 +2,7 @@
 
 15 chương · 108 bài tập (chương 12–15 dùng các tính năng Java 21; dự án yêu cầu JDK 25). Mỗi chương là một file Java **khung (stub)** có sẵn đề; bạn viết code rồi **chạy chương trình để xem kết quả in ra** — không dùng test/JUnit.
 
-Tài liệu đọc (lý thuyết, sơ đồ, gợi ý, và **output thật của từng ví dụ**) nằm ở web `../java-basic-docs` (xem README ở đó).
+Tài liệu đọc (lý thuyết, sơ đồ, gợi ý, và **output thật của từng ví dụ**) nằm ở web `../qa-study-hub` (xem README ở đó).
 
 Các bài ghi *"bổ sung từ Automation Coach M1"* là ví dụ lấy từ khóa Automation Coach (bẫy hay gặp: `==` vs `equals`, `&&` vs `&`, `x++ + ++x`, `LocalDate` bất biến, `ThreadLocal`...). Bản tóm tắt cả 10 lesson: [TOM-TAT-M1.md](TOM-TAT-M1.md).
 
@@ -53,7 +53,7 @@ Output in ra chính là phần "Kết quả khi chạy" dưới mỗi ví dụ t
    ├─ chay.ps1        <- chạy 1 chương (ch05) hoặc 1 ví dụ (vidu05)
    ├─ verify.ps1      <- kiểm tra bộ bài: phủ đáp án lên rồi chạy hết, phải 0 chưa đúng
    ├─ lay-output.ps1  <- chạy mọi ViDuNN rồi cập nhật khối "Kết quả" trên web tài liệu
-   └─ chen-output.py  <- (lay-output.ps1 gọi) chèn output vào java-basic-docs
+   └─ chen-output.py  <- (lay-output.ps1 gọi) chèn output vào qa-study-hub
 ```
 
 | Chương | Chủ đề | Class |

@@ -65,7 +65,7 @@ public class ViDu15 {
         vd("ch15#3", "switch pattern trên sealed");
         System.out.println(dienTich(new ChuNhat(2, 3)));
         System.out.println(dienTich(new TamGiac(4, 5)));
-        System.out.printf("%.2f%n", dienTich(new Tron(1)));
+        System.out.printf(java.util.Locale.ROOT, "%.2f%n", dienTich(new Tron(1)));
 
         vd("ch15#4", "switch với guard (when) và null");
         for (Object o : new Object[] {null, 5, 500, "abc", 3.5}) {

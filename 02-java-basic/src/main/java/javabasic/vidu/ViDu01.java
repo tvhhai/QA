@@ -45,7 +45,7 @@ public class ViDu01 {
 
         vd("ch01#5", "In và định dạng");
         System.out.println("Tổng = " + 5);          // nối chuỗi bằng dấu +
-        System.out.printf("%.2f%n", 3.14159);       // %n = xuống dòng
+        System.out.printf(java.util.Locale.ROOT, "%.2f%n", 3.14159);       // %n = xuống dòng
         String s = String.format("%02d:%02d", 5, 7); // %02d = số nguyên, đệm 0 cho đủ 2 chữ số
         System.out.println(s);
         // Đọc từ bàn phím (cần người dùng gõ nên ví dụ này không tự chạy):

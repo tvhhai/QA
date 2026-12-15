@@ -1,4 +1,4 @@
-﻿# Chạy mọi ViDuNN rồi chèn output thật vào tài liệu web (java-basic-docs). Đứng ở 02-java-basic:
+﻿# Chạy mọi ViDuNN rồi chèn output thật vào tài liệu web (qa-study-hub). Đứng ở 02-java-basic:
 #   .\tools\lay-output.ps1
 [Console]::OutputEncoding = [Text.Encoding]::UTF8   # để đọc đúng tiếng Việt từ Java
 $root = Split-Path $PSScriptRoot

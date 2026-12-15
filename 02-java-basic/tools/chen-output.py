@@ -1,4 +1,4 @@
-"""Chèn output thật của các ViDuNN vào tài liệu web (java-basic-docs).
+"""Chèn output thật của các ViDuNN vào tài liệu web (qa-study-hub).
 
 Cách dùng:  python tools/chen-output.py <thu-muc-chua-ViDuNN.txt>
 Mỗi file ViDuNN.txt là output khi chạy javabasic.vidu.ViDuNN; dòng "── Ví dụ chNN#k: ... ──"
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 nguon = Path(sys.argv[1])
-chuong = Path(__file__).resolve().parent.parent.parent / 'java-basic-docs/src/content/chapters'
+chuong = Path(__file__).resolve().parent.parent.parent / 'qa-study-hub/src/content/chapters'
 MARK = re.compile(r'^── Ví dụ (ch\d+)#(\d+): .* ──$')
 
 outs = {}   # (ch, k) -> text

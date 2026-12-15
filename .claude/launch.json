@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "java-docs",
+      "name": "qa-study-hub",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "java-basic-docs", "run", "dev", "--", "--port", "5173", "--strictPort"],
+      "runtimeArgs": ["--prefix", "qa-study-hub", "run", "dev", "--", "--port", "5173", "--strictPort"],
       "port": 5173
     }
   ]
