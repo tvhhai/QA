@@ -26,6 +26,64 @@ Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPa
 | lên phần tử cha | `..` hoặc `parent::*` | `//td[...]/..` |
 
 
+## Thuật ngữ XPath (Việt, Anh, nghĩa)
+
+**Trục** tiếng Anh là **axis** (số nhiều: **axes**). Trục là "hướng đi" từ phần tử hiện tại trong cây HTML: đi lên cha, xuống con, sang anh em... Cú pháp: `tên-trục::thẻ`, ví dụ `parent::div`.
+
+| Tiếng Anh | Tiếng Việt thường gọi | Nghĩa, ví dụ |
+|---|---|---|
+| **DOM** (Document Object Model) | cây HTML của trang | trang web được trình duyệt xếp thành cây các phần tử lồng nhau |
+| **node** | nút | một mắt trong cây: phần tử, thuộc tính hoặc đoạn text |
+| **element** | phần tử | một thẻ HTML, ví dụ `<input>` |
+| **attribute** | thuộc tính | cặp `tên="giá trị"` trong thẻ: `id`, `name`, `class`... |
+| **text node** | nút text | chữ nằm giữa thẻ mở và thẻ đóng |
+| **tag name** | tên thẻ | `div`, `button`, `a`... |
+| **XPath expression** | biểu thức XPath | cả chuỗi bạn gõ |
+| **location path** | đường dẫn định vị | chuỗi các bước nối bằng `/`, chỉ ra phần tử cần tìm |
+| **step** | bước | một đoạn `trục::thẻ[điều kiện]` giữa hai dấu `/` |
+| **context node** | nút hiện tại | phần tử mà bước kế tiếp xuất phát từ đó |
+| **absolute path** | đường dẫn tuyệt đối | bắt đầu bằng `/` từ gốc, kiểu `/html/body/div`; **dễ vỡ** |
+| **relative path** | đường dẫn tương đối | bắt đầu bằng `//` hoặc `.`; nên dùng |
+| **axis** | trục | hướng đi, xem bảng ngay dưới |
+| **predicate** | điều kiện lọc | phần trong `[ ... ]`, ví dụ `[@id = "x"]` |
+| **wildcard** | ký tự đại diện | `*` = thẻ nào cũng được |
+| **function** | hàm | `contains()`, `starts-with()`, `normalize-space()`, `not()`, `text()` |
+| **operator** | toán tử | `=`, `!=`, `and`, `or` |
+| **node-set** | tập phần tử khớp | kết quả của biểu thức; mong đợi đúng 1 phần tử |
+| **match** | khớp | phần tử nằm trong kết quả; "1 of 1" là khớp đúng 1 |
+
+**Các trục hay gặp** (nhớ theo quan hệ họ hàng):
+
+| Tiếng Anh | Nghĩa | Hướng |
+|---|---|---|
+| `child::` (mặc định) | con trực tiếp | xuống 1 cấp |
+| `descendant::` (`//`) | con cháu mọi cấp | xuống nhiều cấp |
+| `parent::` (`..`) | cha trực tiếp | lên 1 cấp |
+| `ancestor::` | cha, ông, cụ... (tổ tiên) | lên nhiều cấp |
+| `following-sibling::` | anh em đứng **sau**, cùng cha | ngang |
+| `preceding-sibling::` | anh em đứng **trước**, cùng cha | ngang |
+| `following::` | mọi phần tử đứng sau trong tài liệu | sau |
+| `self::` (`.`) | chính nó | |
+
+**Thuật ngữ về cách viết locator và kiểm thử:**
+
+| Tiếng Anh | Nghĩa |
+|---|---|
+| **locator** | cách để tìm phần tử (XPath, CSS, id...) |
+| **anchor** (neo) | điểm tựa ổn định để bám vào: id, thuộc tính, text |
+| **scope / container scoping** | khoanh vùng: tìm trong khung chứa (dialog, form) thay vì cả trang |
+| **brittle / fragile** | dễ vỡ: DOM đổi chút là hỏng |
+| **resilient / robust** | bền: DOM đổi nhẹ vẫn chạy |
+| **flaky test** | test lúc đúng lúc sai, thường do locator hoặc chờ chưa đủ |
+| **dynamic id** | id sinh tự động, mỗi lần tải khác nhau (`oxd-input-45`) |
+| **positional index** | chỉ mục vị trí `[3]`; thường bị cấm |
+| **mutation test** (Coach: M1 đến M9) | đổi giao diện theo 9 kiểu rồi chạy lại XPath để xem còn đúng không |
+| **semantic attribute** | thuộc tính mang ý nghĩa: `name`, `type`, `role`, `aria-label` |
+| **ARIA role** | thuộc tính `role` cho trình đọc màn hình: `dialog`, `alert`, `listbox`, `row` |
+| **Page Object** | một class chứa mọi locator của một trang |
+| **data-testid** | thuộc tính dành riêng cho test, dev cam kết không đổi |
+| **variant** | bản giao diện bị xáo của lab (nút New Variant) |
+
 ## Thang ưu tiên chọn neo (từ bền nhất xuống)
 
 1. **Thuộc tính dành riêng cho test**: `data-testid`, `data-test`, `data-qa`. Dev cam kết không đổi, nên bền nhất. Nếu app chưa có thì **xin dev thêm** (rẻ hơn nhiều so với sửa test mỗi lần dev đổi giao diện). Trong lab Coach thường không có, nên bỏ qua bước này.
