@@ -54,6 +54,13 @@ public abstract class BaseUiTest {
         if (playwright != null) playwright.close();
     }
 
+    /**
+     * Vì sao mỗi test một BrowserContext mới thay vì mở Browser mới (M3 Lesson 1, Q1):
+     *  - Context giống hồ sơ ẩn danh nằm trong 1 tiến trình Browser: tạo mất vài mili-giây,
+     *    còn mở Browser mới mất vài giây và tốn RAM.
+     *  - Mỗi context có cookie, localStorage, session riêng, nên test này không làm bẩn test khác.
+     *  - Nhờ vậy vừa chạy nhanh, vừa cách ly, vừa chạy song song an toàn.
+     */
     @BeforeEach
     void createContext() {
         context = browser.newContext(new Browser.NewContextOptions()
@@ -66,6 +73,12 @@ public abstract class BaseUiTest {
         page = context.newPage();
     }
 
+    /**
+     * Thứ tự đóng (M3 Lesson 1, Checkpoint): tạo từ ngoài vào trong
+     * (Playwright, Browser, BrowserContext, Page), đóng ngược lại (page, context, browser, playwright).
+     * Ở đây: mỗi test đóng context (kéo theo page) trong finally; cả class đóng browser rồi playwright
+     * trong closeBrowser(). Không có finally thì test lỗi sẽ để rò tiến trình trình duyệt.
+     */
     @AfterEach
     void closeContext(TestInfo info) throws IOException {
         try {

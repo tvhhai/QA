@@ -22,6 +22,13 @@ public class TodoPage {
         this.url = url;
     }
 
+    /**
+     * Mở trang rồi chờ ô nhập hiện ra (M3 Lesson 1).
+     * Dùng waitFor() hoặc assertThat(...) vì chúng TỰ CHỜ/THỬ LẠI. Đừng đọc ngay page.url() hay
+     * locator.isVisible() rồi so sánh: đó chỉ là ảnh chụp tại một thời điểm, trang chuyển chậm
+     * thì kết quả sai và test chạy lúc đúng lúc sai (flaky).
+     * Muốn kiểm tra URL sau khi chuyển trang: assertThat(page).hasURL(Pattern.compile(".*dashboard.*")).
+     */
     public TodoPage open() {
         page.navigate(url);
         newTodoInput().waitFor();
