@@ -1,22 +1,21 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
-import Tag from 'primevue/tag'
-import ProgressBar from 'primevue/progressbar'
+import { RouterLink, useRouter } from 'vue-router'
 import DocShell from '@/components/DocShell.vue'
 import BlockList from '@/components/BlockList.vue'
 import { getPage, pagesInGroup } from '@/content'
 import { groupLabel } from '@/content/nav'
-import { useProgress } from '@/stores/progress'
 
 const props = defineProps<{ id: string }>()
-const progress = useProgress()
 const page = computed(() => getPage(props.id))
 const siblings = computed(() => (page.value ? pagesInGroup(page.value.group) : []))
 const idx = computed(() => siblings.value.findIndex((p) => p.id === props.id))
 const prev = computed(() => siblings.value[idx.value - 1])
 const next = computed(() => siblings.value[idx.value + 1])
-const read = computed(() => progress.sectionsProgress(page.value?.sections.map((s) => s.id) ?? []))
+const router = useRouter()
+function changePage(event: Event) {
+  router.push({ name: 'page', params: { id: (event.target as HTMLSelectElement).value } })
+}
 </script>
 
 <template>
@@ -24,28 +23,22 @@ const read = computed(() => progress.sectionsProgress(page.value?.sections.map((
     <template #head>
       <nav class="crumbs" aria-label="Đường dẫn">
         <RouterLink to="/">Trang chủ</RouterLink><i class="pi pi-angle-right"></i>
-        <span>{{ groupLabel(page.group) }}</span><i class="pi pi-angle-right"></i>
-        <b>{{ page.navTitle }}</b>
+        <span>{{ groupLabel(page.group) }}</span>
       </nav>
       <header class="chapter-head">
-        <div class="kicker"><i :class="page.icon"></i> {{ groupLabel(page.group) }}</div>
         <h1>{{ page.title }}</h1>
         <p>{{ page.summary }}</p>
-        <div class="chip-row">
-          <Tag icon="pi pi-list" :value="`${page.sections.length} mục`" severity="secondary" />
-          <Tag icon="pi pi-clock" :value="`~${page.minutes} phút đọc`" severity="secondary" />
-          <Tag v-if="siblings.length > 1" icon="pi pi-folder" :value="`Trang ${idx + 1}/${siblings.length} trong nhóm`" severity="info" />
-        </div>
-        <div class="head-progress">
-          <ProgressBar :value="read.percent" :showValue="false" style="height:6px" />
+        <div class="chapter-meta">
+          <span>{{ page.minutes }} phút đọc</span>
+          <label v-if="siblings.length > 1" class="related">
+            Bài {{ idx + 1 }} / {{ siblings.length }} <i class="pi pi-chevron-down" aria-hidden="true"></i>
+            <select :value="page.id" aria-label="Chuyển bài cùng nhóm" @change="changePage">
+              <option v-for="p in siblings" :key="p.id" :value="p.id">{{ p.navTitle }}</option>
+            </select>
+          </label>
         </div>
       </header>
       <div v-if="page.intro.length" class="doc-intro"><BlockList :blocks="page.intro" /></div>
-      <nav v-if="siblings.length > 1" class="sib-tabs" aria-label="Các trang cùng nhóm">
-        <RouterLink v-for="p in siblings" :key="p.id" :to="{ name: 'page', params: { id: p.id } }" class="sib-tab" :class="{ on: p.id === page.id }">
-          <i :class="p.icon"></i>{{ p.navTitle }}
-        </RouterLink>
-      </nav>
     </template>
 
     <template #foot>
@@ -61,3 +54,11 @@ const read = computed(() => progress.sectionsProgress(page.value?.sections.map((
   </DocShell>
   <div v-else class="empty"><i class="pi pi-question-circle"></i>Không tìm thấy trang này.</div>
 </template>
+
+<style scoped>
+.related { position: relative; display: inline-flex; gap: 8px; align-items: center; min-height: 36px; color: var(--primary); font-weight: 600; }
+.related i { font-size: 11px; }
+.related:focus-within { outline: 2px solid var(--primary); outline-offset: 3px; }
+select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: inherit; }
+.chapter-meta { align-items: center; }
+</style>

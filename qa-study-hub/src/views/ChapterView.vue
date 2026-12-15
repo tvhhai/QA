@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import ProgressBar from 'primevue/progressbar'
-import Tag from 'primevue/tag'
 import DocShell from '@/components/DocShell.vue'
 import JavaFiles from '@/components/JavaFiles.vue'
 import { getChapter, getChapters } from '@/content'
@@ -16,7 +14,11 @@ const idx = computed(() => chapters.findIndex((c) => c.id === props.id))
 const prev = computed(() => chapters[idx.value - 1])
 const next = computed(() => chapters[idx.value + 1])
 const pct = computed(() => (chapter.value ? progress.chapterProgress(chapter.value) : { percent: 0, done: 0, total: 0 }))
-const extraToc = [{ id: 'ma-nguon', title: 'Làm bài tập trên máy', icon: 'pi pi-github' }]
+const firstExercise = computed(() => chapter.value?.sections.find(s => s.exercises.length))
+const practice = computed(() => chapter.value?.sections.flatMap(s =>
+  s.blocks.flatMap(b => 'anchor' in b && b.anchor ? [b.anchor] : [])
+) ?? [])
+const extraToc = [{ id: 'ma-nguon', title: 'Làm bài tập trên máy', icon: 'pi pi-file' }]
 </script>
 
 <template>
@@ -28,23 +30,20 @@ const extraToc = [{ id: 'ma-nguon', title: 'Làm bài tập trên máy', icon: '
         <b>Chương {{ chapter.order }}</b>
       </nav>
       <header class="chapter-head">
-        <div class="kicker"><i :class="chapter.icon"></i> Chương {{ chapter.order }}</div>
         <h1>{{ chapter.title }}</h1>
         <p>{{ chapter.summary }}</p>
-        <div class="chip-row">
-          <Tag icon="pi pi-clock" :value="chapter.time" severity="secondary" />
-          <Tag icon="pi pi-list-check" :value="`${chapter.exerciseCount} bài tập`" severity="warn" />
-          <Tag icon="pi pi-file" :value="chapter.cls + '.java'" severity="info" />
-        </div>
-        <div class="head-progress">
-          <ProgressBar :value="pct.percent" :showValue="false" style="height:6px" />
-          <small>{{ pct.done }}/{{ pct.total }} mục hoàn thành ({{ pct.percent }}%)</small>
+        <div class="chapter-meta">
+          <span>{{ chapter.time }}</span>
+          <RouterLink v-if="practice.length" :to="{ hash: '#' + practice[0] }">Thử tương tác ({{ practice.length }})</RouterLink>
+          <RouterLink v-if="firstExercise" :to="{ hash: '#' + firstExercise.id }">{{ chapter.exerciseCount }} bài tập</RouterLink>
+          <RouterLink :to="{ hash: '#ma-nguon' }">{{ chapter.cls }}.java</RouterLink>
+          <span>{{ pct.done }}/{{ pct.total }} mục hoàn thành</span>
         </div>
       </header>
     </template>
 
     <section id="ma-nguon" class="section toc-target">
-      <div class="section-head"><span class="sec-num"><i class="pi pi-github" style="font-size:16px"></i></span><h2>Làm bài tập trên máy</h2></div>
+      <div class="section-head"><h2>Làm bài tập trên máy</h2></div>
       <div class="how-to">
         <div class="step"><b>1</b><div>Mở thư mục <code>02-java-basic</code> bằng IDE (IntelliJ / VS Code), mở file <code>{{ chapter.files.stub }}</code>.</div></div>
         <div class="step"><b>2</b><div>Viết code thay các dòng <code>TODO</code> theo đề ở trên.</div></div>

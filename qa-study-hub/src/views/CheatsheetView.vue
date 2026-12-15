@@ -2,54 +2,60 @@
 // Cheatsheet: mỗi mục = 1 file content/cheatsheet/*.md (front matter: group, icon, title).
 // Bố cục masonry: chia thẻ vào N cột (theo bề ngang), mỗi thẻ vào cột đang thấp nhất.
 // Thẻ cao đúng theo nội dung, thứ tự đọc vẫn từ trái sang phải.
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useElementSize, useStorage } from '@vueuse/core'
 import BlockList from '@/components/BlockList.vue'
 import { getCheats } from '@/content'
+import { normalizeSearch } from '@/lib/search'
 import { plain } from '@/lib/markdown'
 
 const GROUPS = [
-  { id: 'all', label: 'Tất cả', icon: 'pi pi-th-large' },
-  { id: 'java', label: 'Java', icon: 'pi pi-code' },
-  { id: 'xpath', label: 'XPath', icon: 'pi pi-search' },
-  { id: 'playwright', label: 'Playwright', icon: 'pi pi-globe' },
+  { id: 'all', label: 'Tất cả' },
+  { id: 'java', label: 'Java' },
+  { id: 'xpath', label: 'XPath' },
+  { id: 'playwright', label: 'Playwright' },
 ]
 const route = useRoute()
 const router = useRouter()
 const items = getCheats()
 const q = useStorage('jbd-cheat-q', '')
+q.value = q.value.trim()
 const showTips = useStorage('jbd-cheat-tips', true)
 const active = computed({
-  get: () => (typeof route.query.g === 'string' ? route.query.g : 'java'),
+  get: () => (typeof route.query.g === 'string' && GROUPS.some(g => g.id === route.query.g) ? route.query.g : 'java'),
   set: (g: string) => router.replace({ query: { ...route.query, g } }),
 })
 
 const visible = computed(() => {
-  const s = q.value.trim().toLowerCase()
+  const s = normalizeSearch(q.value)
   const inGroup = active.value === 'all' ? items : items.filter((i) => i.group === active.value)
   if (!s) return inGroup
-  return items.filter((i) => (i.title + ' ' + i.text).toLowerCase().includes(s))
+  return inGroup.filter((i) => normalizeSearch(i.title + ' ' + i.text).includes(s))
 })
 const count = (g: string) => (g === 'all' ? items.length : items.filter((i) => i.group === g).length)
 const blocksOf = (it: (typeof items)[number]) => (showTips.value ? it.blocks : it.blocks.filter((b) => b.type !== 'callout'))
-const tipCount = (it: (typeof items)[number]) => it.blocks.filter((b) => b.type === 'callout').length
 
-function jump(key: string) {
+function jump(event: Event) {
+  const select = event.target as HTMLSelectElement
+  const key = select.value
+  select.value = ''
   document.getElementById('cheat-' + key)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
-onMounted(async () => {
+watch(() => route.hash, async () => {
   if (route.hash) {
     q.value = ''
     await nextTick()
-    document.querySelector(route.hash)?.scrollIntoView({ block: 'start' })
+    document.getElementById(route.hash.slice(1))?.scrollIntoView({ block: 'start' })
   }
-})
+}, { immediate: true })
 const hitTitle = (t: string) => plain(t)
 
 const grid = ref<HTMLElement | null>(null)
 const { width } = useElementSize(grid)
-const colCount = computed(() => Math.max(1, Math.floor((width.value + 16) / 396)))
+const singleColumn = useStorage('jbd-cheat-single', false)
+const canSplit = computed(() => width.value >= 940 && visible.value.length > 1)
+const colCount = computed(() => canSplit.value && !singleColumn.value ? 2 : 1)
 // Ước lượng chiều cao bằng số dòng nội dung (mỗi dòng code/bảng/gạch đầu dòng ~ 1 đơn vị).
 // Lần đầu dùng ước lượng; sau khi vẽ xong thì đo chiều cao thật (px) và chia lại cho đều.
 const measured = ref<Record<string, number>>({})
@@ -79,41 +85,56 @@ watch([colCount, showTips, visible], async () => {
 
 <template>
   <div class="cheat-page">
-    <header class="cheat-head">
-      <h1 class="page-title"><i class="pi pi-bolt"></i> Cheatsheet</h1>
-      <p class="page-sub">Tra nhanh cú pháp hay quên, kèm <b>mẹo</b> và <b>chỗ dễ sai</b>. Mỗi khối code có nút sao chép.</p>
-    </header>
-
+    <h1 class="page-title">Cheatsheet</h1>
+    <p class="page-sub">Tra cứu cú pháp Java, XPath và Playwright.</p>
     <div class="cheat-bar">
-      <div class="cheat-tabs" role="tablist">
-        <button v-for="g in GROUPS" :key="g.id" type="button" role="tab" class="cheat-tab" :aria-selected="active === g.id && !q" :class="{ on: active === g.id && !q }"
-          @click="active = g.id; q = ''">
-          <i :class="g.icon"></i> {{ g.label }} <small>{{ count(g.id) }}</small>
+      <div class="cheat-tabs" role="group" aria-label="Chủ đề">
+        <button v-for="g in GROUPS" :key="g.id" type="button" :aria-pressed="active === g.id" @click="active = g.id">
+          {{ g.label }} <small>{{ count(g.id) }}</small>
         </button>
       </div>
-      <label class="cheat-switch"><input v-model="showTips" type="checkbox" /> Hiện mẹo &amp; dễ sai</label>
-      <span class="cheat-search">
-        <i class="pi pi-search"></i>
-        <input v-model="q" type="search" placeholder="Tìm: stream, following-sibling, check()…" aria-label="Tìm trong cheatsheet" />
-        <small v-if="q">{{ visible.length }} kết quả</small>
-      </span>
+      <input v-model="q" type="search" @blur="q = q.trim()" placeholder="Tìm trong chủ đề" aria-label="Tìm trong cheatsheet" />
+      <select v-if="visible.length" aria-label="Đi tới mục" @change="jump">
+        <option disabled selected value="">Đi tới mục ({{ visible.length }})</option>
+        <option v-for="it in visible" :key="it.key" :value="it.key">{{ hitTitle(it.title) }}</option>
+      </select>
+      <label v-if="canSplit"><input v-model="singleColumn" type="checkbox" /> Một cột</label>
+      <label><input v-model="showTips" type="checkbox" /> Hiện lưu ý</label>
     </div>
-
-    <nav class="cheat-jump" aria-label="Nhảy tới mục">
-      <button v-for="it in visible" :key="it.key" type="button" @click="jump(it.key)"><i class="pi" :class="it.icon"></i>{{ hitTitle(it.title) }}</button>
-    </nav>
-
-    <p v-if="!visible.length" class="empty"><i class="pi pi-search"></i>Không có mục nào khớp “{{ q }}”.</p>
-    <div ref="grid" class="cheat-masonry" :style="{ gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))` }">
+    <p v-if="!visible.length" role="status">Không tìm thấy kết quả trong chủ đề này.
+      <button type="button" class="clear" @click="q = ''">Xóa tìm kiếm</button>
+    </p>
+    <div ref="grid" class="cheat-masonry" :class="{ single: colCount === 1 }" :style="{ gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))` }">
       <div v-for="(col, ci) in columns" :key="ci" class="cheat-col">
-      <section v-for="it in col" :id="'cheat-' + it.key" :key="it.key" class="cheat-card" :class="'g-' + it.group">
-        <h2>
-          <i class="pi" :class="it.icon"></i><span>{{ it.title }}</span>
-          <small v-if="tipCount(it)" v-tooltip.left="'Số hộp mẹo / dễ sai'"><i class="pi pi-lightbulb"></i>{{ tipCount(it) }}</small>
-        </h2>
-        <BlockList :blocks="blocksOf(it)" />
-      </section>
+        <section v-for="it in col" :id="'cheat-' + it.key" :key="it.key" class="cheat-card">
+          <h2>
+            <small v-if="active === 'all'">{{ GROUPS.find(g => g.id === it.group)?.label }}</small>
+            {{ it.title }}
+          </h2>
+          <BlockList :blocks="blocksOf(it)" />
+        </section>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.cheat-page { max-width: 1280px; margin: auto; }
+.cheat-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0 24px; font-size: 14px; }
+.cheat-tabs { display: flex; gap: clamp(10px, 2vw, 26px); width: 100%; border-bottom: 1px solid var(--line); }
+button { cursor: pointer; background: transparent; color: var(--secondary); padding: 10px 0; border: none; font: inherit; }
+button:hover, .clear { color: var(--primary); text-decoration: underline; }
+button[aria-pressed="true"] { color: var(--primary); box-shadow: inset 0 -2px; font-weight: 600; }
+.cheat-tabs small { margin-left: 3px; }
+select, input[type="search"] { background: var(--card); color: inherit; border: 1px solid var(--line); border-radius: 7px; padding: 0 12px; height: 42px; font: inherit; min-width: 0; }
+select { width: 175px; }
+input[type="search"] { flex: 1; }
+label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+input[type="checkbox"] { accent-color: var(--primary); width: 16px; height: 16px; }
+@media (max-width: 640px) {
+  .cheat-tabs small { display: none; }
+  .cheat-tabs { justify-content: space-between; }
+  input[type="search"] { flex-basis: 100%; }
+  select { flex: 1; }
+}
+</style>

@@ -20,15 +20,15 @@ const showNote = ref(!!progress.getNote(props.section.id))
 <template>
   <section :id="section.id" class="section" :class="{ 'is-done': done, 'is-folded': folded }">
     <div class="section-head">
-      <button type="button" class="sec-fold" :aria-expanded="!folded" :aria-label="folded ? 'Mở section' : 'Thu gọn section'"
+      <button type="button" class="sec-fold" :aria-expanded="!folded" :aria-label="folded ? 'Mở phần' : 'Thu gọn phần'"
         v-tooltip.top="folded ? 'Mở' : 'Thu gọn'" @click="prefs.setFolded(section.id, !folded)">
-        <span class="sec-num">{{ index + 1 }}</span>
+        <span class="sec-num">{{ String(index + 1).padStart(2, '0') }}</span>
         <i class="pi pi-chevron-down sec-chev"></i>
       </button>
       <h2 @click="folded && prefs.setFolded(section.id, false)">{{ section.title }}</h2>
       <span v-if="folded && section.headings.length" class="sec-count">{{ section.headings.length }} mục con</span>
       <Button v-if="done" icon="pi pi-check-circle" text rounded severity="success" aria-label="Đã đọc" v-tooltip.left="'Đã đọc'" @click="progress.toggleSection(section.id)" />
-      <Button :icon="marked ? 'pi pi-bookmark-fill' : 'pi pi-bookmark'" text rounded :severity="marked ? 'warn' : 'secondary'"
+      <Button :icon="marked ? 'pi pi-bookmark-fill' : 'pi pi-bookmark'" text rounded :severity="marked ? 'primary' : 'secondary'"
         :aria-label="marked ? 'Bỏ đánh dấu' : 'Đánh dấu để xem lại'" v-tooltip.left="marked ? 'Bỏ đánh dấu' : 'Đánh dấu để xem lại'"
         @click="progress.toggleBookmark(section.id)" />
     </div>
@@ -37,13 +37,13 @@ const showNote = ref(!!progress.getNote(props.section.id))
       <BlockList :blocks="section.blocks" />
       <div class="section-foot">
         <Button :severity="done ? 'success' : 'secondary'" :outlined="!done" size="small" :icon="done ? 'pi pi-check-circle' : 'pi pi-circle'"
-          :label="done ? 'Đã đọc xong' : 'Đánh dấu đã đọc'" @click="progress.toggleSection(section.id)" />
-        <Button text size="small" icon="pi pi-pencil" :label="showNote ? 'Ẩn ghi chú' : 'Ghi chú cá nhân'" @click="showNote = !showNote" />
+          :label="done ? 'Đã đọc' : 'Đánh dấu đã đọc'" @click="progress.toggleSection(section.id)" />
+        <Button text size="small" icon="pi pi-pencil" :label="showNote ? 'Ẩn ghi chú' : 'Ghi chú'" @click="showNote = !showNote" />
         <Button text size="small" severity="secondary" icon="pi pi-angle-up" label="Thu gọn" class="ml-auto" @click="prefs.setFolded(section.id, true)" />
       </div>
       <div v-if="showNote" class="note-box">
         <Textarea :modelValue="progress.getNote(section.id)" @update:modelValue="progress.setNote(section.id, $event ?? '')" autoResize rows="3"
-          placeholder="Viết ghi chú của riêng bạn cho phần này…" fluid />
+          aria-label="Ghi chú cho phần này" placeholder="Ghi chú được lưu trên trình duyệt này" fluid />
       </div>
     </div>
   </section>

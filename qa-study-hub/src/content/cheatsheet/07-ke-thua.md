@@ -10,7 +10,7 @@ class Circle extends Shape {
     Circle(double r) { super(); this.r = r; }
     @Override double area() { return Math.PI * r * r; }
 }
-interface Printable { void print(); default void hello() { System.out.println("hi"); } }
+interface Printable { void print(); default void hello() { System.out.println("hi"); } } // hi khi gọi hello()
 class Doc implements Printable { public void print() { ... } }
 
 Shape s = new Circle(2);                      // đa hình: biến kiểu cha, object kiểu con
