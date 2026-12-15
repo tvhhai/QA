@@ -1,4 +1,4 @@
-package qa.starter.coach.m3;
+package qa.starter.coach.m3.lesson1;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
