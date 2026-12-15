@@ -4,10 +4,10 @@ import { useEventListener } from '@vueuse/core'
 import Toast from 'primevue/toast'
 import { useToast } from 'primevue/usetoast'
 import AppLayout from './layout/AppLayout.vue'
-import HeaderBrand from './components/HeaderBrand.vue'
-import HeaderSearch from './components/HeaderSearch.vue'
-import HeaderActions from './components/HeaderActions.vue'
-import NavList from './components/NavList.vue'
+import HeaderBrand from './components/navigation/HeaderBrand.vue'
+import HeaderSearch from './components/navigation/HeaderSearch.vue'
+import HeaderActions from './components/navigation/HeaderActions.vue'
+import NavList from './components/navigation/NavList.vue'
 
 const toast = useToast()
 
@@ -25,7 +25,7 @@ useEventListener(document, 'click', async (ev: MouseEvent) => {
 <template>
   <AppLayout>
     <template #brand>
-      <HeaderBrand title="Java Basic" subtitle="Ôn nhanh cho QA" />
+      <HeaderBrand title="QA Study Hub" />
     </template>
     <template #header>
       <div class="app-header-spacer"></div>

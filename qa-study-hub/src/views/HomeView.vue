@@ -1,87 +1,102 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
-import ProgressBar from 'primevue/progressbar'
-import Button from 'primevue/button'
-import Tag from 'primevue/tag'
-import G6Diagram from '@/components/G6Diagram.vue'
+import { RouterLink } from 'vue-router'
 import { getChapters, getPages } from '@/content'
 import { PAGE_GROUPS } from '@/content/nav'
-import type { DiagramSpec } from '@/lib/diagrams'
 import { useProgress } from '@/stores/progress'
 
-const router = useRouter()
 const progress = useProgress()
 const chapters = getChapters()
-
-const sums = computed(() => {
-  let done = 0, total = 0, exs = 0
-  for (const c of chapters) {
-    const p = progress.chapterProgress(c)
-    done += p.done; total += p.total; exs += c.exerciseCount
-  }
-  return { done, total, exs, pct: total ? Math.round((done / total) * 100) : 0 }
-})
-const coach = PAGE_GROUPS.map((g) => ({ ...g, pages: getPages().filter((p) => p.group === g.id) })).filter((g) => g.pages.length)
-const resume = computed(() => chapters.find((c) => progress.chapterProgress(c).percent < 100) || chapters[0])
-
-// Lộ trình = đồ thị G6 bố cục "rắn" 3 hàng, tô màu theo tiến độ; bấm vào ô để mở chương.
-const POS: Record<string, [number, number]> = { ch01: [0, 0], ch02: [1, 0], ch03: [2, 0], ch04: [3, 0], ch05: [3, 1], ch06: [2, 1], ch07: [1, 1], ch08: [0, 1], ch09: [0, 2], ch10: [1, 2], ch11: [2, 2], ch12: [3, 2], ch13: [3, 3], ch14: [2, 3], ch15: [1, 3] }
-const roadmap = computed<DiagramSpec>(() => ({
-  height: 445, interactive: true,
-  nodes: chapters.map((c) => {
-    const p = progress.chapterProgress(c).percent
-    const [col, row] = POS[c.id] || [0, 0]
-    return { id: c.id, label: `${c.order}. ${c.short || c.title}\n${p}%`, kind: p === 100 ? ('green' as const) : p > 0 ? ('main' as const) : ('blue' as const), w: 190, x: 110 + col * 235, y: 50 + row * 115 }
-  }),
-  edges: chapters.slice(1).map((c, i) => ({ s: chapters[i].id, t: c.id, label: '' })),
-}))
-const open = (id: string) => router.push({ name: 'chapter', params: { id } })
+const lessons = computed(() => chapters.map(c => ({ ...c, ...progress.chapterProgress(c) })))
+const resume = computed(() => lessons.value.find(c => c.done < c.total))
+const completed = computed(() => lessons.value.filter(c => c.done === c.total).length)
+const pages = getPages()
+const coach = PAGE_GROUPS.map(g => ({
+  ...g, pages: pages.filter(p => p.group === g.id),
+})).filter(g => g.pages.length)
 </script>
 
 <template>
-  <div>
-    <section class="hero">
-      <h1>Ôn Java trong {{ chapters.length }} chương</h1>
-      <p>Tài liệu ngắn gọn + bài tập chạy code thật (in kết quả ra màn hình) + output từng ví dụ, viết cho người học QA (Automation) — đọc vừa đủ để cầm được Playwright + JUnit.</p>
-      <div class="hero-stats">
-        <div class="stat"><b>{{ chapters.length }}</b><span>chương</span></div>
-        <div class="stat"><b>{{ sums.exs }}</b><span>bài tập chạy thử</span></div>
-        <div class="stat"><b>{{ sums.pct }}%</b><span>tiến độ của bạn</span></div>
-      </div>
-      <div class="hero-actions">
-        <Button :label="sums.done ? `Tiếp tục: ${resume.title}` : 'Bắt đầu chương 1'" icon="pi pi-play" severity="contrast" raised @click="open(resume.id)" />
-        <RouterLink to="/cheatsheet" style="text-decoration:none"><Button label="Cheatsheet" icon="pi pi-bolt" variant="outlined" severity="contrast" /></RouterLink>
-      </div>
-    </section>
+  <div class="course">
+    <h1>QA Automation</h1>
+    <p>Luyện Java, XPath và Playwright. Dùng bài kiểm thử để đánh giá sản phẩm trước khi triển khai cho người dùng.</p>
+    <div class="actions">
+      <RouterLink v-if="resume" class="start" :to="{ name: 'chapter', params: { id: resume.id } }">
+        {{ completed || resume.done ? 'Tiếp tục' : 'Bắt đầu' }} chương {{ resume.order }}
+        <i class="pi pi-arrow-right" aria-hidden="true"></i>
+      </RouterLink>
+      <strong v-else>Bạn đã hoàn thành tất cả các chương.</strong>
+      <RouterLink to="/cheatsheet">Tra cứu nhanh</RouterLink>
+      <RouterLink :to="{ hash: '#resources' }">Tài liệu Automation</RouterLink>
+    </div>
 
-    <section class="panel">
-      <h2>Lộ trình học</h2>
-      <p class="sub">Mỗi ô là một chương, mũi tên là thứ tự nên học. <b>Bấm vào ô</b> để mở chương. Màu: <Tag value="chưa học" severity="info" /> <Tag value="đang học" severity="warn" /> <Tag value="hoàn thành" severity="success" /></p>
-      <G6Diagram :data="roadmap" caption="Lộ trình chương học (tự cập nhật theo tiến độ)" @node-click="open" />
-    </section>
+    <div class="heading">
+      <h2>Lộ trình Java</h2>
+      <small>Đã xong {{ completed }}/{{ chapters.length }} chương</small>
+    </div>
+    <ol>
+      <li v-for="c in lessons" :key="c.id">
+        <RouterLink class="lesson" :to="{ name: 'chapter', params: { id: c.id } }">
+          <span class="number">{{ String(c.order).padStart(2, '0') }}</span>
+          <div>
+            <strong>{{ c.title }}</strong>
+            <p>{{ c.summary }}</p>
+          </div>
+          <small>{{ c.time }} · {{ c.exerciseCount }} bài tập
+            <b v-if="c.done">{{ c.done === c.total ? 'Hoàn thành' : c.percent + '%' }}</b>
+          </small>
+        </RouterLink>
+      </li>
+    </ol>
 
-    <h2 class="home-h2">Tài liệu Automation Coach</h2>
+    <h2 id="resources" tabindex="-1">Tài liệu Automation</h2>
     <div class="coach-grid">
       <div v-for="g in coach" :key="g.id" class="coach-card">
         <h3><i :class="g.icon"></i> {{ g.label }}</h3>
         <RouterLink v-for="p in g.pages" :key="p.id" :to="{ name: 'page', params: { id: p.id } }" class="coach-link">
-          <i :class="p.icon"></i><span>{{ p.navTitle }}</span><small>{{ p.minutes }}'</small>
+          <i :class="p.icon"></i><span>{{ p.navTitle }}</span><small>{{ p.minutes }} phút</small>
         </RouterLink>
       </div>
     </div>
 
-    <h2 class="home-h2">Tất cả chương Java</h2>
-    <div class="chapter-grid">
-      <RouterLink v-for="c in chapters" :key="c.id" :to="{ name: 'chapter', params: { id: c.id } }" class="ch-card">
-        <div style="display:flex;gap:12px;align-items:center">
-          <span class="ch-icon"><i :class="c.icon"></i></span>
-          <div><small style="color:var(--accent);font-weight:800">CHƯƠNG {{ c.order }}</small><h3>{{ c.title }}</h3></div>
-        </div>
-        <p>{{ c.summary }}</p>
-        <div class="meta"><span><i class="pi pi-clock"></i> {{ c.time }}</span><span><i class="pi pi-list-check"></i> {{ c.exerciseCount }} bài</span></div>
-        <ProgressBar :value="progress.chapterProgress(c).percent" :showValue="false" style="height:6px" />
-      </RouterLink>
-    </div>
   </div>
 </template>
+
+<style scoped>
+.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-bottom: 32px; }
+.paths a { display: grid; gap: 4px; text-decoration: none; color: var(--primary); padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); }
+.paths a:hover { border-color: var(--primary); }
+.paths span { color: var(--secondary); font-size: 14px; }
+.course { max-width: 960px; margin: auto; line-height: 1.5; }
+h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.03em; margin: 0; }
+h2 { font-size: 21px; margin: 0; }
+p { margin: 4px 0 0; color: var(--secondary); }
+.actions, .heading { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; }
+.actions { margin: 22px 0 36px; font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
+.start { background: var(--brand); color: var(--on-brand); border-radius: 7px; padding: 11px 17px; text-decoration: none; }
+.start:hover { background: var(--brand-hover); }
+.start i { margin-left: 8px; font-size: 13px; }
+.heading { justify-content: space-between; }
+ol { list-style: none; padding: 0; margin: 12px 0 40px; border-top: 2px solid var(--text); }
+.lesson { display: grid; grid-template-columns: 3ch 1fr auto; align-items: baseline; gap: 16px; padding: 18px 8px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.lesson:hover, .lesson:focus-visible { background: var(--primary-soft); }
+.number { color: var(--primary); font: 600 15px var(--font-mono); }
+.lesson p { font-size: 14px; }
+small { color: var(--secondary); font-size: 14px; }
+b { display: block; color: var(--primary); text-align: right; }
+@media (max-width: 700px) {
+  .lesson { grid-template-columns: 3ch 1fr; gap: 6px; padding: 16px 0; }
+  .lesson small { grid-column: 2; }
+  b { display: inline; margin-left: 8px; }
+}
+.coach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-top: 14px; align-items: start; }
+.coach-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.coach-card h3 { margin: 0 0 8px; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+.coach-card h3 i { color: var(--primary); }
+.coach-link { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 14px; }
+.coach-link:hover { background: var(--primary-soft); }
+.coach-link i { color: var(--secondary); font-size: 12px; }
+.coach-link span { flex: 1; }
+.coach-link small { color: var(--secondary); font-variant-numeric: tabular-nums; }
+
+</style>

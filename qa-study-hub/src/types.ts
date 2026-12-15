@@ -6,7 +6,14 @@ export interface HtmlBlock { type: 'html'; html: string }
 export interface CalloutBlock { type: 'callout'; variant: CalloutVariant; title: string; html: string }
 export interface DiagramBlock { type: 'diagram'; key: string; caption: string }
 export interface ExerciseBlock { type: 'exercise'; id: string; title: string; level: Level; html: string; hints: string[] }
-export type Block = HtmlBlock | CalloutBlock | DiagramBlock | ExerciseBlock
+export interface QuizBlock {
+  anchor?: string
+  type: 'quiz'
+  title: string
+  options: { label: string; correct: boolean; feedback: string }[]
+}
+export interface LabBlock { anchor?: string; type: 'division' | 'duration'; title: string }
+export type Block = QuizBlock | LabBlock | HtmlBlock | CalloutBlock | DiagramBlock | ExerciseBlock
 
 /** Tiêu đề cấp 3 (###) trong một section, dùng cho mục lục lồng nhau. */
 export interface Heading { id: string; title: string }

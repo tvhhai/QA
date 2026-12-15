@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<{ storageKey?: string; drawerTitle?: stri
 const collapsed = useStorage(props.storageKey, false)
 const drawer = ref(false)
 
-const typing = (e: KeyboardEvent) => /input|textarea|select/i.test((e.target as HTMLElement)?.tagName ?? '')
+const typing = (e: KeyboardEvent) => !!(e.target as HTMLElement)?.closest?.('input, textarea, select, dialog, [contenteditable]')
 // Phím tắt "\" bật/tắt sidebar
 onKeyStroke('\\', (e) => { if (!typing(e)) collapsed.value = !collapsed.value })
 </script>
