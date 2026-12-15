@@ -44,10 +44,18 @@ export const useProgress = defineStore('progress', () => {
   }
 
   const bookmarkCount = computed(() => Object.keys(data.value.bookmarks).length)
-  const reset = () => { data.value = empty() }
+  const reviews = useStorage<Record<string, { due: number; streak: number }>>('qa-review-v1', {})
+  function grade(id: string, recalled: boolean) {
+    const streak = recalled ? (reviews.value[id]?.streak ?? 0) + 1 : 0
+    const days = [0, 1, 3, 7, 14][Math.min(streak, 4)]
+    const due = new Date()
+    due.setDate(due.getDate() + days)
+    reviews.value[id] = { streak, due: recalled ? due.getTime() : 0 }
+  }
+  const reset = () => { data.value = empty(); reviews.value = {} }
 
   return {
-    data, bookmarkCount, reset, chapterProgress, sectionsProgress,
+    data, reviews, grade, bookmarkCount, reset, chapterProgress, sectionsProgress,
     isSectionDone, isExerciseDone, isBookmarked, getNote, setNote,
     toggleSection: (id: string) => toggle('sections', id),
     toggleExercise: (id: string) => toggle('exercises', id),

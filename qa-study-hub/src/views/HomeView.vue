@@ -26,6 +26,7 @@ const coach = PAGE_GROUPS.map(g => ({
         <i class="pi pi-arrow-right" aria-hidden="true"></i>
       </RouterLink>
       <strong v-else>Bạn đã hoàn thành tất cả các chương.</strong>
+      <RouterLink to="/on-nhanh">Ôn nhanh 5 câu</RouterLink>
       <RouterLink to="/cheatsheet">Tra cứu nhanh</RouterLink>
       <RouterLink :to="{ hash: '#resources' }">Tài liệu Automation</RouterLink>
     </div>

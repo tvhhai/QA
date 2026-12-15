@@ -58,7 +58,7 @@ const resetAll = () => { if (window.confirm('Xóa toàn bộ tiến độ, lịc
       <p>Chọn biểu tượng dấu trang cạnh tiêu đề để lưu một phần bài học. Ghi chú trong bài tập cũng sẽ xuất hiện ở đây.</p>
       <RouterLink to="/">Xem lộ trình học</RouterLink>
     </div>
-    <details v-if="Object.values(progress.data).some(bucket => Object.keys(bucket).length)">
+    <details v-if="Object.keys(progress.reviews).length || Object.values(progress.data).some(bucket => Object.keys(bucket).length)">
       <summary>Dữ liệu học tập</summary>
       <Button label="Xóa toàn bộ tiến độ, lịch ôn, đánh dấu và ghi chú" severity="danger" text @click="resetAll" />
     </details>
