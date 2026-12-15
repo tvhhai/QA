@@ -120,34 +120,52 @@ Bảng trong lab là các `<div role="row">`, không có `<tr>`. Gõ `//tr[...]`
 
 Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải.
 
-| Bài | Đề tóm tắt | XPath |
-|---|---|---|
-| L1-04 | ô Username | `//input[@name = "username"]` |
-| L1-05 | ô Password | `//input[@name = "password"]` |
-| L1-06 | nút Login | `//button[@type = "submit"]` |
-| L1-07 | ô search ở sidebar | `//input[@placeholder = "Search"]` |
-| L1-08 | spinner | `//*[contains(@class, "spinner-container")]` |
-| L1-09 | banner lỗi | `//*[@role = "alert"]` |
-| L1-10 | dropdown user | `//*[contains(@class, "oxd-userdropdown-tab")]` |
-| L2-01 | "Forgot your password?" | `//*[normalize-space(text()) = "Forgot your password?"]` |
-| L2-02 | link trong footer | `//footer//a[normalize-space() = "OrangeHRM, Inc"]` |
-| L2-03 | breadcrumb "PIM" ở header | `//header//*[normalize-space(text()) = "PIM"]` |
-| L2-04 | menu "PIM" ở sidebar | `//*[@id = "sidenav"]//a[normalize-space() = "PIM"]` |
-| L2-05 | tab "Employee List" | `//header//a[normalize-space() = "Employee List"]` |
-| L2-06 | tiêu đề dialog | `//*[@role = "dialog"]//*[normalize-space(text()) = "Confirm Leave Assignment"]` |
-| L2-07 | nút Save trong dialog | `//*[@role = "dialog"]//button[normalize-space() = "Save"]` |
-| L2-08 | nội dung toast | `//*[contains(@class, "oxd-toast")]//*[normalize-space(text()) = "Successfully Saved"]` |
-| L2-09 | option "Admin" trong listbox | `//*[@role = "listbox"]//*[@role = "option" and normalize-space() = "Admin"]` |
-| L2-10 | ô First Name trong form | `//form//input[@name = "firstName"]` |
-| L3-01 | ô theo label "Employee Id" | `//label[normalize-space() = "Employee Id"]/parent::*/following-sibling::*//input` |
-| L3-02 | ô "Employee Name" | cùng mẫu L3-01, đổi tên label |
-| L3-03 | giá trị đang chọn của "Job Title" | `//label[normalize-space() = "Job Title"]/parent::*/following-sibling::*//*[contains(@class, "oxd-select-text-input")]` |
-| L3-04 | nút gạt "Create Login Details" | `//*[normalize-space(text()) = "Create Login Details"]/following-sibling::*//*[contains(@class, "oxd-switch-input")]` |
-| L3-05 | radio "Enabled" trong nhóm Status | `//label[normalize-space() = "Status"]/ancestor::*[contains(@class, "oxd-input-group")]//label[normalize-space() = "Enabled"]/*[contains(@class, "oxd-radio-input")]` |
-| L3-06 | textarea "Comments" | `//label[normalize-space() = "Comments"]/parent::*/following-sibling::*//textarea` |
-| L3-07 | nút Edit của dòng ID 0312 | `//*[normalize-space(text()) = "0312"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-pencil")]]` |
-| L3-08 | nút Delete của dòng fiona.grace | `//*[normalize-space(text()) = "fiona.grace"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-trash")]]` |
-| L3-09 | (Java) mọi ô của cột N | xem phần Java bên dưới |
+| Bài | Đề tóm tắt | XPath | Cách nghĩ |
+|---|---|---|---|
+| L1-04 | ô Username | `//input[@name = "username"]` | thuộc tính `name` ổn định, ghi thẻ `input` vì là ô nhập |
+| L1-05 | ô Password | `//input[@name = "password"]` | giống L1-04, đổi giá trị `name` |
+| L1-06 | nút Login | `//button[@type = "submit"]` | nút đăng nhập có `type="submit"` |
+| L1-07 | ô search ở sidebar | `//input[@placeholder = "Search"]` | ô chỉ có placeholder là dấu hiệu duy nhất |
+| L1-08 | spinner | `//*[contains(@class, "spinner-container")]` | lấy 1 token class chức năng; thẻ là `div` (trình bày) nên dùng `*` |
+| L1-09 | banner lỗi | `//*[@role = "alert"]` | banner lỗi có `role="alert"`, không dùng chuỗi class dài |
+| L1-10 | dropdown user | `//*[contains(@class, "oxd-userdropdown-tab")]` | 1 token class cố định, thẻ `span` nên dùng `*` |
+| L2-01 | "Forgot your password?" | `//*[normalize-space(text()) = "Forgot your password?"]` | `normalize-space` bỏ khoảng trắng/xuống dòng; `*` vì dev có thể đổi `p` thành `span` |
+| L2-02 | link trong footer | `//footer//a[normalize-space() = "OrangeHRM, Inc"]` | cùng chữ xuất hiện nhiều nơi, khoanh vào `footer` trước |
+| L2-03 | breadcrumb "PIM" ở header | `//header//*[normalize-space(text()) = "PIM"]` | "PIM" có cả ở sidebar, khoanh vào `header` |
+| L2-04 | menu "PIM" ở sidebar | `//*[@id = "sidenav"]//a[normalize-space() = "PIM"]` | khoanh vào `#sidenav` để không lẫn với breadcrumb |
+| L2-05 | tab "Employee List" | `//header//a[normalize-space() = "Employee List"]` | khoanh vào `header`, chọn link theo text |
+| L2-06 | tiêu đề dialog | `//*[@role = "dialog"]//*[normalize-space(text()) = "Confirm Leave Assignment"]` | có nhiều "title", chỉ lấy cái nằm trong dialog |
+| L2-07 | nút Save trong dialog | `//*[@role = "dialog"]//button[normalize-space() = "Save"]` | có 2 nút Save, chỉ lấy nút trong dialog |
+| L2-08 | nội dung toast | `//*[contains(@class, "oxd-toast")]//*[normalize-space(text()) = "Successfully Saved"]` | khoanh vào container toast rồi lấy text |
+| L2-09 | option "Admin" trong listbox | `//*[@role = "listbox"]//*[@role = "option" and normalize-space() = "Admin"]` | "Admin" xuất hiện nhiều nơi, lấy đúng cái là `option` trong `listbox` |
+| L2-10 | ô First Name trong form | `//form//input[@name = "firstName"]` | khoanh vào `form`, dùng `name` thay vì `@value` (value thay đổi) |
+| L3-01 | ô theo label "Employee Id" | `//label[normalize-space() = "Employee Id"]/parent::*/following-sibling::*//input` | label và ô nằm ở hai khối anh em: label, lên cha, sang khối kế, xuống input |
+| L3-02 | ô "Employee Name" | cùng mẫu L3-01, đổi tên label | cùng mẫu L3-01 |
+| L3-03 | giá trị đang chọn của "Job Title" | `//label[normalize-space() = "Job Title"]/parent::*/following-sibling::*//*[contains(@class, "oxd-select-text-input")]` | cùng mẫu L3-01 nhưng đích là div giá trị đang chọn (class `oxd-select-text-input`) |
+| L3-04 | nút gạt "Create Login Details" | `//*[normalize-space(text()) = "Create Login Details"]/following-sibling::*//*[contains(@class, "oxd-switch-input")]` | chữ ở thẻ `p`, nút gạt nằm trong khối anh em kế sau |
+| L3-05 | radio "Enabled" trong nhóm Status | `//label[normalize-space() = "Status"]/ancestor::*[contains(@class, "oxd-input-group")]//label[normalize-space() = "Enabled"]/*[contains(@class, "oxd-radio-input")]` | label "Status", lên khung nhóm, xuống label "Enabled", lấy ô tròn bên trong |
+| L3-06 | textarea "Comments" | `//label[normalize-space() = "Comments"]/parent::*/following-sibling::*//textarea` | cùng mẫu L3-01, đích là `textarea` |
+| L3-07 | nút Edit của dòng ID 0312 | `//*[normalize-space(text()) = "0312"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-pencil")]]` | neo ô ID, lên dòng, xuống nút có icon bút chì |
+| L3-08 | nút Delete của dòng fiona.grace | `//*[normalize-space(text()) = "fiona.grace"]/ancestor::*[@role = "row"]//button[.//*[contains(@class, "bi-trash")]]` | như L3-07 nhưng icon thùng rác |
+| L3-09 | (Java) mọi ô của cột N | xem phần Java bên dưới | Java trả về chuỗi XPath, `%s` là số cột |
+
+### Giải thích nhanh các bài L3 (đọc đề rồi nghĩ theo các bước này)
+
+**Mẫu A: ô nhập theo nhãn (L3-01, 02, 03, 06).** Đề: ô không có id/name/placeholder, chỉ có nhãn nằm bên cạnh.
+Trong HTML, `label` và ô nằm ở **hai khối anh em**:
+```
+<div> <label>Employee Id</label> </div>     <- khối nhãn
+<div> <input> </div>                        <- khối ô
+```
+Cách giải: tìm label bằng text, `parent::*` lên khối nhãn, `following-sibling::*` sang khối kế, `//input` xuống ô. Đích khác (textarea, div giá trị chọn) thì chỉ đổi phần cuối.
+
+**Mẫu B: nút gạt (L3-04).** Chữ "Create Login Details" nằm ở `p`, nút gạt ở khối anh em ngay sau. Chỉ cần `following-sibling::*` rồi xuống phần tử có class `oxd-switch-input`.
+
+**Mẫu C: nhóm radio (L3-05).** Hai lựa chọn Enabled/Disabled nằm trong cùng một khung nhóm. Neo vào label "Status", `ancestor::` lên khung nhóm, xuống label "Enabled", lấy ô tròn bên trong. Nếu viết thiếu khung nhóm sẽ bị lỗi XP009; viết dư bước `parent::`/`following-sibling::` bị lỗi XP011.
+
+**Mẫu D: nút trong dòng bảng (L3-07, 08).** Nhiều dòng đều có nút giống nhau. Cách giải: neo vào **text của ô** (mã ID hay username), `ancestor::*[@role = "row"]` lên **đúng dòng đó**, rồi xuống nút. Mỗi dòng có Edit và Delete, nên thêm điều kiện icon (`bi-pencil` hoặc `bi-trash`) để chọn đúng 1 nút.
+
+**Mẫu E: Java (L3-09).** Đề cần một hàm nhận số cột trả về XPath. Chữ `%s` trong chuỗi là chỗ điền số, `String.format` thay vào. Số thứ tự `[2]` bình thường bị cấm, nhưng ở đây là ngoại lệ được phép vì đề yêu cầu "cột thứ N".
 
 ### Mấu chốt rút ra
 
