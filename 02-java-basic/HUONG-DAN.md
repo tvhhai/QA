@@ -2,7 +2,7 @@
 
 15 chương · 108 bài tập (chương 12–15 dùng các tính năng Java 21; dự án yêu cầu JDK 25). Mỗi chương là một file Java **khung (stub)** có sẵn đề; bạn viết code rồi **chạy chương trình để xem kết quả in ra** — không dùng test/JUnit.
 
-Tài liệu đọc (lý thuyết, sơ đồ, gợi ý, và **output thật của từng ví dụ**) nằm ở web `../qa-study-hub` (xem README ở đó).
+Tài liệu đọc (lý thuyết, sơ đồ, gợi ý, và kết quả ngay sau lệnh in hoặc trong khối **Kết quả**) nằm ở web `../qa-study-hub` (xem README ở đó).
 
 Các bài ghi *"bổ sung từ Automation Coach M1"* là ví dụ lấy từ khóa Automation Coach (bẫy hay gặp: `==` vs `equals`, `&&` vs `&`, `x++ + ++x`, `LocalDate` bất biến, `ThreadLocal`...). Bản tóm tắt cả 10 lesson: [TOM-TAT-M1.md](TOM-TAT-M1.md).
 
