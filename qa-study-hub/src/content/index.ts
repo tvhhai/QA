@@ -1,3 +1,4 @@
+import { roadmapSearch } from './roadmap'
 import { parseBlocks, parseDoc, parseFrontMatter, plain } from '@/lib/markdown'
 import type { Chapter, CheatItem, DocPage, JavaKind, SearchHit } from '@/types'
 
@@ -78,6 +79,7 @@ export async function loadJava(chapter: Chapter, kind: JavaKind): Promise<string
 /** Chỉ mục tìm kiếm toàn văn: mỗi section (chương, trang) và mỗi mục cheatsheet là một mục. */
 export function searchIndex(): SearchHit[] {
   return [
+    ...roadmapSearch(),
     ...getChapters().flatMap((c) => c.sections.map((s) => ({ kind: 'chapter' as const, parentId: c.id, parentTitle: `Chương ${c.order} · ${c.title}`, sectionId: s.id, title: s.title, text: s.text }))),
     ...getPages().flatMap((p) => p.sections.map((s) => ({ kind: 'page' as const, parentId: p.id, parentTitle: p.title, sectionId: s.id, title: s.title, text: s.text }))),
     ...getCheats().map((c) => ({ kind: 'cheat' as const, parentId: c.group, parentTitle: 'Cheatsheet', sectionId: 'cheat-' + c.key, title: c.title, text: c.text })),

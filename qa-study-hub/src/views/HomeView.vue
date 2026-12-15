@@ -18,7 +18,7 @@ const coach = PAGE_GROUPS.map(g => ({
 
 <template>
   <div class="course">
-    <h1>QA Automation</h1>
+    <h1>QA Automation và FDE</h1>
     <p>Luyện Java, XPath và Playwright. Dùng bài kiểm thử để đánh giá sản phẩm trước khi triển khai cho người dùng.</p>
     <div class="actions">
       <RouterLink v-if="resume" class="start" :to="{ name: 'chapter', params: { id: resume.id } }">
@@ -31,6 +31,10 @@ const coach = PAGE_GROUPS.map(g => ({
       <RouterLink :to="{ hash: '#resources' }">Tài liệu Automation</RouterLink>
     </div>
 
+    <nav class="paths" aria-label="Lộ trình học">
+      <RouterLink to="/roadmap"><strong>Roadmap QA</strong><span>Từ frontend đến kiểm thử tự động, CI và đánh giá AI.</span></RouterLink>
+      <RouterLink to="/roadmap/fde"><strong>Học FDE song song</strong><span>Làm rõ nhu cầu, tích hợp dữ liệu, triển khai và đo hiệu quả.</span></RouterLink>
+    </nav>
     <div class="heading">
       <h2>Lộ trình Java</h2>
       <small>Đã xong {{ completed }}/{{ chapters.length }} chương</small>

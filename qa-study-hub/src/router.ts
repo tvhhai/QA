@@ -4,6 +4,7 @@ export default createRouter({
   history: createWebHashHistory(),
   routes: [
     { path: '/', name: 'home', component: () => import('./views/HomeView.vue') },
+    { path: '/roadmap/:tab?', name: 'roadmap', component: () => import('./views/RoadmapView.vue') },
     { path: '/on-nhanh', name: 'review', component: () => import('./views/ReviewView.vue') },
     { path: '/tai-lieu/jsts', redirect: '/chuong/ch01' },
     { path: '/chuong/:id', name: 'chapter', component: () => import('./views/ChapterView.vue'), props: true },

@@ -34,6 +34,7 @@ const groups = computed<Group[]>(() => [
     id: 'start', label: 'Bắt đầu', icon: 'pi pi-home',
     items: [
       { key: 'home', label: 'Tổng quan', to: { name: 'home' } },
+      { key: 'roadmap', label: 'Roadmap QA & FDE', to: { name: 'roadmap' } },
       { key: 'review', label: 'Ôn nhanh', to: { name: 'review' } },
       { key: 'cheat', label: 'Cheatsheet', to: { name: 'cheatsheet' } },
       { key: 'bm', label: 'Đánh dấu và ghi chú', to: { name: 'bookmarks' }, badge: progress.bookmarkCount ? String(progress.bookmarkCount) : undefined },

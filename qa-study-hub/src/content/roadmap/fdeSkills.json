@@ -1,0 +1,90 @@
+[
+  {
+    "group": "Engineering",
+    "items": [
+      [
+        "Python + TypeScript chắc, viết code sạch, test được",
+        "Trùng một phần với QA/FE"
+      ],
+      [
+        "REST/GraphQL, auth, tích hợp API của bên thứ ba",
+        "Trùng với API testing"
+      ],
+      [
+        "SQL, ETL, làm sạch dữ liệu, thiết kế schema",
+        "Cần học thêm (backend/data)"
+      ],
+      [
+        "Docker, cloud cơ bản (AWS/GCP/Azure), triển khai",
+        "Trùng một phần với DevOps nhẹ"
+      ],
+      [
+        "Logging, monitoring, điều tra sự cố ở môi trường khách hàng",
+        "Trùng với QA/debug"
+      ]
+    ]
+  },
+  {
+    "group": "AI ứng dụng",
+    "items": [
+      [
+        "LLM API, prompt, structured output, function/tool calling",
+        "Cần học (có thể đã có trong khóa FDE)"
+      ],
+      [
+        "RAG: embeddings, vector DB, chunking, retrieval",
+        "Cần học"
+      ],
+      [
+        "Agent/workflow, MCP",
+        "Cần học"
+      ],
+      [
+        "Eval, guardrails, theo dõi chất lượng, chi phí, độ trễ",
+        "Trùng mạnh với QA hướng AI"
+      ]
+    ]
+  },
+  {
+    "group": "Làm việc với khách hàng",
+    "items": [
+      [
+        "Discovery: phỏng vấn, tìm vấn đề thật đằng sau yêu cầu",
+        "Luyện khi làm rõ yêu cầu QA"
+      ],
+      [
+        "Scoping, quản lý kỳ vọng, nói \"không\" hoặc \"chưa\"",
+        "Luyện qua dự án FDE"
+      ],
+      [
+        "Demo, trình bày cho người không kỹ thuật",
+        "Luyện qua báo cáo test"
+      ],
+      [
+        "Viết tài liệu, status update ngắn gọn",
+        "Trùng với bug report/báo cáo"
+      ],
+      [
+        "Nhận thức về bảo mật, PII, tuân thủ dữ liệu khách hàng",
+        "Cần học"
+      ]
+    ]
+  },
+  {
+    "group": "Tư duy và tác phong",
+    "items": [
+      [
+        "Làm việc trong mơ hồ, tự ưu tiên, giao nhanh bản chạy được",
+        "Cần luyện qua dự án thật"
+      ],
+      [
+        "Ownership: chịu trách nhiệm đến khi khách hàng dùng được",
+        "Cần chứng minh bằng kết quả đo được"
+      ],
+      [
+        "Tiếng Anh giao tiếp (nhiều vị trí FDE là công ty nước ngoài)",
+        "Nên luyện sớm"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "id": "p0",
+    "title": "Chuẩn bị",
+    "goal": "Tận dụng kinh nghiệm frontend, JS/TS và các dự án AI đã làm để chọn một bài toán xuyên suốt.",
+    "tasks": [
+      "Chọn một luồng nghiệp vụ có UI, API và dữ liệu để kiểm thử.",
+      "Ghi lại một kết quả đo được từ dự án trước và điều muốn cải thiện.",
+      "Đối chiếu đề cương FDE với các kỹ năng QA để chọn bài thực hành chung."
+    ],
+    "done": "Có một bài toán, người dùng dự kiến và tiêu chí nghiệm thu.",
+    "time": "Tuần 1–2",
+    "fde": "Viết ba câu hỏi cho người dùng và thống nhất phạm vi bản thử đầu tiên."
+  },
+  {
+    "id": "p1",
+    "title": "Nền tảng QA Automation",
+    "goal": "Tự viết được bộ test E2E + API ổn định cho 1 module thật.",
+    "tasks": [
+      "Học kỹ thuật thiết kế test: boundary, equivalence, state transition, decision table",
+      "Dùng bộ checklist test chung (file test-checklist.md) cho mọi tính năng bạn test, bổ sung dần",
+      "Playwright: locator, auto-wait, fixture, trace viewer, chạy song song",
+      "API testing: Postman/Playwright API, hiểu status code, auth, idempotency",
+      "Bắt đầu Python 30–45 phút/ngày (cú pháp, pytest, requests)",
+      "Viết 1 bug report mẫu chuẩn (bước tái hiện, kỳ vọng, thực tế, môi trường, bằng chứng)",
+      "Tham dự ít nhất 1 buổi họp yêu cầu và ghi ra các câu hỏi phản biện"
+    ],
+    "done": "Có 30–50 ca kiểm thử tự động ổn định trong một tuần. Lưu một báo cáo lỗi có bằng chứng và cách tái hiện.",
+    "time": "Tháng 1–3",
+    "fde": "Kết nối một API thật hoặc sandbox. Ghi lại cách xác thực và cách xử lý lỗi."
+  },
+  {
+    "id": "p2",
+    "title": "Framework, CI/CD, độ ổn định",
+    "goal": "Test chạy tự động trong pipeline và đáng tin cậy.",
+    "tasks": [
+      "Page Object / Screen pattern, tách test data, quản lý fixture",
+      "Mock service: MSW hoặc WireMock; kiểm soát test data và seed DB",
+      "GitHub Actions/GitLab CI: chạy test mỗi PR, lưu report/trace/video",
+      "Docker cơ bản để dựng môi trường test lặp lại được",
+      "Xử lý flaky test: chờ theo điều kiện, cô lập dữ liệu, retry có kiểm soát, theo dõi tỉ lệ flaky",
+      "SQL để tự kiểm tra dữ liệu",
+      "Đo chỉ số: thời gian chạy suite, tỉ lệ flaky, số bug bắt được trước release",
+      "Thuyết trình nội bộ 15–20 phút về kết quả automation (luyện giao tiếp)"
+    ],
+    "done": "Các bài test chạy tự động trên mỗi PR, có báo cáo thời gian chạy và tỷ lệ flaky theo ngưỡng đã chọn, chẳng hạn dưới 2%.",
+    "time": "Tháng 4–6",
+    "fde": "Đóng gói dịch vụ bằng Docker. Đưa kiểm thử, log và một bước triển khai vào CI."
+  },
+  {
+    "id": "p3",
+    "title": "Test hệ thống AI + nền tảng ML",
+    "goal": "Có dự án portfolio thuộc mảng AI/robot, chứng minh bằng sản phẩm.",
+    "tasks": [
+      "Python vững: pytest, async cơ bản, đọc/ghi dữ liệu, gọi API LLM",
+      "Eval cho LLM/RAG: bộ dữ liệu đánh giá, metric, LLM-as-judge, regression eval trong CI với promptfoo, Ragas hoặc DeepEval",
+      "Đánh giá phản hồi sai, rò rỉ dữ liệu và khả năng xử lý chỉ dẫn không tin cậy",
+      "Nền tảng ML: đại số tuyến tính, xác suất thống kê cơ bản, 1 khóa ML nhập môn, làm quen PyTorch",
+      "Robot: làm quen ROS 2 và 1 simulator (ví dụ Gazebo); viết test cho một hành vi đơn giản",
+      "Hoàn thành 1 dự án: \"bộ eval tự động cho 1 ứng dụng AI hoặc robot mô phỏng\", đưa lên GitHub kèm README, số liệu, demo ngắn"
+    ],
+    "done": "Có repo kèm README, demo và bài viết giải thích kết quả đánh giá AI hoặc robot mô phỏng.",
+    "time": "Tháng 7–12",
+    "fde": "Tạo bộ câu hỏi mẫu cho RAG hoặc agent. Theo dõi độ đúng, độ trễ và chi phí qua mỗi bản phát hành."
+  },
+  {
+    "id": "p4",
+    "title": "Chọn nhánh",
+    "goal": "Chọn nhánh dựa trên dữ liệu thực tế bạn có sau 12 tháng.",
+    "tasks": [
+      "Đánh giá hướng AI/Robotics qua một bộ test hoặc eval có số liệu.",
+      "Đánh giá hướng SDET qua framework, hợp đồng API và khả năng quan sát hệ thống.",
+      "Đánh giá hướng FDE qua một dự án có tích hợp, triển khai và phản hồi thực tế.",
+      "Xác định kỹ năng BA hoặc QA Lead cần bổ sung cho công việc mình muốn làm.",
+      "Mỗi 6 tháng, xem lại những việc mình thích làm và những việc thường trì hoãn."
+    ],
+    "done": "Có quyết định rõ và kế hoạch 12 tháng tiếp theo.",
+    "time": "Năm thứ 2+",
+    "fde": "Demo cho người dùng, thu phản hồi rồi chọn một thay đổi để triển khai và đo lại."
+  }
+]

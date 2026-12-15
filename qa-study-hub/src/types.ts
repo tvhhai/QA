@@ -70,7 +70,7 @@ export interface CheatItem {
 }
 
 export interface SearchHit {
-  kind: 'chapter' | 'page' | 'cheat'
+  kind: 'chapter' | 'page' | 'cheat' | 'roadmap'
   parentId: string
   parentTitle: string
   sectionId: string

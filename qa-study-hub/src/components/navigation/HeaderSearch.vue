@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { onKeyStroke } from '@vueuse/core'
+import { roadmapPath } from '@/content/roadmap'
 import { searchIndex } from '@/content'
 import { createSearch } from '@/lib/search'
 import type { SearchHit } from '@/types'
@@ -21,6 +22,7 @@ watch(query, () => {
 watch(() => route.fullPath, () => modal.value?.close())
 
 function destination(hit: SearchHit) {
+  if (hit.kind === 'roadmap') return roadmapPath(hit.parentId)
   const hash = '#' + hit.sectionId
   return hit.kind === 'cheat'
     ? { name: 'cheatsheet', query: { g: hit.parentId }, hash }
@@ -64,7 +66,7 @@ onKeyStroke(['/', 'k'], e => {
         <button type="button" aria-label="Đóng tìm kiếm" @click="modal?.close()"><i class="pi pi-times"></i></button>
       </div>
       <p role="status">
-        <template v-if="!query.trim()">Tìm trong các chương Java, Automation Coach, và Cheatsheet. Có thể nhập không dấu.</template>
+        <template v-if="!query.trim()">Tìm trong các chương Java, Automation Coach, Roadmap và Cheatsheet. Có thể nhập không dấu.</template>
         <template v-else-if="matches.length">{{ matches.length }} kết quả</template>
         <template v-else>Không có kết quả. Hãy thử từ khóa ngắn hơn.</template>
       </p>

@@ -1,0 +1,182 @@
+[
+  {
+    "group": "Nền tảng test",
+    "items": [
+      [
+        "Kỹ thuật thiết kế test case (boundary, equivalence, state, decision table)",
+        "must",
+        "T1–3"
+      ],
+      [
+        "Viết bug report và phân loại severity/priority",
+        "must",
+        "T1"
+      ],
+      [
+        "Risk-based testing và test strategy cơ bản",
+        "should",
+        "T4–6"
+      ],
+      [
+        "Exploratory testing (session-based)",
+        "should",
+        "T2–4"
+      ],
+      [
+        "ISTQB Foundation (chứng chỉ, không bắt buộc)",
+        "later",
+        "T6+"
+      ]
+    ]
+  },
+  {
+    "group": "Automation",
+    "items": [
+      [
+        "Playwright (hoặc Cypress)",
+        "must",
+        "T1–2"
+      ],
+      [
+        "API testing: Postman / Playwright API / REST client",
+        "must",
+        "T1–2"
+      ],
+      [
+        "Page Object, fixture, quản lý test data",
+        "must",
+        "T3–5"
+      ],
+      [
+        "Mock service: MSW / WireMock",
+        "should",
+        "T4–5"
+      ],
+      [
+        "Xử lý flaky test, trace/debug",
+        "must",
+        "T4–6"
+      ],
+      [
+        "Contract testing (Pact)",
+        "later",
+        "T9+"
+      ],
+      [
+        "Performance test: k6 / JMeter",
+        "later",
+        "T9+"
+      ]
+    ]
+  },
+  {
+    "group": "DevOps cho kiểm thử",
+    "items": [
+      [
+        "Git nâng cao, branching, review",
+        "must",
+        "T1"
+      ],
+      [
+        "CI/CD: GitHub Actions / GitLab CI / Jenkins",
+        "must",
+        "T4–5"
+      ],
+      [
+        "Docker cơ bản",
+        "should",
+        "T5–6"
+      ],
+      [
+        "Logging, monitoring cơ bản để điều tra lỗi",
+        "should",
+        "T6+"
+      ]
+    ]
+  },
+  {
+    "group": "Ngôn ngữ và dữ liệu",
+    "items": [
+      [
+        "TypeScript (đã có nền FE)",
+        "must",
+        "Đã có"
+      ],
+      [
+        "Python (pytest, requests)",
+        "must",
+        "T1–6"
+      ],
+      [
+        "SQL",
+        "must",
+        "T3–6"
+      ]
+    ]
+  },
+  {
+    "group": "AI và Robotics",
+    "items": [
+      [
+        "LLM API, prompt, structured output",
+        "must",
+        "T7–9"
+      ],
+      [
+        "Eval LLM/RAG, LLM-as-judge, dataset đánh giá",
+        "must",
+        "T7–10"
+      ],
+      [
+        "Red-team: prompt injection, jailbreak",
+        "should",
+        "T9–11"
+      ],
+      [
+        "Toán nền: đại số tuyến tính, xác suất thống kê",
+        "should",
+        "T7–12"
+      ],
+      [
+        "PyTorch + 1 mảng chuyên sâu (CV hoặc RL)",
+        "later",
+        "Năm 2"
+      ],
+      [
+        "ROS 2 + simulator (Gazebo / Isaac Sim)",
+        "later",
+        "T9–12 trở đi"
+      ],
+      [
+        "C++ cơ bản (cho robotics)",
+        "later",
+        "Năm 2"
+      ]
+    ]
+  },
+  {
+    "group": "Giao tiếp, phân tích nghiệp vụ và FDE",
+    "items": [
+      [
+        "Viết user story và acceptance criteria",
+        "should",
+        "T3–6"
+      ],
+      [
+        "Vẽ luồng nghiệp vụ (BPMN/sequence cơ bản)",
+        "should",
+        "T4–8"
+      ],
+      [
+        "Đặt câu hỏi làm rõ yêu cầu",
+        "must",
+        "Liên tục"
+      ],
+      [
+        "Thuyết trình, viết báo cáo, tiếng Anh giao tiếp",
+        "must",
+        "Liên tục"
+      ]
+    ]
+  }
+]
