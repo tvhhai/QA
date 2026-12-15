@@ -223,7 +223,7 @@ Cách giải: tìm label bằng text, `parent::*` lên khối nhãn, `following-
 
 **Mẫu C: nhóm radio (L3-05).** Hai lựa chọn Enabled/Disabled nằm trong cùng một khung nhóm. Neo vào label "Status", `ancestor::` lên khung nhóm, xuống label "Enabled", lấy ô tròn bên trong. Nếu viết thiếu khung nhóm sẽ bị lỗi XP009; viết dư bước `parent::`/`following-sibling::` bị lỗi XP011.
 
-**Mẫu D: nút trong dòng bảng (L3-07, 08).** Nhiều dòng đều có nút giống nhau. Cách giải: neo vào **text của ô** (mã ID hay username), `ancestor::*[@role = "row"]` lên **đúng dòng đó**, rồi xuống nút. Mỗi dòng có Edit và Delete, nên thêm điều kiện icon (`bi-pencil` hoặc `bi-trash`) để chọn đúng 1 nút.
+**Mẫu D: nút trong dòng bảng (L3-07, 08).** Nhiều dòng đều có nút giống nhau. Cách giải: neo vào **text của ô** (mã ID hay username), `ancestor::*[@role = "row"]` lên **đúng dòng đó**, rồi xuống nút. Mỗi dòng có Edit và Delete, nên thêm điều kiện icon (`bi-pencil` hoặc `bi-trash`) để chọn đúng 1 nút. Bản ngắn hơn cho L3-07 cũng được **100/100** (bạn tự làm): `//*[normalize-space(text()) = "0312"]/ancestor::*[@role = "row"]//button[@id = "pim-edit-btn-rebecca"]`. Dùng được vì id nút là id tĩnh có nghĩa, nên không cần xét icon. Lưu ý id này chứa tên người trong dòng, nên nếu dữ liệu đổi tên thì id đổi theo; bản dùng icon (`bi-pencil`) không bị vậy. L3-08 chưa thử bản dùng id.
 
 **Mẫu E: Java (L3-09).** Đề cần một hàm nhận số cột trả về XPath. Chữ `%s` trong chuỗi là chỗ điền số, `String.format` thay vào. Số thứ tự `[2]` bình thường bị cấm, nhưng ở đây là ngoại lệ được phép vì đề yêu cầu "cột thứ N".
 
