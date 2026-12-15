@@ -17,3 +17,15 @@ BigDecimal a = new BigDecimal("0.1");           // dùng chuỗi, không dùng d
 a.add(b);  a.multiply(b);  a.setScale(2, RoundingMode.HALF_UP);
 a.compareTo(b) == 0;                            // so sánh số, không dùng equals (0.10 khác 0.1)
 ```
+
+:::tip Mẹo
+- `LocalDate`, `LocalDateTime` bất biến: `d.plusDays(1)` trả ngày mới, phải gán lại.
+- Mẫu ngày: `dd` ngày, `MM` **tháng**, `mm` **phút**, `HH` giờ 24h, `hh` giờ 12h.
+:::
+
+:::danger Dễ sai
+- Viết `"dd/mm/yyyy"` (chữ `m` thường) ra **phút** chứ không phải tháng.
+- `new BigDecimal(0.1)` ra `0.1000000000000000055...`; luôn tạo từ chuỗi `"0.1"`.
+- `BigDecimal.equals` so cả số chữ số lẻ: `0.10` khác `0.1`; so giá trị dùng `compareTo`.
+- Trong chuỗi Java, regex `\d` phải viết `"\\d"`.
+:::

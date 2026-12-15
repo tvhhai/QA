@@ -37,3 +37,15 @@ SVG có namespace
 Java: %s cho chữ, %d cho số, nháy đơn trong XPath cho khỏi escape
 String.format("//*[@role = 'table']//*[normalize-space() = '%s']/ancestor::*[@role = 'row']/*[@role = 'cell'][%d]", name, col)
 ```
+
+:::tip Mẹo
+- Viết theo khung: **khoanh khung → neo chữ → đi trục → bước cuối là đích**.
+- Trong Java dùng `String.format`, chữ trong XPath dùng nháy đơn để khỏi escape.
+:::
+
+:::danger Dễ sai
+- Bước cuối dừng ở **khung** (div bọc ngoài) thay vì phần tử đích → khớp 1 nhưng sai node.
+- Dùng chính giá trị đang hiện (`'QA Lead'`, `'2000'`) làm điều kiện → đổi dữ liệu là hỏng.
+- `|` mà một vế thiếu khung (`#taskTable`) → Coach trừ XP009.
+- Số `%s` và số đối số `String.format` không khớp → `MissingFormatArgumentException`.
+:::

@@ -24,3 +24,15 @@ if (s instanceof Circle c) { c.area(); }      // pattern matching, hết ép ki�
 }
 @Override public int hashCode() { return Objects.hash(id, name); }
 ```
+
+:::tip Mẹo
+- Luôn ghi `@Override`: viết sai tên hoặc tham số thì trình biên dịch báo ngay.
+- Dùng interface khi chỉ cần "biết làm gì"; dùng abstract class khi cần chia sẻ code chung.
+:::
+
+:::danger Dễ sai
+- Java chỉ `extends` **một** class, nhưng `implements` nhiều interface.
+- `super(...)` phải là **dòng đầu tiên** của constructor lớp con.
+- Biến kiểu cha chỉ gọi được method khai báo ở cha, dù object thật là lớp con.
+- Override `equals` mà quên `hashCode` → `HashSet`/`HashMap` hoạt động sai.
+:::

@@ -12,3 +12,14 @@ locator.setInputFiles(Paths.get("src/test/resources/a.txt"));          // đư�
 Download dl = page.waitForDownload(() -> page.locator("#txtDownloadLink").click());
 dl.saveAs(Paths.get("target/downloads/info.txt"));
 ```
+
+:::tip Mẹo
+- Đăng ký nghe sự kiện **trước** hành động gây ra nó (dialog, popup, download).
+- Popup là `Page` mới: thao tác trên biến `popup`, không phải `page`.
+:::
+
+:::danger Dễ sai
+- Đăng ký `onDialog` sau khi click → dialog đã tự đóng, test không thấy.
+- Không xử lý dialog thì Playwright tự `dismiss`: prompt nhận giá trị rỗng.
+- `setInputFiles` với đường dẫn tuyệt đối theo máy cá nhân → máy khác chạy lỗi.
+:::

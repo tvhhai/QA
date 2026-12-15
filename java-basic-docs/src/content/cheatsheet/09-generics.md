@@ -13,3 +13,14 @@ class P implements Comparable<P> {     // thứ tự tự nhiên
 }
 list.sort(Comparator.comparing(P::name).thenComparingInt(P::age).reversed());   // thứ tự tùy chọn
 ```
+
+:::tip Mẹo
+- `Comparator.comparing(...)` đọc dễ hơn tự viết `compare`; nối nhiều tiêu chí bằng `thenComparing`.
+- Generic chỉ nhận kiểu object: `List<Integer>`, không có `List<int>`.
+:::
+
+:::danger Dễ sai
+- So sánh `int` bằng `a - b` có thể tràn số; dùng `Integer.compare(a, b)`.
+- `List<? extends Number>` chỉ đọc được, không `add` được (trừ `null`).
+- `Integer` so bằng `==` chỉ đúng trong khoảng -128 đến 127 (cache); ngoài khoảng đó dùng `equals`.
+:::

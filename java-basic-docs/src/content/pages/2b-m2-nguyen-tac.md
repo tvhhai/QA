@@ -1,4 +1,5 @@
 ---
+group: m2
 id: m2-nguyen-tac
 title: M2 · Nguyên tắc viết XPath bền
 icon: pi pi-shield

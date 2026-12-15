@@ -1,4 +1,5 @@
 ---
+group: m2
 id: m2-dap-an
 title: M2 · Đáp án L1 đến L4
 icon: pi pi-check-square

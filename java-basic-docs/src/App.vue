@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { RouterView } from 'vue-router'
 import { useEventListener } from '@vueuse/core'
 import Toast from 'primevue/toast'
@@ -12,8 +12,8 @@ import NavList from './components/NavList.vue'
 const toast = useToast()
 
 // Nút "Sao chép" cho mọi khối code (event delegation)
-useEventListener(document, 'click', async (ev) => {
-  const btn = ev.target.closest?.('[data-copy]')
+useEventListener(document, 'click', async (ev: MouseEvent) => {
+  const btn = (ev.target as HTMLElement).closest?.('[data-copy]')
   if (!btn) return
   const pre = btn.closest('.code-block')?.querySelector('pre')
   if (!pre) return
@@ -32,10 +32,10 @@ useEventListener(document, 'click', async (ev) => {
       <HeaderSearch />
       <HeaderActions />
     </template>
-    <template #sidebar="{ collapsed, close }">
-      <NavList :collapsed="collapsed" @navigate="close" />
+    <template #sidebar="{ collapsed, close, expand }">
+      <NavList :collapsed="collapsed" @navigate="close" @expand="expand" />
     </template>
-    <RouterView :key="$route.fullPath.split('#')[0]" />
+    <RouterView :key="$route.fullPath.split('#')[0].split('?')[0]" />
   </AppLayout>
   <Toast position="bottom-right" />
 </template>

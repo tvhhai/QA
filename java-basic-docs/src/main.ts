@@ -15,12 +15,7 @@ await initHighlighter()
 createApp(App)
   .use(createPinia())
   .use(router)
-  .use(PrimeVue, {
-    theme: {
-      preset: JavaPreset,
-      options: { darkModeSelector: '.app-dark', cssLayer: false },
-    },
-  })
+  .use(PrimeVue, { theme: { preset: JavaPreset, options: { darkModeSelector: '.app-dark', cssLayer: false } } })
   .use(ToastService)
   .directive('tooltip', Tooltip)
   .mount('#app')

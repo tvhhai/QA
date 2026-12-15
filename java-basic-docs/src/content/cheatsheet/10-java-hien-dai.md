@@ -16,3 +16,14 @@ String d = switch (shape) {                            // Java 21: switch theo k
 };
 if (o instanceof Point(int x, int y)) { ... }          // record pattern (Java 21)
 ```
+
+:::tip Mẹo
+- `record` hợp cho dữ liệu test (DTO, test data): tự có `equals`, `hashCode`, `toString`.
+- `switch` trên `sealed` không cần `default`: thêm lớp con mới thì trình biên dịch nhắc chỗ chưa xử lý.
+:::
+
+:::danger Dễ sai
+- Field của `record` là `final`, không có setter; "sửa" là tạo record mới.
+- Getter của record là `x()`, không phải `getX()`.
+- `Level.valueOf("low")` lỗi vì phân biệt hoa thường → `IllegalArgumentException`.
+:::

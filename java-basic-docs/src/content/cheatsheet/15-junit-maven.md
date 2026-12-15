@@ -18,3 +18,15 @@ CompletableFuture.supplyAsync(() -> 1).thenApply(x -> x + 1).join();
 Thread.ofVirtual().start(() -> { ... });        // virtual thread (Java 21)
 ```
 > Chạy: `mvn test` · một class: `mvn test -Dtest=TenLopTest` · chỉ biên dịch: `mvn -q test-compile`
+
+:::tip Mẹo
+- Mỗi test độc lập: dữ liệu tạo trong `@BeforeEach`, không phụ thuộc thứ tự chạy.
+- Tên test nói rõ hành vi: `login_withWrongPassword_showsError`.
+:::
+
+:::danger Dễ sai
+- `assertEquals(actual, expected)` đảo thứ tự → thông báo lỗi bị ngược.
+- So `double` bằng `assertEquals` không có sai số → lỗi vì làm tròn.
+- `ThreadLocal` dùng xong phải `remove()`, nếu không luồng dùng lại sẽ thấy dữ liệu cũ.
+- Test class/method JUnit 5 không cần `public`, nhưng phải có `@Test` từ `org.junit.jupiter.api`.
+:::

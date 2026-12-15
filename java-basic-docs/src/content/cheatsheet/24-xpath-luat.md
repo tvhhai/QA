@@ -17,3 +17,14 @@ title: XPath: luật Coach và lỗi hay gặp
 
 Lỗi cú pháp hay gặp: `/[`, `//[` (thiếu thẻ), `parrent..`, `axis::*//input` khi trục đã trỏ đúng đích, `| [..]` (vế `|` phải đầy đủ), `td[3]` gõ cứng.
 Chi tiết: trang **M2 · Lỗi hay gặp và bài dài**.
+
+:::tip Mẹo
+- Trước khi nộp: Check ra đúng số phần tử, **Exact target match**, không còn cảnh báo `XPnnn`.
+- Bấm **New Variant** để thử XPath trên giao diện đã đổi.
+:::
+
+:::danger Dễ sai
+- Thấy 1/1 là nộp ngay: nhiều bài khớp 1 nhưng **sai node** (lấy khung thay vì phần tử đích).
+- Dùng `span` làm neo bị XP008; đã có neo chữ thì dùng `*`.
+- Đề nói "trong khung" mà viết `//` toàn trang → XP009.
+:::

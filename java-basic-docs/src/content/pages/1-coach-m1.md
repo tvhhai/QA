@@ -1,4 +1,5 @@
 ---
+group: m1
 id: coach-m1
 title: Tóm tắt Automation Coach M1
 icon: pi pi-bolt

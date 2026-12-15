@@ -1,6 +1,6 @@
-<script setup>
+<script setup lang="ts">
 import { RouterLink } from 'vue-router'
-defineProps({ title: String, subtitle: String, logo: { type: String, default: 'J' } })
+withDefaults(defineProps<{ title: string; subtitle?: string; logo?: string }>(), { subtitle: '', logo: 'J' })
 </script>
 
 <template>

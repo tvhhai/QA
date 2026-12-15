@@ -1,4 +1,5 @@
 ---
+group: ref
 id: ver21
 title: Java 17 vs 21 (và 8 / 11 / 25)
 icon: pi pi-history

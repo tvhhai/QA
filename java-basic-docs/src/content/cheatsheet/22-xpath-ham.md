@@ -17,3 +17,15 @@ title: XPath: hàm và toán tử
 Ưu tiên từ cao xuống: `* div mod`, `+ -`, `< <= > >=`, `= !=`, `and`, `or` (nên đặt ngoặc khi trộn `and` với `or`).
 **Không có trong XPath 1.0:** `==`, `&&`, `||`, `!`, `%`, nối chuỗi bằng `+`, `ends-with`, `lower-case`, `matches`.
 `!=` với tập phần tử nghĩa là "có ít nhất một khác"; muốn "không có cái nào bằng" dùng `not(@a = "x")`.
+
+:::tip Mẹo
+- Thử biểu thức nhanh trong DevTools Console: `$x('//button')`.
+- `count(...)` dùng để tính số thứ tự cột: `count(th[...]/preceding-sibling::th) + 1`.
+:::
+
+:::danger Dễ sai
+- `a-b` bị hiểu là **tên**; phép trừ phải có khoảng trắng: `a - b`.
+- Không có `ends-with`, `lower-case`, `matches` trong XPath 1.0 (trình duyệt chỉ hỗ trợ 1.0).
+- `position()` đếm trong **từng cha**; muốn đếm cả trang thì bọc ngoặc `(//td)[3]`.
+- `and` ưu tiên hơn `or`; trộn hai cái thì luôn đặt ngoặc.
+:::

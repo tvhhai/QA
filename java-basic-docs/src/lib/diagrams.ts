@@ -1,9 +1,13 @@
 // Toàn bộ biểu đồ viết dạng DỮ LIỆU: node (kind = màu), edge, hướng layout. G6Diagram.vue biến thành đồ thị G6.
 // kind: main (cam) | blue | green | red | purple | gray
-const n = (id, label, kind = 'gray', extra = {}) => ({ id, label, kind, ...extra })
-const e = (s, t, label = '', extra = {}) => ({ s, t, label, ...extra })
+export type Kind = 'main' | 'blue' | 'green' | 'red' | 'purple' | 'gray'
+export interface DNode { id: string; label: string; kind: Kind; shape?: 'ellipse' | 'rect'; w?: number; x?: number; y?: number }
+export interface DEdge { s: string; t: string; label?: string; kind?: Kind; dashed?: boolean }
+export interface DiagramSpec { dir?: 'LR' | 'RL' | 'TB' | 'BT'; height?: number; interactive?: boolean; nodes: DNode[]; edges: DEdge[] }
+const n = (id: string, label: string, kind: Kind = 'gray', extra: Partial<DNode> = {}): DNode => ({ id, label, kind, ...extra })
+const e = (s: string, t: string, label = '', extra: Partial<DEdge> = {}): DEdge => ({ s, t, label, ...extra })
 
-export const diagrams = {
+export const diagrams: Record<string, DiagramSpec> = {
   /* ───────── Chương 1 ───────── */
   'java-flow': {
     dir: 'LR', height: 190,

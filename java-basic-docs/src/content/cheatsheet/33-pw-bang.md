@@ -14,3 +14,15 @@ for (int i = 0; i < rows.count(); i++) {
 int col = page.locator("//table[@id='taskTable']//th[normalize-space() = 'CPU (%)']/preceding-sibling::th").count();   // 0-based, dùng cho nth()
 double v = Double.parseDouble(text.replaceAll("[^0-9.]", ""));          // bỏ đơn vị ("2.8 Mbps") trước khi parse
 ```
+
+:::tip Mẹo
+- Lấy chỉ số cột từ tiêu đề, không gõ cứng: bảng xáo cột vẫn đúng.
+- `trim()` mọi chữ đọc từ ô trước khi so hoặc parse.
+:::
+
+:::danger Dễ sai
+- `nth()` đếm từ 0, còn XPath `td[1]` đếm từ 1: lẫn hai cái là lệch một cột.
+- `count(preceding-sibling::th)` ra số 0-based: dùng thẳng cho `nth()`, cộng 1 khi đặt vào `td[N]`.
+- Ô có đơn vị (`"2.8 Mbps"`, `"$10"`) → `parseDouble` lỗi; bỏ ký tự không phải số trước.
+- Bảng phân trang: locator chỉ thấy trang đang hiện.
+:::

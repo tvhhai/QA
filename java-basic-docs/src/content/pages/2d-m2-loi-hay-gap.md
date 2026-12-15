@@ -1,4 +1,5 @@
 ---
+group: m2
 id: m2-loi-hay-gap
 title: M2 · Lỗi hay gặp và bài dài
 icon: pi pi-exclamation-triangle

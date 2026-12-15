@@ -1,4 +1,5 @@
 ---
+group: m3
 id: m3-tong-quan
 title: M3 · Tổng quan Playwright Java
 icon: pi pi-compass

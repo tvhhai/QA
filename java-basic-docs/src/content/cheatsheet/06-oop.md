@@ -19,3 +19,15 @@ public class Account {
 }
 Account a = new Account(100);     Account b = null;     // gọi method trên null -> NullPointerException
 ```
+
+:::tip Mẹo
+- Field để `private`, mở ra bằng getter/setter; kiểm tra dữ liệu trong setter hoặc constructor.
+- Hằng số: `public static final`, tên viết HOA_GẠCH_DƯỚI.
+:::
+
+:::danger Dễ sai
+- Tự viết constructor có tham số thì Java **không còn** constructor rỗng mặc định.
+- Tham số trùng tên field mà quên `this.` → gán field cho chính nó, field vẫn rỗng.
+- `static` field dùng chung cho mọi object: đếm số object thì đúng, lưu dữ liệu riêng thì sai.
+- Gọi method trên biến chưa khởi tạo (`null`) → `NullPointerException`.
+:::

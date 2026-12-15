@@ -1,4 +1,5 @@
 ---
+group: m2
 id: m2-tra-nhanh
 title: M2 · Tra nhanh XPath
 icon: pi pi-bolt

@@ -16,3 +16,15 @@ for (String s : list) { ... }                          // for-each
 while (cond) { ... }          do { ... } while (cond);  // do-while chạy ít nhất 1 lần
 break;     // thoát vòng lặp          continue;  // sang lượt kế
 ```
+
+:::tip Mẹo
+- Điều kiện có thể `null` thì đặt kiểm tra `null` ở **vế trái** của `&&`: `s != null && s.isEmpty()`.
+- Switch kiểu mũi tên `->` không cần `break` và trả được giá trị.
+:::
+
+:::danger Dễ sai
+- Quên `break` trong switch kiểu cũ thì chạy tràn sang `case` dưới.
+- `if (x = 5)` là gán, không phải so sánh (Java báo lỗi với `int`, nhưng với `boolean` thì vẫn chạy).
+- Vòng `for (int i = 0; i <= n; i++)` chạy `n + 1` lần; duyệt mảng phải `i < a.length`.
+- Sửa list trong khi `for-each` trên chính nó → `ConcurrentModificationException`.
+:::
