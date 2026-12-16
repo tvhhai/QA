@@ -1,7 +1,8 @@
-package qa.starter.coach.m3.lesson1;
+package qa.starter.tests.coach.m3.lesson1;
 
 import org.junit.jupiter.api.Test;
 import qa.starter.base.BaseUiTest;
+import qa.starter.coach.m3.lesson1.Lesson1WarmUp;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
