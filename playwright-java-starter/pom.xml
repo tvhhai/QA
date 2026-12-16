@@ -48,6 +48,8 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.6.1</version>
         <configuration>
+          <!-- In tiếng Việt đúng trên console Windows (JVM con của surefire mặc định theo code page console) -->
+          <argLine>-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8</argLine>
           <!-- Cho phép truyền -Dheaded=true từ dòng lệnh vào test -->
           <systemPropertyVariables>
             <headed>${headed}</headed>
