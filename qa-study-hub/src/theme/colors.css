@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  --brand: #aa3d12;
+  --brand-hover: #87300d;
+  --on-brand: #fff;
+  --overlay: rgb(15 23 42 / 42%);
+  --success: #13723a;
+  --warning: #92400e;
+  --danger: #b91c1c;
+  --on-primary: #fff;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --text: #0f172a;
+  --secondary: #526175;
+  --primary: #b44210;
+  --primary-soft: #fff1e0;
+  --code-bg: #f6f8fa;
+  --inline-code: #fde7d3;
+  --inline-code-text: #9a3412;
+}
+html.app-dark {
+  color-scheme: dark;
+  --on-primary: #0f172a;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fca5a5;
+  --bg: #0b1120;
+  --card: #111a2e;
+  --line: #1f2b45;
+  --text: #e2e8f0;
+  --secondary: #94a3b8;
+  --primary: #fb923c;
+  --primary-soft: #2a1a0d;
+  --code-bg: #0d1424;
+  --inline-code: #3a2312;
+  --inline-code-text: #fdba74;
+}
+
+.shiki, .shiki span { color: var(--shiki-light); }
+html.app-dark .shiki, html.app-dark .shiki span { color: var(--shiki-dark); }

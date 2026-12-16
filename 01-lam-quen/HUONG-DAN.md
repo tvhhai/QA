@@ -2,7 +2,7 @@
 
 Project này **cố ý viết đơn giản, hơi lặp code**. Mỗi bài tự đứng một mình để bạn đọc từ trên xuống dưới mà không phải nhảy qua nhiều file. Việc "tối ưu, tổ chức lại code" (Page Object, base class, báo cáo...) để **sau khi bạn quen** — xem mục cuối.
 
-Bài 1–6 đã chạy thử: **79 test, đều đạt** (Bài 7 thêm 5 test cố ý yếu, xem bên dưới) (Java 17, Playwright 1.65.2, JUnit 6.1.3).
+Bài 1–6 đã chạy thử: **79 test, đều đạt** (Bài 7 thêm 5 test cố ý yếu, xem bên dưới) (Playwright 1.65.2, JUnit 6.1.3).
 
 ---
 
@@ -18,7 +18,7 @@ java -version
 mvn -v
 ```
 
-Cần thấy Java 17 trở lên và Maven. Nếu `mvn` báo không tìm thấy, chạy từ `WorkSpace\apache-maven-3.8.4\bin\mvn`.
+Cần JDK 21 và Maven. Đảm bảo Maven đang chạy bằng JDK 21 (`mvn -v` hiển thị đúng phiên bản Java).
 
 Vào thư mục project (mọi lệnh bên dưới đều chạy ở đây):
 

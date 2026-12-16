@@ -1,4 +1,4 @@
-"""Chèn output thật của các ViDuNN vào tài liệu web (java-basic-docs).
+"""Chèn output thật của các ViDuNN vào tài liệu web (qa-study-hub).
 
 Cách dùng:  python tools/chen-output.py <thu-muc-chua-ViDuNN.txt>
 Mỗi file ViDuNN.txt là output khi chạy javabasic.vidu.ViDuNN; dòng "── Ví dụ chNN#k: ... ──"
@@ -10,8 +10,17 @@ import sys
 from pathlib import Path
 
 nguon = Path(sys.argv[1])
-chuong = Path(__file__).resolve().parent.parent.parent / 'java-basic-docs/src/content/chapters'
+chuong = Path(__file__).resolve().parent.parent.parent / 'qa-study-hub/src/content/chapters'
 MARK = re.compile(r'^── Ví dụ (ch\d+)#(\d+): .* ──$')
+
+# Trong tài liệu, chú thích cuối dòng print ghi kết quả của lệnh đó.
+# Giữ khối riêng khi thiếu kết quả hoặc ví dụ chỉ định nghĩa hàm/lớp.
+def co_ket_qua_tai_cho(code):
+    prints = [line for line in code.splitlines()
+              if not line.lstrip().startswith('//')
+              and re.search(r'\bSystem\.out\.print(?:ln|f)?\s*\(', line)]
+    return bool(prints) and all(re.search(r';\s*//\s*\S', line) for line in prints)
+
 
 outs = {}   # (ch, k) -> text
 for f in sorted(nguon.glob('ViDu*.txt')):
@@ -39,7 +48,7 @@ for md in sorted(chuong.glob('ch*.md')):
         k += 1
         out.append(t[pos:m.end()])
         pos = m.end()
-        if (ch, k) in outs:
+        if (ch, k) in outs and not co_ket_qua_tai_cho(m.group()):
             out.append('```output\n' + '\n'.join(outs[(ch, k)]) + '\n```\n')
             tong += 1
     out.append(t[pos:])

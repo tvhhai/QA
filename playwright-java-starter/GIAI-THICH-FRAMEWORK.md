@@ -95,7 +95,7 @@ Test API không cần trình duyệt, dùng `APIRequestContext` (giống Bài 5)
 ## 5. `pom.xml` và các tham số
 
 - `systemPropertyVariables` trong cấu hình surefire truyền `headed` và `baseUrl` vào test. Nhờ vậy `mvn test -DbaseUrl=https://staging...` thật sự đổi được địa chỉ.
-- `maven.compiler.release=17`: biên dịch ở mức Java 17 để chạy được trên nhiều JDK.
+- `maven.compiler.release=21`: biên dịch và chạy trên Java 21 LTS.
 - Phiên bản thư viện nằm ở `<properties>` (một chỗ), dễ nâng cấp.
 
 ---

@@ -10,8 +10,8 @@
   <version>1.0.0</version>
 
   <properties>
-    <!-- Biên dịch theo Java 17: chạy được trên JDK 17, 21, 25 -->
-    <maven.compiler.release>17</maven.compiler.release>
+    <!-- Compile and run on the Java 21 LTS runtime. -->
+    <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 

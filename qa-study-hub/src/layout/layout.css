@@ -1,0 +1,38 @@
+/* Khung layout dùng lại được. Chỉ phụ thuộc các biến: --card --line --bg --primary-soft --top-h --nav-w --nav-w-collapsed */
+:root { --nav-w-collapsed: 68px; }
+
+.app-header {
+  position: sticky; top: 0; z-index: 50; height: var(--top-h);
+  display: flex; align-items: center; gap: 12px; padding: 0 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.app-header-spacer { flex: 1; }
+.app-menu-btn { display: none !important; }
+.app-header .router-link-exact-active.p-button { color: var(--primary); background: var(--primary-soft); }
+
+.app-body { display: flex; min-height: calc(100vh - var(--top-h)); }
+
+.app-sidebar {
+  width: var(--nav-w); flex: none; position: sticky; top: var(--top-h);
+  height: calc(100vh - var(--top-h)); display: flex; flex-direction: column;
+  border-right: 1px solid var(--line); background: var(--card);
+  transition: width .2s ease;
+}
+.app-sidebar.is-collapsed { width: var(--nav-w-collapsed); }
+.app-sidebar-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 16px 12px 40px; }
+
+.app-main { flex: 1; min-width: 0; padding: 28px clamp(16px, 3vw, 44px) 80px; }
+
+@media (max-width: 1023px) {
+  .app-sidebar { display: none; }
+  .app-menu-btn { display: inline-flex !important; }
+  .app-collapse-btn { display: none !important; }
+}
+.app-header .p-button { flex-shrink: 0; color: var(--secondary); }
+@media (max-width: 640px) {
+  .app-header { padding: 0 6px; gap: 2px; }
+  .app-header-spacer { display: none; }
+  .app-header .search-box { flex: 1; margin: 0 4px; max-width: none; }
+  .app-header .p-button { width: 40px; height: 40px; }
+}

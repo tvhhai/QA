@@ -3,7 +3,7 @@
 Khung mẫu QA Automation: **Java + Playwright + JUnit + Page Object**. Có sẵn 17 test UI (TodoMVC) và 3 test API.
 
 ## Yêu cầu
-- JDK 17 trở lên (project biên dịch ở mức Java 17, chạy được trên 17, 21, 25)
+- JDK 21 trở lên (project biên dịch ở mức Java 21)
 - Maven 3.6.3 trở lên
 - Có Internet lần đầu (Maven tải thư viện, Playwright tải trình duyệt Chromium)
 

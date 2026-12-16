@@ -1,6 +1,7 @@
 package javabasic.ch07;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 /** ĐÁP ÁN chương 7 – thử tự làm trước khi xem! */
@@ -12,7 +13,7 @@ public class Ch07DaHinh {
         public abstract double chuVi();
 
         public String moTa() {
-            return getClass().getSimpleName() + " dien tich=" + String.format("%.2f", dienTich());
+            return getClass().getSimpleName() + " dien tich=" + String.format(Locale.ROOT, "%.2f", dienTich());
         }
     }
 
