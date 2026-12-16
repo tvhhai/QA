@@ -14,9 +14,9 @@ Module **M3 Playwright Java 1.31.0** của Automation Coach: 5 lesson, tổng 15
 |---|---|---|---|---|
 | 1 | Browser, điều hướng, nhập liệu | `newContext`, `navigate`, `fill`, `check`, `clear`, `press`, `inputValue` | M3 · L1 | xong (Q&A 3/3, Code 4/4, Checkpoint 2/2) |
 | 2 | Dropdown, hover, kéo thả, `fillForm` | `selectOption`, `hover`, `dblclick`, `dragTo` | M3 · L2 | xong (Q&A 3/3, Code 5/5, Checkpoint 2/2) |
-| 3 | Đọc giá trị và bảng web | `innerText`, `allInnerTexts`, `count`, `nth` | M3 · L3 | Q&A 3/3, Code 7/8 (bài 7 xong, còn bài 8 bảng phân trang) |
-| 4 | Chờ tự động, assertion | `waitFor`, `assertThat(locator)` | chưa làm | |
-| 5 | Dialog, popup, upload, download | `onceDialog`, `waitForPopup`, `setInputFiles`, `waitForDownload` | chưa làm | |
+| 3 | Đọc giá trị và bảng web | `innerText`, `allInnerTexts`, `count`, `nth` | M3 · L3 | xong (Q&A 3/3, Code 8/8) |
+| 4 | Chờ tự động, assertion | `waitFor`, `assertThat(locator)` | M3 · L4 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, có file khung) |
+| 5 | Dialog, popup, upload, download | `onceDialog`, `waitForPopup`, `setInputFiles`, `waitForDownload` | M3 · L5 | Q&A 3/3, Checkpoint 2/2; Code 0/5 (tự làm, có file khung) |
 
 ## Năm ý quan trọng nhất đã học
 
@@ -35,4 +35,4 @@ Module **M3 Playwright Java 1.31.0** của Automation Coach: 5 lesson, tổng 15
 
 ## Code đã lưu
 
-Thư mục `playwright-java-starter/src/test/java/qa/starter/coach/m3/`, chia theo lesson (`lesson1`, `lesson2`, `lesson3`), có comment giải thích. Xem `README.md` trong thư mục đó.
+Thư mục `playwright-java-starter/src/test/java/qa/starter/coach/m3/`, chia theo lesson. `lesson1` đến `lesson3` là bài đã qua (có comment giải thích); `lesson4`, `lesson5` là file khung còn `// TODO` để tự làm. Xem `README.md` trong thư mục đó.
