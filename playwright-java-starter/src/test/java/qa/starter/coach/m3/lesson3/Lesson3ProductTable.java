@@ -29,9 +29,9 @@ public class Lesson3ProductTable {
         for (Locator link : pageLinks.all()) {
             link.click();
             for (Locator row : rows.all()) {
-                Locator cells = row.locator("td");
-                String name = cells.nth(1).innerText().trim();
-                double price = Double.parseDouble(cells.nth(2).innerText().replace("$", ""));
+                List<String> texts = row.locator("td").allInnerTexts();
+                String name = texts.get(1).trim();
+                double price = Double.parseDouble(texts.get(2).replace("$", "").replace(",", "").trim());
                 if (price > minPrice) {
                     row.locator("input").check();
                     selectedProducts.add(name);
@@ -48,7 +48,18 @@ public class Lesson3ProductTable {
      * trang còn lại).
      */
     public String findProductAndReturnPrice(Page page, String targetProduct) {
-        // TODO
-        return "";
+        Locator pageLinks = page.locator("#pagination li a");
+        Locator rows = page.locator("#productTable tbody tr");
+        for (Locator link : pageLinks.all()) {
+            link.click();
+            for (Locator row : rows.all()) {
+               Locator nameCell = row.locator("//td[normalize-space(text())='" + targetProduct + "']");
+                if (nameCell.count() > 0) {
+                    row.locator("input").check();
+                    return row.locator("td").nth(2).innerText().trim();
+                }
+            }
+        }
+        return null;
     }
 }
