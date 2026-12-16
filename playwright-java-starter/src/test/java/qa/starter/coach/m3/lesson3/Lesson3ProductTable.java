@@ -53,7 +53,7 @@ public class Lesson3ProductTable {
         for (Locator link : pageLinks.all()) {
             link.click();
             for (Locator row : rows.all()) {
-               Locator nameCell = row.locator("//td[normalize-space(text())='" + targetProduct + "']");
+                Locator nameCell = row.locator("//td[normalize-space(text())='" + targetProduct + "']");
                 if (nameCell.count() > 0) {
                     row.locator("input").check();
                     return row.locator("td").nth(2).innerText().trim();
