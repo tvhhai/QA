@@ -3,7 +3,7 @@ package qa.starter.tests.coach.m3.lesson3;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import qa.starter.base.BaseUiTest;
-import qa.starter.coach.m3.lesson3.Lesson3ProductTable;
+import qa.starter.coach.m3.lesson3.Lesson3Tables;
 
 import java.util.List;
 
@@ -12,11 +12,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * Chạy thử bài 7 và 8: mvn test -Dtest=Lesson3ProductTableTest
  * Xem trình duyệt: thêm -Dheaded=true. Chạy riêng một bài: -Dtest=Lesson3ProductTableTest#bai7_...
- * Test sẽ FAIL cho tới khi bạn điền thân hàm trong Lesson3ProductTable.
+ * Test sẽ FAIL cho tới khi bạn điền thân hàm trong Lesson3Tables.
  */
 class Lesson3ProductTableTest extends BaseUiTest {
 
-    private final Lesson3ProductTable table = new Lesson3ProductTable();
+    private final Lesson3Tables table = new Lesson3Tables();
 
     @BeforeEach
     void openPracticePage() {

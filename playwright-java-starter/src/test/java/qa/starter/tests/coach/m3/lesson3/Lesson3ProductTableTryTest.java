@@ -3,7 +3,7 @@ package qa.starter.tests.coach.m3.lesson3;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import qa.starter.base.BaseUiTest;
-import qa.starter.coach.m3.lesson3.Lesson3ProductTable;
+import qa.starter.coach.m3.lesson3.Lesson3Tables;
 
 /**
  * Chạy thử hàm cho vui: KHÔNG có assert, nên không bao giờ báo FAIL. Chỉ gọi hàm rồi in kết quả.
@@ -11,7 +11,7 @@ import qa.starter.coach.m3.lesson3.Lesson3ProductTable;
  */
 class Lesson3ProductTableTryTest extends BaseUiTest {
 
-    private final Lesson3ProductTable table = new Lesson3ProductTable();
+    private final Lesson3Tables table = new Lesson3Tables();
 
     @BeforeEach
     void openPracticePage() {
