@@ -13,7 +13,8 @@ export interface QuizBlock {
   options: { label: string; correct: boolean; feedback: string }[]
 }
 export interface LabBlock { anchor?: string; type: 'division' | 'duration'; title: string }
-export type Block = QuizBlock | LabBlock | HtmlBlock | CalloutBlock | DiagramBlock | ExerciseBlock
+export interface XPathLabBlock { anchor?: string; type: 'xpath-lab'; key: string; title: string }
+export type Block = QuizBlock | LabBlock | XPathLabBlock | HtmlBlock | CalloutBlock | DiagramBlock | ExerciseBlock
 
 /** Tiêu đề cấp 3 (###) trong một section, dùng cho mục lục lồng nhau. */
 export interface Heading { id: string; title: string }

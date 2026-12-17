@@ -22,7 +22,7 @@
 .app-sidebar.is-collapsed { width: var(--nav-w-collapsed); }
 .app-sidebar-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 16px 12px 40px; }
 
-.app-main { flex: 1; min-width: 0; padding: 28px clamp(16px, 3vw, 44px) 80px; }
+.app-main { flex: 1; min-width: 0; padding: 24px clamp(12px, 1.6vw, 24px) 80px; }
 
 @media (max-width: 1023px) {
   .app-sidebar { display: none; }

@@ -66,7 +66,7 @@ const resetAll = () => { if (window.confirm('Xóa toàn bộ tiến độ, lịc
 </template>
 
 <style scoped>
-.library { max-width: 960px; margin: auto; }
+.library { width: 100%; }
 h2 { margin: 32px 0 0; padding-bottom: 10px; font-size: 21px; border-bottom: 2px solid var(--text); }
 small, details { color: var(--secondary); font-size: 14px; font-weight: 400; }
 h2 small { margin-left: 6px; }
@@ -75,7 +75,6 @@ h2 small { margin-left: 6px; }
 .saved-row a { color: inherit; flex: 1; padding: 16px 8px; text-decoration: none; overflow-wrap: anywhere; }
 .saved-row small { display: block; }
 .saved-row p { margin: 6px 0 0; white-space: pre-wrap; }
-.intro p { max-width: 60ch; }
 details { margin-top: 48px; }
 summary { cursor: pointer; }
 </style>

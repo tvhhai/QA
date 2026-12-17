@@ -307,6 +307,48 @@ export const diagrams: Record<string, DiagramSpec> = {
     edges: [e('j8', 'j11'), e('j11', 'j17'), e('j17', 'j21'), e('j21', 'j25')],
   },
 
+  /* ───────── M2 · XPath rút gọn ───────── */
+  'xpath-axes-map': {
+    height: 500,
+    nodes: [
+      n('anc', 'ancestor::\n(ông, cụ... không có viết tắt)', 'purple', { x: 330, y: 30, w: 230 }),
+      n('par', 'parent::   viết tắt ..', 'blue', { x: 330, y: 135, w: 200 }),
+      n('prev', 'preceding-sibling::\n(anh em đứng trước)', 'gray', { x: 90, y: 240, w: 175 }),
+      n('self', 'self::   viết tắt .\n(node đang đứng)', 'main', { x: 330, y: 240, w: 180 }),
+      n('next', 'following-sibling::\n(anh em đứng sau)', 'gray', { x: 570, y: 240, w: 175 }),
+      n('child', 'child::   viết tắt / (bỏ trục)', 'green', { x: 330, y: 345, w: 220 }),
+      n('desc', 'descendant::\n// = /descendant-or-self::node()/', 'green', { x: 330, y: 450, w: 260 }),
+    ],
+    edges: [
+      e('par', 'anc', 'lên tiếp'), e('self', 'par', 'lên 1'), e('self', 'prev', 'ngang'), e('self', 'next', 'ngang'),
+      e('self', 'child', 'xuống 1'), e('child', 'desc', 'xuống tiếp'),
+    ],
+  },
+  'xpath-dom-container': {
+    dir: 'TB', height: 300,
+    nodes: [
+      n('c', 'div#container', 'blue'),
+      n('u', 'input[name=username]', 'green'),
+      n('g', 'div#password-group\n(context node)', 'main'),
+      n('b', 'button "Login"', 'gray'),
+      n('p', 'input[name=password]', 'green'),
+    ],
+    edges: [e('c', 'u', 'con'), e('c', 'g', 'con'), e('c', 'b', 'con'), e('g', 'p', 'con')],
+  },
+  'xpath-div1-vs-paren': {
+    dir: 'TB', height: 260,
+    nodes: [
+      n('doc', 'body', 'gray'),
+      n('s1', 'section 1', 'blue'),
+      n('s2', 'section 2', 'blue'),
+      n('a', 'div A\n//div[1] ✔  (//div)[1] ✔', 'main', { w: 190 }),
+      n('b', 'div B', 'gray'),
+      n('c', 'div C\n//div[1] ✔', 'green', { w: 150 }),
+      n('d', 'div D', 'gray'),
+    ],
+    edges: [e('doc', 's1'), e('doc', 's2'), e('s1', 'a', 'con thứ 1'), e('s1', 'b', 'con thứ 2'), e('s2', 'c', 'con thứ 1'), e('s2', 'd', 'con thứ 2')],
+  },
+
   /* ───────── Trang chủ ───────── */
   roadmap: {
     dir: 'LR', height: 360, interactive: true,

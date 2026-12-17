@@ -101,7 +101,7 @@ const links = [
 </template>
 
 <style scoped>
-.roadmap { max-width: 960px; margin: auto; overflow-wrap: anywhere; }
+.roadmap { width: 100%; overflow-wrap: anywhere; }
 nav, .links, .summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
 nav { margin: 20px 0 26px; border-bottom: 1px solid var(--line); }
 nav a { padding: 9px 0; color: var(--secondary); font-size: 15px; text-decoration: none; }

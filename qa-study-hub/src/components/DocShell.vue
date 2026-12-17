@@ -7,7 +7,7 @@ import { useRoute } from 'vue-router'
 import { onKeyStroke, useEventListener, useMediaQuery } from '@vueuse/core'
 import Button from 'primevue/button'
 import SectionBlock from './SectionBlock.vue'
-import { usePrefs, type FontSize, type ReadWidth } from '@/stores/prefs'
+import { usePrefs, type FontSize } from '@/stores/prefs'
 import { useProgress } from '@/stores/progress'
 import type { Section } from '@/types'
 
@@ -31,14 +31,7 @@ const read = computed(() => progress.sectionsProgress(ids.value))
 const allFolded = computed(() => ids.value.every((id) => prefs.isFolded(id)))
 
 const FONTS: FontSize[] = ['sm', 'md', 'lg']
-const WIDTHS: { v: ReadWidth; label: string; icon: string }[] = [
-  { v: 'narrow', label: 'Hẹp (dễ đọc chữ)', icon: 'pi pi-align-center' },
-  { v: 'normal', label: 'Vừa', icon: 'pi pi-align-justify' },
-  { v: 'wide', label: 'Rộng (bảng, code dài)', icon: 'pi pi-arrows-h' },
-]
-const widthInfo = computed(() => WIDTHS.find((w) => w.v === prefs.width) ?? WIDTHS[1])
 const bump = (d: number) => { prefs.font = FONTS[Math.min(2, Math.max(0, FONTS.indexOf(prefs.font) + d))] }
-const cycleWidth = () => { prefs.width = WIDTHS[(WIDTHS.findIndex((w) => w.v === prefs.width) + 1) % WIDTHS.length].v }
 
 /* ---- theo dõi vị trí cuộn: section và mục con đang đọc ---- */
 const activeSec = ref('')
@@ -106,7 +99,7 @@ onKeyStroke('t', (e) => { if (!typing(e) && !e.ctrlKey && !e.metaKey) prefs.show
 </script>
 
 <template>
-  <div class="doc-shell" :class="[`font-${prefs.font}`, `w-${prefs.width}`, { 'no-toc': !prefs.showToc }]">
+  <div class="doc-shell" :class="[`font-${prefs.font}`, { 'no-toc': !prefs.showToc }]">
     <div class="read-progress" :style="{ width: scrollPct + '%' }" aria-hidden="true"></div>
 
     <article class="doc-body">
@@ -123,7 +116,6 @@ onKeyStroke('t', (e) => { if (!typing(e) && !e.ctrlKey && !e.metaKey) prefs.show
           <button type="button" :disabled="prefs.font === 'sm'" aria-label="Chữ nhỏ hơn" v-tooltip.bottom="'Chữ nhỏ hơn'" @click="bump(-1)">A−</button>
           <button type="button" :disabled="prefs.font === 'lg'" aria-label="Chữ lớn hơn" v-tooltip.bottom="'Chữ lớn hơn'" @click="bump(1)">A+</button>
         </span>
-        <Button v-if="!inlineToc" size="small" text severity="secondary" :icon="widthInfo.icon" :aria-label="'Bề ngang: ' + widthInfo.label" v-tooltip.bottom="'Bề ngang: ' + widthInfo.label" @click="cycleWidth" />
         <label v-if="inlineToc" class="compact-toc">
           <i class="pi pi-list" aria-hidden="true"></i>
           <select aria-label="Đi tới mục" @change="chooseSection">

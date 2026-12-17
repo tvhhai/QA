@@ -2,12 +2,10 @@ import { defineStore } from 'pinia'
 import { useStorage } from '@vueuse/core'
 
 export type FontSize = 'sm' | 'md' | 'lg'
-export type ReadWidth = 'narrow' | 'normal' | 'wide'
 
-// Tùy chọn giao diện của người đọc, lưu localStorage: cỡ chữ, bề ngang đọc, section đang thu gọn.
+// Tùy chọn giao diện của người đọc, lưu localStorage: cỡ chữ, mục lục, section đang thu gọn. Nội dung luôn rộng hết khung.
 export const usePrefs = defineStore('prefs', () => {
   const font = useStorage<FontSize>('jbd-doc-font', 'md')
-  const width = useStorage<ReadWidth>('jbd-doc-width', 'normal')
   const showToc = useStorage('jbd-doc-toc', true)
   const folded = useStorage<Record<string, true>>('jbd-doc-folded', {})
 
@@ -18,5 +16,5 @@ export const usePrefs = defineStore('prefs', () => {
   }
   const setAllFolded = (ids: string[], v: boolean) => ids.forEach((id) => setFolded(id, v))
 
-  return { font, width, showToc, folded, isFolded, setFolded, setAllFolded }
+  return { font, showToc, folded, isFolded, setFolded, setAllFolded }
 })

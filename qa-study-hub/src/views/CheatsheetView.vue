@@ -119,7 +119,7 @@ watch([colCount, showTips, visible], async () => {
 </template>
 
 <style scoped>
-.cheat-page { max-width: 1280px; margin: auto; }
+.cheat-page { width: 100%; }
 .cheat-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0 24px; font-size: 14px; }
 .cheat-tabs { display: flex; gap: clamp(10px, 2vw, 26px); width: 100%; border-bottom: 1px solid var(--line); }
 button { cursor: pointer; background: transparent; color: var(--secondary); padding: 10px 0; border: none; font: inherit; }

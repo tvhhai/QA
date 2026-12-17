@@ -72,7 +72,7 @@ const coach = PAGE_GROUPS.map(g => ({
 .paths a { display: grid; gap: 4px; text-decoration: none; color: var(--primary); padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); }
 .paths a:hover { border-color: var(--primary); }
 .paths span { color: var(--secondary); font-size: 14px; }
-.course { max-width: 960px; margin: auto; line-height: 1.5; }
+.course { width: 100%; line-height: 1.5; }
 h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.03em; margin: 0; }
 h2 { font-size: 21px; margin: 0; }
 p { margin: 4px 0 0; color: var(--secondary); }

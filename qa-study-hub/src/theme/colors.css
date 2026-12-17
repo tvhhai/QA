@@ -18,6 +18,18 @@
   --code-bg: #f6f8fa;
   --inline-code: #fde7d3;
   --inline-code-text: #9a3412;
+  /* tô cú pháp XPath + nhấn chữ */
+  --tk-axis: #7c3aed;
+  --tk-fn: #1d4ed8;
+  --tk-attr: #b44210;
+  --tk-str: #15803d;
+  --tk-num: #0e7490;
+  --tk-kw: #be185d;
+  --tk-op: #64748b;
+  --tk-tag: #0f172a;
+  --mark: #fde68a;
+  --code-chip: #f1f5f9;
+  --code-chip-line: #dbe3ec;
 }
 html.app-dark {
   color-scheme: dark;
@@ -35,6 +47,17 @@ html.app-dark {
   --code-bg: #0d1424;
   --inline-code: #3a2312;
   --inline-code-text: #fdba74;
+  --tk-axis: #c4b5fd;
+  --tk-fn: #93c5fd;
+  --tk-attr: #fdba74;
+  --tk-str: #86efac;
+  --tk-num: #67e8f9;
+  --tk-kw: #f9a8d4;
+  --tk-op: #8b9bb4;
+  --tk-tag: #f1f5f9;
+  --mark: rgb(251 146 60 / 28%);
+  --code-chip: #16213a;
+  --code-chip-line: #26355a;
 }
 
 .shiki, .shiki span { color: var(--shiki-light); }

@@ -1,6 +1,7 @@
 import MarkdownIt from 'markdown-it'
 import { createHighlighterCore, type HighlighterCore } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
+import { highlightXPath, looksXPath, looksXPathBlock } from './xpathHighlight'
 import type { Block, CalloutVariant, ExerciseBlock, Heading, Level, Meta, Section } from '@/types'
 
 let highlighter: HighlighterCore | null = null
@@ -26,10 +27,16 @@ export const esc = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export function wrapCode(code: string, lang: string, label?: string): string {
+  // XPath: tô bằng bộ tô riêng; HTML: mượn ngữ pháp XML của Shiki (đủ cho thẻ, thuộc tính, chuỗi)
+  const isXPath = lang === 'xpath' || (lang === 'text' && looksXPathBlock(code))
+  const body = isXPath
+    ? `<pre class="xp-block"><code>${highlightXPath(code)}</code></pre>`
+    : highlightCode(code, lang === 'html' ? 'xml' : lang)
+  if (isXPath && !label) label = 'xpath'
   return (
     `<div class="code-block"><div class="code-head"><span class="code-lang">${esc(label || lang || 'text')}</span>` +
     `<button type="button" class="copy-btn" data-copy title="Sao chép"><i class="pi pi-copy"></i><span>Sao chép</span></button></div>` +
-    highlightCode(code, lang) +
+    body +
     `</div>`
   )
 }
@@ -43,6 +50,11 @@ md.renderer.rules.fence = (tokens, idx) => {
     return `<div class="out-block"><div class="out-head"><i class="pi pi-play"></i><span>Kết quả từ chương trình ví dụ</span></div><pre>${esc(t.content.replace(/\n$/, ''))}</pre></div>`
   }
   return wrapCode(t.content.replace(/\n$/, ''), lang)
+}
+// code trong câu: XPath thì tô từng phần, còn lại giữ màu code chung
+md.renderer.rules.code_inline = (tokens, idx) => {
+  const c = tokens[idx].content
+  return looksXPath(c) ? `<code class="xp">${highlightXPath(c)}</code>` : `<code>${esc(c)}</code>`
 }
 // bảng cuộn ngang được trên màn hình nhỏ
 md.renderer.rules.table_open = () => '<div class="table-wrap"><table>'
@@ -58,6 +70,7 @@ export const plain = (html: string): string => html.replace(/<[^>]+>/g, ' ').rep
  *   ## Tiêu đề section          ### Tiêu đề con (vào mục lục)
  *   :::tip|note|warn|qa|danger|js [Tiêu đề]  ...  :::      (hộp lưu ý)
  *   ::diagram <key> | chú thích                              (biểu đồ G6)
+ *   ::xpath-lab <preset> | tiêu đề                           (phòng thử XPath, xem lib/xpathLab.ts)
  *   :::exercise <id> | <tên> | easy|medium|hard  ... ---hint--- - gợi ý ... :::
  * ------------------------------------------------------------------ */
 const CALLOUT_RE = /^:::(tip|note|warn|qa|danger|js)\s*(.*)$/
@@ -105,6 +118,7 @@ export function parseBlocks(body: string): Block[] {
         block = { kind: 'quiz', title: m[1], lines: [] }
         continue
       }
+      if ((m = line.match(/^::xpath-lab\s+(\S+)\s*(?:\|\s*(.*))?$/))) { flushMd(); blocks.push({ type: 'xpath-lab', key: m[1], title: m[2] || 'Thử XPath' }); continue }
       if ((m = line.match(DIAGRAM_RE))) { flushMd(); blocks.push({ type: 'diagram', key: m[1], caption: m[2] || '' }); continue }
       if ((m = line.match(CALLOUT_RE))) { flushMd(); block = { kind: 'callout', variant: m[1] as CalloutVariant, title: m[2], lines: [] }; continue }
       if ((m = line.match(EXERCISE_RE))) {
@@ -147,7 +161,7 @@ function indexHeadings(section: Section): Heading[] {
   let practice = 0
   let heading = 0
   for (const b of section.blocks) {
-    if (b.type === 'quiz' || b.type === 'division' || b.type === 'duration') {
+    if (b.type === 'quiz' || b.type === 'division' || b.type === 'duration' || b.type === 'xpath-lab') {
       b.anchor = section.id + '-practice' + (++practice)
       headings.push({ id: b.anchor, title: b.title })
       continue
