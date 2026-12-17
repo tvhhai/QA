@@ -71,7 +71,7 @@ export interface CheatItem {
 }
 
 export interface SearchHit {
-  kind: 'chapter' | 'page' | 'cheat' | 'roadmap'
+  kind: 'chapter' | 'page' | 'cheat' | 'roadmap' | 'interview'
   parentId: string
   parentTitle: string
   sectionId: string

@@ -1,0 +1,726 @@
+[
+  {
+    "id": "qa",
+    "title": "QA căn bản",
+    "questions": [
+      {
+        "key": "goal",
+        "en": "What does a QA engineer do?",
+        "vi": "QA làm gì?",
+        "answer": "I look for risks, test important flows and share evidence. For checkout, I check that one payment creates one order.",
+        "translation": "Tôi tìm rủi ro, kiểm tra luồng quan trọng và cung cấp bằng chứng. Khi thanh toán, tôi kiểm tra một lần trả tiền chỉ tạo một đơn.",
+        "words": [
+          ["risk", "rủi ro"],
+          ["flow", "luồng"],
+          ["evidence", "bằng chứng"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s1"
+      },
+      {
+        "key": "case",
+        "en": "What makes a good test case?",
+        "vi": "Một ca kiểm thử tốt cần gì?",
+        "answer": "I state the starting conditions, steps and expected result. Another tester should be able to repeat it.",
+        "translation": "Tôi ghi điều kiện ban đầu, các bước và kết quả mong đợi để người khác làm lại được.",
+        "words": [
+          ["precondition", "điều kiện đầu"],
+          ["steps", "các bước"],
+          ["expected result", "kết quả mong đợi"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s1"
+      },
+      {
+        "key": "boundary",
+        "en": "How do you test an age limit of 18 or older?",
+        "vi": "Bạn kiểm tra giới hạn từ 18 tuổi như thế nào?",
+        "answer": "I try 17, 18 and 19. Only 17 should fail. I also check empty input.",
+        "translation": "Tôi thử 17, 18 và 19. Chỉ 17 bị từ chối trong ba trường hợp đó. Tôi kiểm tra thêm ô trống.",
+        "words": [
+          ["boundary", "giá trị biên"],
+          ["below", "dưới"],
+          ["above", "trên"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s1"
+      },
+      {
+        "key": "retest",
+        "en": "How is retesting different from regression testing?",
+        "vi": "Kiểm tra lại và kiểm thử hồi quy khác nhau thế nào?",
+        "answer": "I retest the failed case to confirm the fix. Then I check related features for side effects.",
+        "translation": "Tôi chạy lại ca lỗi để xác nhận bản sửa. Sau đó tôi kiểm tra tính năng liên quan xem có bị ảnh hưởng không.",
+        "words": [
+          ["retest", "kiểm tra lại"],
+          ["fix", "bản sửa"],
+          ["regression", "hồi quy"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s1"
+      },
+      {
+        "key": "smoke",
+        "en": "When do you run smoke tests?",
+        "vi": "Khi nào bạn chạy smoke test?",
+        "answer": "I run a small set of critical checks on a new build. If login fails, I investigate before running the full suite.",
+        "translation": "Tôi kiểm tra nhanh các luồng thiết yếu trên bản mới. Nếu đăng nhập lỗi, tôi tìm nguyên nhân trước khi chạy cả bộ test.",
+        "words": [
+          ["build", "bản dựng"],
+          ["critical", "thiết yếu"],
+          ["suite", "bộ test"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s1"
+      },
+      {
+        "key": "automate",
+        "en": "What would you automate first?",
+        "vi": "Bạn sẽ tự động hóa gì trước?",
+        "answer": "I start with stable, repeated checks that cover major risks. I keep exploratory testing for new behavior.",
+        "translation": "Tôi chọn kiểm tra ổn định, lặp lại nhiều và liên quan rủi ro lớn. Tôi vẫn kiểm thử khám phá với hành vi mới.",
+        "words": [
+          ["stable", "ổn định"],
+          ["repeated", "lặp lại"],
+          ["exploratory", "khám phá"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s1"
+      }
+    ]
+  },
+  {
+    "id": "java",
+    "title": "Java",
+    "questions": [
+      {
+        "key": "types",
+        "en": "How is Java different from JavaScript?",
+        "vi": "Java khác JavaScript thế nào?",
+        "answer": "Java checks types at compile time and runs bytecode on the JVM. In JavaScript, a variable can hold values of different types at runtime.",
+        "translation": "Java kiểm tra kiểu khi biên dịch và chạy bytecode trên JVM. Trong JS, một biến có thể giữ giá trị khác kiểu khi chạy.",
+        "words": [
+          ["compile time", "lúc biên dịch"],
+          ["runtime", "lúc chạy"],
+          ["type", "kiểu"]
+        ],
+        "lesson": "/chuong/ch01"
+      },
+      {
+        "key": "equals",
+        "en": "How do you compare two strings in Java?",
+        "vi": "Bạn so sánh hai chuỗi Java thế nào?",
+        "answer": "I use equals for content. For objects, double equals checks whether both references point to the same object.",
+        "translation": "Tôi dùng equals để so nội dung. Với đối tượng, dấu bằng kép kiểm tra hai tham chiếu có trỏ đến cùng đối tượng không.",
+        "words": [
+          ["content", "nội dung"],
+          ["reference", "tham chiếu"],
+          ["same object", "cùng đối tượng"]
+        ],
+        "lesson": "/chuong/ch02#ch02-s4"
+      },
+      {
+        "key": "list",
+        "en": "When do you use a List or a Set?",
+        "vi": "Khi nào dùng List hoặc Set?",
+        "answer": "A List keeps order and allows duplicates. I use a Set when I need unique values, such as order IDs.",
+        "translation": "List giữ thứ tự và cho phép trùng. Tôi dùng Set khi cần giá trị duy nhất, ví dụ mã đơn hàng.",
+        "words": [
+          ["order", "thứ tự"],
+          ["duplicate", "giá trị trùng"],
+          ["unique", "duy nhất"]
+        ],
+        "lesson": "/chuong/ch08#ch08-s2"
+      },
+      {
+        "key": "map",
+        "en": "How would you count repeated error messages?",
+        "vi": "Đếm số lần xuất hiện từng thông báo lỗi ra sao?",
+        "answer": "I use a Map. The message is the key and the count is the value. I increase it for each match.",
+        "translation": "Tôi dùng Map. Thông báo là khóa, số lần là giá trị. Mỗi lần gặp lại tôi tăng số đếm.",
+        "words": [
+          ["key", "khóa"],
+          ["value", "giá trị"],
+          ["count", "số lần"]
+        ],
+        "lesson": "/chuong/ch08#ch08-s4"
+      },
+      {
+        "key": "interface",
+        "en": "Why use an interface in a test framework?",
+        "vi": "Vì sao dùng interface trong bộ khung test?",
+        "answer": "An interface defines a contract. My tests can use the same payment method with a fake service or a real one.",
+        "translation": "Interface định nghĩa hợp đồng. Test có thể gọi cùng phương thức thanh toán với dịch vụ giả hoặc thật.",
+        "words": [
+          ["contract", "hợp đồng"],
+          ["implementation", "cách triển khai"],
+          ["fake", "giả lập"]
+        ],
+        "lesson": "/chuong/ch07#ch07-s2"
+      },
+      {
+        "key": "exception",
+        "en": "What do you do when a test throws an exception?",
+        "vi": "Bạn làm gì khi test ném ngoại lệ?",
+        "answer": "I read the stack trace and find the first relevant line in my code. I keep the cause and let unexpected errors fail the test.",
+        "translation": "Tôi đọc dấu vết lời gọi và tìm dòng liên quan trong mã của mình. Tôi giữ nguyên nguyên nhân và để test thất bại nếu gặp lỗi ngoài dự kiến.",
+        "words": [
+          ["exception", "ngoại lệ"],
+          ["stack trace", "dấu vết lời gọi"],
+          ["cause", "nguyên nhân"]
+        ],
+        "lesson": "/chuong/ch09#ch09-s4"
+      },
+      {
+        "key": "oop",
+        "en": "What is encapsulation?",
+        "vi": "Đóng gói là gì?",
+        "answer": "I hide internal data and expose operations. A test calls login without knowing how the page fills each field.",
+        "translation": "Tôi ẩn dữ liệu bên trong và cung cấp thao tác. Test gọi login mà không cần biết trang điền từng ô thế nào.",
+        "words": [
+          ["hide", "ẩn"],
+          ["expose", "cung cấp"],
+          ["operation", "thao tác"]
+        ],
+        "lesson": "/chuong/ch06#ch06-s2"
+      },
+      {
+        "key": "overload",
+        "en": "How do overloading and overriding differ?",
+        "vi": "Nạp chồng và ghi đè khác nhau thế nào?",
+        "answer": "Overloading uses the same name with different parameters. Overriding lets a subclass change an inherited method’s behavior.",
+        "translation": "Nạp chồng dùng cùng tên với danh sách tham số khác. Ghi đè cho phép lớp con thay đổi hành vi phương thức kế thừa.",
+        "words": [
+          ["parameters", "tham số"],
+          ["subclass", "lớp con"],
+          ["inherit", "kế thừa"]
+        ],
+        "lesson": "/chuong/ch07#ch07-s3"
+      }
+    ]
+  },
+  {
+    "id": "xpath",
+    "title": "XPath",
+    "questions": [
+      {
+        "key": "meaning",
+        "en": "What is XPath?",
+        "vi": "XPath là gì?",
+        "answer": "XPath finds nodes in a document tree. I can find a button by its text and the section it belongs to.",
+        "translation": "XPath tìm nút trong cây tài liệu. Tôi có thể tìm nút bấm theo chữ và khu vực chứa nó.",
+        "words": [
+          ["node", "nút"],
+          ["tree", "cây"],
+          ["section", "khu vực"]
+        ],
+        "lesson": "/tai-lieu/m2-tra-nhanh"
+      },
+      {
+        "key": "scope",
+        "en": "How do you find a button inside one row?",
+        "vi": "Tìm nút trong đúng một hàng thế nào?",
+        "answer": "I find the row by its order ID. From that row, I use dot double slash button to search inside it.",
+        "translation": "Tôi tìm hàng theo mã đơn. Từ hàng đó tôi dùng .//button để chỉ tìm bên trong.",
+        "words": [
+          ["row", "hàng"],
+          ["scope", "phạm vi"],
+          ["inside", "bên trong"]
+        ],
+        "lesson": "/tai-lieu/m2-tra-nhanh#m2-tra-nhanh-s5"
+      },
+      {
+        "key": "axis",
+        "en": "How can you find an input next to a label?",
+        "vi": "Tìm ô nhập cạnh nhãn thế nào?",
+        "answer": "If they share a parent and the input comes after the label, I use the following-sibling axis and select the first matching input.",
+        "translation": "Nếu cùng cha và ô nhập nằm sau nhãn, tôi dùng following-sibling::input[1] để chọn ô nhập đầu tiên phía sau.",
+        "words": [
+          ["parent", "cha"],
+          ["sibling", "cùng cấp"],
+          ["following", "phía sau"]
+        ],
+        "lesson": "/tai-lieu/m2-tra-nhanh#m2-tra-nhanh-s4"
+      },
+      {
+        "key": "text",
+        "en": "Why can text() miss a button label?",
+        "vi": "Vì sao text() có thể bỏ sót chữ trên nút?",
+        "answer": "The text may be inside a span. I use normalize-space on the button to include nested text and clean up whitespace.",
+        "translation": "Chữ có thể nằm trong span. Tôi dùng normalize-space(.) trên nút để lấy cả chữ lồng bên trong và chuẩn hóa khoảng trắng.",
+        "words": [
+          ["nested", "lồng nhau"],
+          ["whitespace", "khoảng trắng"],
+          ["label", "nhãn"]
+        ],
+        "lesson": "/tai-lieu/m2-tra-nhanh#m2-tra-nhanh-s2"
+      },
+      {
+        "key": "index",
+        "en": "How do you select the first button on the whole page?",
+        "vi": "Chọn nút đầu tiên trên cả trang ra sao?",
+        "answer": "I wrap the full path in parentheses before applying index one. Without parentheses, I may get the first button under each parent.",
+        "translation": "Tôi dùng (//button)[1]. Viết //button[1] có thể lấy nút đầu tiên của từng cha.",
+        "words": [
+          ["parentheses", "ngoặc tròn"],
+          ["index", "vị trí"],
+          ["each", "mỗi"]
+        ],
+        "lesson": "/tai-lieu/m2-tra-nhanh#m2-tra-nhanh-s9"
+      },
+      {
+        "key": "stable",
+        "en": "What makes an XPath fragile?",
+        "vi": "Điều gì khiến XPath dễ hỏng?",
+        "answer": "A long chain of positions depends on the layout. I prefer a stable attribute and check that it matches one element.",
+        "translation": "Chuỗi vị trí dài phụ thuộc bố cục. Tôi ưu tiên thuộc tính ổn định và kiểm tra chỉ khớp một phần tử.",
+        "words": [
+          ["fragile", "dễ hỏng"],
+          ["attribute", "thuộc tính"],
+          ["match", "khớp"]
+        ],
+        "lesson": "/tai-lieu/m2-tra-nhanh#m2-tra-nhanh-s11"
+      }
+    ]
+  },
+  {
+    "id": "playwright",
+    "title": "Playwright",
+    "questions": [
+      {
+        "key": "locator",
+        "en": "What is a locator in Playwright?",
+        "vi": "Locator trong Playwright là gì?",
+        "answer": "A locator describes how to find an element. Playwright looks it up again for each action, even after a re-render.",
+        "translation": "Locator mô tả cách tìm phần tử. Playwright tìm lại phần tử cho mỗi thao tác, kể cả khi giao diện vừa vẽ lại.",
+        "words": [
+          ["locate", "tìm"],
+          ["element", "phần tử"],
+          ["action", "thao tác"]
+        ],
+        "lesson": "/tai-lieu/m3-l1"
+      },
+      {
+        "key": "choice",
+        "en": "Which locator would you use for a Save button?",
+        "vi": "Bạn chọn locator nào cho nút Save?",
+        "answer": "I try a role locator with the accessible name Save. If two buttons match, I narrow the search to the right form.",
+        "translation": "Tôi thử tìm theo vai trò button với tên truy cập Save. Nếu khớp hai nút, tôi thu hẹp vào đúng biểu mẫu.",
+        "words": [
+          ["role", "vai trò"],
+          ["accessible name", "tên truy cập"],
+          ["narrow", "thu hẹp"]
+        ],
+        "lesson": "/tai-lieu/m2-tra-nhanh#m2-tra-nhanh-s14"
+      },
+      {
+        "key": "waiting",
+        "en": "How does auto-waiting work?",
+        "vi": "Playwright tự chờ như thế nào?",
+        "answer": "Before a click, Playwright checks that the target is visible, stable, enabled and can receive events. It fails if the timeout expires.",
+        "translation": "Trước khi bấm, Playwright kiểm tra phần tử hiện ra, ổn định, được bật và nhận sự kiện. Hết thời gian chờ thì thao tác thất bại.",
+        "words": [
+          ["visible", "hiển thị"],
+          ["enabled", "được bật"],
+          ["timeout", "hạn chờ"]
+        ],
+        "lesson": "/tai-lieu/m3-l4"
+      },
+      {
+        "key": "assert",
+        "en": "How do you check a message that appears later?",
+        "vi": "Kiểm tra thông báo xuất hiện trễ thế nào?",
+        "answer": "I use a retrying assertion such as hasText. It checks again until the text matches or time runs out.",
+        "translation": "Tôi dùng assertion có thử lại như hasText. Nó kiểm tra đến khi chữ khớp hoặc hết thời gian.",
+        "words": [
+          ["assertion", "kiểm tra kỳ vọng"],
+          ["retry", "thử lại"],
+          ["match", "khớp"]
+        ],
+        "lesson": "/tai-lieu/m3-l4"
+      },
+      {
+        "key": "context",
+        "en": "Why create a browser context per test?",
+        "vi": "Vì sao tạo context riêng cho từng test?",
+        "answer": "A new context isolates cookies and local storage. Two users can sign in separately in the same browser.",
+        "translation": "Context mới tách cookie và local storage. Hai người dùng có thể đăng nhập độc lập trong cùng trình duyệt.",
+        "words": [
+          ["isolate", "tách biệt"],
+          ["cookies", "cookie"],
+          ["session", "phiên"]
+        ],
+        "lesson": "/tai-lieu/m3-l1"
+      },
+      {
+        "key": "popup",
+        "en": "How do you test a link that opens a new tab?",
+        "vi": "Kiểm thử liên kết mở tab mới thế nào?",
+        "answer": "I use waitForPopup around the click. Then I verify the URL and a heading on the new page.",
+        "translation": "Tôi đặt thao tác bấm trong waitForPopup. Sau đó kiểm tra URL và tiêu đề trên trang mới.",
+        "words": [
+          ["popup", "cửa sổ mới"],
+          ["trigger", "kích hoạt"],
+          ["verify", "xác minh"]
+        ],
+        "lesson": "/tai-lieu/m3-l5"
+      },
+      {
+        "key": "flaky",
+        "en": "A test sometimes fails in CI. What do you check?",
+        "vi": "Test thỉnh thoảng lỗi trên CI, bạn kiểm tra gì?",
+        "answer": "I compare traces from passing and failing runs. I check timing, shared data and changing locators before changing the test.",
+        "translation": "Tôi so trace lần đạt và lần lỗi. Tôi kiểm tra thời điểm, dữ liệu dùng chung và locator thay đổi trước khi sửa test.",
+        "words": [
+          ["flaky", "lúc đạt lúc lỗi"],
+          ["trace", "dấu vết"],
+          ["shared data", "dữ liệu chung"]
+        ],
+        "lesson": "/tai-lieu/m3-l4"
+      },
+      {
+        "key": "table",
+        "en": "How do you verify one row in a table?",
+        "vi": "Bạn kiểm tra một hàng trong bảng thế nào?",
+        "answer": "I locate the row by a unique ID. Then I check the status cell within that row.",
+        "translation": "Tôi tìm hàng theo mã duy nhất rồi kiểm tra ô trạng thái bên trong hàng đó.",
+        "words": [
+          ["row", "hàng"],
+          ["cell", "ô"],
+          ["status", "trạng thái"]
+        ],
+        "lesson": "/tai-lieu/m3-l3"
+      }
+    ]
+  },
+  {
+    "id": "api",
+    "title": "API",
+    "questions": [
+      {
+        "key": "check",
+        "en": "What do you check in an API response?",
+        "vi": "Bạn kiểm tra gì trong phản hồi API?",
+        "answer": "I check the status code, headers and body. After creating an order, I fetch it and verify the saved data.",
+        "translation": "Tôi kiểm tra mã trạng thái, header và nội dung. Sau khi tạo đơn, tôi đọc lại đơn để xác minh dữ liệu đã lưu.",
+        "words": [
+          ["response", "phản hồi"],
+          ["body", "nội dung"],
+          ["fetch", "lấy dữ liệu"]
+        ],
+        "lesson": "/tai-lieu/m4-l1"
+      },
+      {
+        "key": "methods",
+        "en": "How do GET and POST differ?",
+        "vi": "GET và POST khác nhau thế nào?",
+        "answer": "GET retrieves a resource. POST submits data for processing, for example to create an order.",
+        "translation": "GET lấy tài nguyên. POST gửi dữ liệu để xử lý, ví dụ tạo đơn.",
+        "words": [
+          ["retrieve", "lấy"],
+          ["resource", "tài nguyên"],
+          ["submit", "gửi"]
+        ],
+        "lesson": "/tai-lieu/m4-l1"
+      },
+      {
+        "key": "auth",
+        "en": "What is the difference between 401 and 403?",
+        "vi": "401 và 403 khác nhau thế nào?",
+        "answer": "401 means valid credentials are missing. With 403 the server refuses the request, for example when a user lacks permission.",
+        "translation": "401 nghĩa là thiếu thông tin xác thực hợp lệ. Với 403 máy chủ từ chối yêu cầu, ví dụ người dùng thiếu quyền.",
+        "words": [
+          ["credentials", "thông tin xác thực"],
+          ["permission", "quyền"],
+          ["refuse", "từ chối"]
+        ],
+        "lesson": "/tai-lieu/m4-l1"
+      },
+      {
+        "key": "negative",
+        "en": "How would you test invalid input?",
+        "vi": "Kiểm tra đầu vào sai ra sao?",
+        "answer": "I send a missing field, a wrong type and an out-of-range value in separate requests. I verify the error and check that nothing was saved.",
+        "translation": "Tôi gửi riêng các ca thiếu trường, sai kiểu và ngoài phạm vi. Tôi kiểm tra lỗi và xác nhận không có dữ liệu được lưu.",
+        "words": [
+          ["invalid", "không hợp lệ"],
+          ["range", "phạm vi"],
+          ["field", "trường"]
+        ],
+        "lesson": "/tai-lieu/m4-l2"
+      },
+      {
+        "key": "idem",
+        "en": "What does idempotent mean?",
+        "vi": "Idempotent là gì?",
+        "answer": "Repeating the same request has the same intended effect as sending it once. Deleting a record twice may return different status codes.",
+        "translation": "Gửi lại cùng yêu cầu có tác động dự kiến giống gửi một lần. Xóa cùng bản ghi hai lần vẫn có thể trả mã khác nhau.",
+        "words": [
+          ["repeat", "lặp lại"],
+          ["effect", "tác động"],
+          ["once", "một lần"]
+        ],
+        "lesson": "/tai-lieu/m4-l1"
+      },
+      {
+        "key": "contract",
+        "en": "Can a request return 200 and still fail a test?",
+        "vi": "API trả 200 mà test vẫn lỗi được không?",
+        "answer": "Yes. A response can contain the wrong price or miss a required field. I check business rules as well as the schema.",
+        "translation": "Có. Phản hồi có thể sai giá hoặc thiếu trường bắt buộc. Tôi kiểm tra quy tắc nghiệp vụ và cấu trúc dữ liệu.",
+        "words": [
+          ["required", "bắt buộc"],
+          ["schema", "cấu trúc"],
+          ["business rule", "quy tắc nghiệp vụ"]
+        ],
+        "lesson": "/tai-lieu/m4-l2"
+      }
+    ]
+  },
+  {
+    "id": "jira",
+    "title": "Jira",
+    "questions": [
+      {
+        "key": "bug",
+        "en": "What do you include in a Jira bug report?",
+        "vi": "Bạn ghi gì khi báo lỗi trên Jira?",
+        "answer": "I include a clear title, environment, steps, expected and actual results. I attach a screenshot or a log with sensitive data removed.",
+        "translation": "Tôi ghi tiêu đề, môi trường, các bước, kết quả mong đợi và thực tế. Tôi đính kèm ảnh hoặc log đã che dữ liệu nhạy cảm.",
+        "words": [
+          ["environment", "môi trường"],
+          ["expected", "mong đợi"],
+          ["actual", "thực tế"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s2"
+      },
+      {
+        "key": "priority",
+        "en": "How do severity and priority differ?",
+        "vi": "Mức độ nghiêm trọng và độ ưu tiên khác gì nhau?",
+        "answer": "Severity describes impact. Priority tells us how soon to fix it. A small typo on a launch page may be urgent.",
+        "translation": "Severity là mức ảnh hưởng. Priority cho biết cần sửa sớm thế nào. Lỗi chính tả nhỏ trên trang sắp ra mắt có thể rất gấp.",
+        "words": [
+          ["severity", "mức nghiêm trọng"],
+          ["priority", "độ ưu tiên"],
+          ["impact", "ảnh hưởng"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s2"
+      },
+      {
+        "key": "workflow",
+        "en": "What is a Jira workflow?",
+        "vi": "Quy trình trên Jira là gì?",
+        "answer": "It defines statuses and allowed transitions. For example, a bug can move from In Progress to Ready for QA, then to Done.",
+        "translation": "Quy trình quy định trạng thái và cách chuyển giữa chúng. Ví dụ lỗi đang sửa chuyển sang chờ QA rồi hoàn tất.",
+        "words": [
+          ["status", "trạng thái"],
+          ["transition", "bước chuyển"],
+          ["workflow", "quy trình"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s2"
+      },
+      {
+        "key": "reopen",
+        "en": "What if a fix does not work?",
+        "vi": "Nếu sửa xong vẫn còn lỗi thì sao?",
+        "answer": "I confirm the build, repeat the original steps and add new evidence. I reopen the issue if our workflow allows it.",
+        "translation": "Tôi xác nhận bản dựng, làm lại các bước và bổ sung bằng chứng. Tôi mở lại lỗi nếu quy trình cho phép.",
+        "words": [
+          ["reopen", "mở lại"],
+          ["repeat", "làm lại"],
+          ["evidence", "bằng chứng"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s2"
+      },
+      {
+        "key": "duplicate",
+        "en": "How do you handle a duplicate bug?",
+        "vi": "Bạn xử lý lỗi trùng thế nào?",
+        "answer": "I compare the steps and symptoms. If they match, I link the reports and add any new evidence to the original issue.",
+        "translation": "Tôi so các bước và biểu hiện. Nếu trùng, tôi liên kết hai báo cáo và bổ sung bằng chứng vào lỗi gốc.",
+        "words": [
+          ["duplicate", "trùng"],
+          ["symptom", "biểu hiện"],
+          ["link", "liên kết"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s2"
+      },
+      {
+        "key": "reproduce",
+        "en": "A developer cannot reproduce a bug. What do you do?",
+        "vi": "Dev không tái hiện được lỗi, bạn làm gì?",
+        "answer": "I compare browser versions, account roles and test data. Then I reproduce it with the developer and share a recording.",
+        "translation": "Tôi so phiên bản trình duyệt, quyền tài khoản và dữ liệu thử. Sau đó tôi tái hiện cùng dev và chia sẻ video.",
+        "words": [
+          ["reproduce", "tái hiện"],
+          ["role", "vai trò"],
+          ["recording", "bản ghi"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s2"
+      }
+    ]
+  },
+  {
+    "id": "agile",
+    "title": "Agile & Scrum",
+    "questions": [
+      {
+        "key": "meaning",
+        "en": "How would you explain Agile?",
+        "vi": "Bạn giải thích Agile thế nào?",
+        "answer": "We deliver small changes, get feedback and adjust the plan. This helps us catch wrong assumptions early.",
+        "translation": "Chúng tôi giao thay đổi nhỏ, nhận phản hồi và điều chỉnh kế hoạch. Nhờ đó phát hiện giả định sai sớm.",
+        "words": [
+          ["deliver", "bàn giao"],
+          ["feedback", "phản hồi"],
+          ["adjust", "điều chỉnh"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s3"
+      },
+      {
+        "key": "scrum",
+        "en": "How does Scrum relate to Agile?",
+        "vi": "Scrum liên quan gì đến Agile?",
+        "answer": "Agile describes values and principles. Scrum is a framework with defined roles, events and artifacts for working in short cycles.",
+        "translation": "Agile nêu giá trị và nguyên tắc. Scrum là khung làm việc có vai trò, sự kiện và tạo tác cho các chu kỳ ngắn.",
+        "words": [
+          ["values", "giá trị"],
+          ["framework", "khung làm việc"],
+          ["cycle", "chu kỳ"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s3"
+      },
+      {
+        "key": "sprint",
+        "en": "What does QA do during a Sprint?",
+        "vi": "QA làm gì trong Sprint?",
+        "answer": "I clarify acceptance criteria early, prepare test data and test small changes as they arrive. I share risks with the team.",
+        "translation": "Tôi làm rõ tiêu chí chấp nhận từ sớm, chuẩn bị dữ liệu và kiểm tra từng thay đổi khi có. Tôi báo rủi ro cho nhóm.",
+        "words": [
+          ["clarify", "làm rõ"],
+          ["criteria", "tiêu chí"],
+          ["risk", "rủi ro"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s3"
+      },
+      {
+        "key": "done",
+        "en": "How do acceptance criteria differ from the Definition of Done?",
+        "vi": "Tiêu chí chấp nhận khác Definition of Done thế nào?",
+        "answer": "Acceptance criteria describe the expected behavior of a specific item. The Definition of Done sets shared quality standards for the increment.",
+        "translation": "Tiêu chí chấp nhận mô tả hành vi của một hạng mục. Definition of Done đặt chuẩn chất lượng chung cho phần sản phẩm tăng thêm.",
+        "words": [
+          ["specific", "cụ thể"],
+          ["shared", "chung"],
+          ["quality", "chất lượng"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s3"
+      },
+      {
+        "key": "daily",
+        "en": "What would you say at a Daily Scrum?",
+        "vi": "Bạn sẽ nói gì ở Daily Scrum?",
+        "answer": "The payment tests are blocked by expired accounts. I need fresh accounts today so we can verify checkout and meet our Sprint Goal.",
+        "translation": "Test thanh toán bị chặn vì tài khoản hết hạn. Hôm nay tôi cần tài khoản mới để kiểm tra thanh toán và đạt mục tiêu Sprint.",
+        "words": [
+          ["blocked", "bị chặn"],
+          ["expired", "hết hạn"],
+          ["goal", "mục tiêu"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s3"
+      },
+      {
+        "key": "retro",
+        "en": "How do a Sprint Review and a Retrospective differ?",
+        "vi": "Sprint Review và Retrospective khác nhau thế nào?",
+        "answer": "In the Review we inspect the outcome with stakeholders. In the Retrospective we improve how the team works.",
+        "translation": "Trong Review, chúng tôi xem kết quả cùng các bên liên quan. Trong Retrospective, nhóm cải thiện cách làm việc.",
+        "words": [
+          ["outcome", "kết quả"],
+          ["stakeholder", "bên liên quan"],
+          ["improve", "cải thiện"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s3"
+      }
+    ]
+  },
+  {
+    "id": "frontend",
+    "title": "Từ FE sang QA",
+    "questions": [
+      {
+        "key": "intro",
+        "en": "Why move from frontend to QA automation?",
+        "vi": "Vì sao chuyển từ FE sang QA automation?",
+        "answer": "I enjoy finding edge cases. My frontend background helps me inspect the DOM, debug network calls and write maintainable UI tests.",
+        "translation": "Tôi thích tìm tình huống ít gặp. Kinh nghiệm FE giúp tôi xem DOM, gỡ lỗi mạng và viết test giao diện dễ bảo trì.",
+        "words": [
+          ["edge case", "ca ít gặp"],
+          ["debug", "gỡ lỗi"],
+          ["maintainable", "dễ bảo trì"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s4"
+      },
+      {
+        "key": "debug",
+        "en": "A button does nothing. Where do you start?",
+        "vi": "Bấm nút không thấy gì, bạn bắt đầu từ đâu?",
+        "answer": "I check whether the button is enabled and look for console errors. Then I inspect the network request and response.",
+        "translation": "Tôi kiểm tra nút có được bật và xem lỗi console. Sau đó tôi kiểm tra yêu cầu mạng và phản hồi.",
+        "words": [
+          ["enabled", "được bật"],
+          ["inspect", "kiểm tra"],
+          ["request", "yêu cầu"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s4"
+      },
+      {
+        "key": "render",
+        "en": "Why might a test fail after a React update?",
+        "vi": "Vì sao test có thể lỗi sau khi React cập nhật giao diện?",
+        "answer": "A re-render can replace the element. I use a locator and wait for the expected UI state instead of keeping an old element handle.",
+        "translation": "Việc vẽ lại có thể thay phần tử. Tôi dùng locator và chờ trạng thái mong đợi thay vì giữ tham chiếu cũ.",
+        "words": [
+          ["replace", "thay thế"],
+          ["locator", "bộ định vị"],
+          ["state", "trạng thái"]
+        ],
+        "lesson": "/tai-lieu/m3-l4"
+      },
+      {
+        "key": "mock",
+        "en": "When would you mock an API?",
+        "vi": "Khi nào bạn giả lập API?",
+        "answer": "I mock slow or rare responses to test how the UI handles them. I also run integration tests against the real service.",
+        "translation": "Tôi giả lập phản hồi chậm hoặc hiếm để kiểm tra giao diện xử lý ra sao. Tôi cũng chạy test tích hợp với dịch vụ thật.",
+        "words": [
+          ["mock", "giả lập"],
+          ["rare", "hiếm"],
+          ["integration", "tích hợp"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s4"
+      },
+      {
+        "key": "async",
+        "en": "How is Playwright Java different from TypeScript?",
+        "vi": "Playwright Java khác TypeScript thế nào?",
+        "answer": "In TypeScript I await asynchronous actions. In the synchronous Java API I call methods directly. Both support locator auto-waiting.",
+        "translation": "Trong TypeScript tôi dùng await cho thao tác bất đồng bộ. Với API đồng bộ Java tôi gọi trực tiếp phương thức. Cả hai hỗ trợ tự chờ.",
+        "words": [
+          ["async", "bất đồng bộ"],
+          ["synchronous", "đồng bộ"],
+          ["directly", "trực tiếp"]
+        ],
+        "lesson": "/tai-lieu/m3-l1"
+      },
+      {
+        "key": "clarify",
+        "en": "What do you say if a question is unclear?",
+        "vi": "Khi chưa hiểu câu hỏi bạn nói gì?",
+        "answer": "Could you rephrase the question, please? Do you mean testing the UI or testing the API directly?",
+        "translation": "Anh chị có thể diễn đạt lại câu hỏi được không? Ý anh chị là kiểm thử giao diện hay gọi API trực tiếp?",
+        "words": [
+          ["rephrase", "diễn đạt lại"],
+          ["do you mean", "ý bạn là"],
+          ["directly", "trực tiếp"]
+        ],
+        "lesson": "/tai-lieu/qa-work#qa-work-s4"
+      }
+    ]
+  }
+]

@@ -22,6 +22,7 @@ watch(query, () => {
 watch(() => route.fullPath, () => modal.value?.close())
 
 function destination(hit: SearchHit) {
+  if (hit.kind === 'interview') return '/phong-van/' + hit.parentId + '/' + hit.sectionId
   if (hit.kind === 'roadmap') return roadmapPath(hit.parentId)
   const hash = '#' + hit.sectionId
   return hit.kind === 'cheat'
@@ -66,7 +67,7 @@ onKeyStroke(['/', 'k'], e => {
         <button type="button" aria-label="Đóng tìm kiếm" @click="modal?.close()"><i class="pi pi-times"></i></button>
       </div>
       <p role="status">
-        <template v-if="!query.trim()">Tìm trong các chương Java, Automation Coach, Roadmap và Cheatsheet. Có thể nhập không dấu.</template>
+        <template v-if="!query.trim()">Tìm trong các chương Java, Automation Coach, Roadmap, phỏng vấn và Cheatsheet. Có thể nhập không dấu.</template>
         <template v-else-if="matches.length">{{ matches.length }} kết quả</template>
         <template v-else>Không có kết quả. Hãy thử từ khóa ngắn hơn.</template>
       </p>

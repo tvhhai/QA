@@ -35,6 +35,7 @@ const groups = computed<Group[]>(() => [
     items: [
       { key: 'home', label: 'Tổng quan', to: { name: 'home' } },
       { key: 'roadmap', label: 'Roadmap QA & FDE', to: { name: 'roadmap' } },
+      { key: 'interview', label: 'Phỏng vấn Anh – Việt', to: { name: 'interview' } },
       { key: 'review', label: 'Ôn nhanh', to: { name: 'review' } },
       { key: 'cheat', label: 'Cheatsheet', to: { name: 'cheatsheet' } },
       { key: 'bm', label: 'Đánh dấu và ghi chú', to: { name: 'bookmarks' }, badge: progress.bookmarkCount ? String(progress.bookmarkCount) : undefined },
