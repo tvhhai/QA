@@ -105,8 +105,8 @@ const links = [
 <style scoped>
 .roadmap { width: 100%; overflow-wrap: anywhere; }
 nav, .links, .summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
-nav { margin: 20px 0 26px; border-bottom: 1px solid var(--line); }
-nav a { padding: 9px 0; color: var(--secondary); font-size: 15px; text-decoration: none; }
+nav { margin: 10px 0 14px; border-bottom: 1px solid var(--line); }
+nav a { padding: 6px 0; color: var(--secondary); font-size: 15px; text-decoration: none; }
 nav a.selected { box-shadow: inset 0 -2px; font-weight: 600; }
 nav a:hover, nav a.selected, .phase span, b { color: var(--primary); }
 .summary { justify-content: space-between; }
@@ -114,11 +114,11 @@ h2 { margin: 0; font-size: 23px; }
 .summary span, .muted, small { font-size: 14px; color: var(--secondary); }
 progress { width: 100%; height: 8px; accent-color: var(--primary); }
 section, details { border-bottom: 1px solid var(--line); }
-.phase { display: grid; width: 100%; grid-template-columns: 115px 1fr auto 16px; gap: 12px; align-items: center; text-align: left; padding: 16px 8px; background: transparent; color: inherit; font: inherit; border: 0; cursor: pointer; }
+.phase { display: grid; width: 100%; grid-template-columns: 115px 1fr auto 16px; gap: 12px; align-items: center; text-align: left; padding: 10px 8px; background: transparent; color: inherit; font: inherit; border: 0; cursor: pointer; }
 .phase:hover, summary:hover { background: var(--primary-soft); }
 .phase span, .phase i { font-size: 14px; }
 .detail { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 20px; margin-bottom: 18px; }
-label { display: flex; gap: 12px; padding: 9px 0; align-items: flex-start; cursor: pointer; line-height: 1.55; }
+label { display: flex; gap: 12px; padding: 6px 0; align-items: flex-start; cursor: pointer; line-height: 1.55; }
 input { margin: 4px 0 0; width: 17px; height: 17px; flex: none; accent-color: var(--primary); }
 input:checked + span { color: var(--secondary); text-decoration: line-through; }
 .parallel { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 16px; }

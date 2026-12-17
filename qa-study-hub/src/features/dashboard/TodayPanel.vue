@@ -92,6 +92,15 @@ const weak = computed(() => [
         <i class="pi pi-angle-right"></i>
       </RouterLink>
     </div>
+    <section class="reading">
+      <h2>Tiến độ đọc</h2>
+      <div class="tracks">
+        <RouterLink v-for="t in tracks" :key="t.label" :to="t.to">
+          <b>{{ t.label }}</b><progress :aria-label="t.label" :value="t.done" :max="t.total"></progress>
+          <span>{{ t.done }} / {{ t.total }}</span>
+        </RouterLink>
+      </div>
+    </section>
   </div>
   <nav>
     <RouterLink to="/roadmap">Roadmap QA</RouterLink>
@@ -99,13 +108,6 @@ const weak = computed(() => [
     <RouterLink to="/cheatsheet">Cheatsheet</RouterLink>
     <RouterLink to="#resources">Automation Coach</RouterLink>
   </nav>
-  <h2>Tiến độ đọc</h2>
-  <div class="tracks">
-    <RouterLink v-for="t in tracks" :key="t.label" :to="t.to">
-      <b>{{ t.label }}</b><progress :aria-label="t.label" :value="t.done" :max="t.total"></progress>
-      <span>{{ t.done }} / {{ t.total }}</span>
-    </RouterLink>
-  </div>
 </template>
 <style scoped>
 header,
@@ -118,7 +120,7 @@ nav,
 }
 header {
   justify-content: space-between;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
 }
 h1,
 h2,
@@ -126,7 +128,7 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: clamp(25px, 3vw, 34px);
+  font-size: var(--title-size);
   letter-spacing: -0.045em;
 }
 h2 {
@@ -145,7 +147,7 @@ button {
   color: var(--secondary);
   font: 600 14px var(--font-sans);
   border: 0;
-  padding: 10px;
+  padding: 7px 10px;
   border-radius: 6px;
   cursor: pointer;
 }
@@ -157,7 +159,7 @@ button {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 9px;
   overflow: hidden;
   background: var(--card);
 }
@@ -174,8 +176,8 @@ button {
   font-weight: 600;
 }
 .focus h2 {
-  font-size: clamp(22px, 2vw, 28px);
-  margin: 10px 0 3px;
+  font-size: 20px;
+  margin: 4px 0;
   line-height: 1.35;
 }
 p,
@@ -188,7 +190,7 @@ small,
   display: flex;
   gap: 4px;
   width: 100%;
-  margin: 22px 0 6px;
+  margin: 12px 0 4px;
 }
 .segments i {
   flex: 1;
@@ -214,9 +216,9 @@ a:hover {
   gap: 14px;
   background: var(--primary);
   color: var(--on-primary);
-  margin-top: 18px;
+  margin-top: 10px;
   border-radius: 8px;
-  padding: 12px 18px;
+  padding: 8px 14px;
 }
 .queue {
   display: grid;
@@ -237,10 +239,10 @@ a:hover {
   font-size: 19px;
 }
 .queue b {
-  font-size: 17px;
+  font-size: 15px;
 }
 .queue p {
-  margin-top: 5px;
+  margin-top: 2px;
 }
 .queue a + a,
 .tracks a + a {
@@ -254,18 +256,17 @@ a:hover {
 }
 nav {
   gap: 12px 26px;
-  margin: 18px 0 32px;
+  margin: 10px 0 18px;
 }
 .tracks {
-  margin: 12px 0 34px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  margin-top: 3px;
   background: var(--card);
   overflow: hidden;
 }
 .tracks a {
-  grid-template-columns: 130px 1fr 76px;
-  padding: 13px 20px;
+  grid-template-columns: 100px 1fr 60px;
+  padding: 5px 0;
+  font-size: 14px;
 }
 .tracks span {
   text-align: right;
@@ -273,7 +274,7 @@ nav {
 }
 progress {
   width: 100%;
-  height: 9px;
+  height: 6px;
   accent-color: var(--primary);
   border: none;
   background: var(--line);
@@ -285,6 +286,33 @@ progress::-webkit-progress-bar {
 }
 progress::-webkit-progress-value {
   background: var(--primary);
+}
+.reading {
+  grid-column: 1/-1;
+  padding: 10px var(--space);
+  border-top: 1px solid var(--line);
+}
+.reading h2 {
+  font-size: 15px;
+}
+@container (min-width: 960px) {
+  .today {
+    grid-template-columns: 1.12fr 1fr 1.15fr;
+  }
+  .reading {
+    grid-column: auto;
+    border-top: none;
+    border-left: 1px solid var(--line);
+  }
+  .focus {
+    justify-content: center;
+  }
+  .continue {
+    font-size: 14px;
+  }
+  .tracks a {
+    gap: 8px;
+  }
 }
 @media (max-width: 760px) {
   .today {

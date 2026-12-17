@@ -4,9 +4,10 @@
   --font-mono: 'JetBrains Mono', Consolas, monospace;
   --nav-w: 274px;
   --toc-w: 230px;
-  --top-h: 64px;
+  --top-h: 52px;
+  --title-size:clamp(22px,2vw,27px);
   --radius: 9px;
-  --space: clamp(16px,2vw,28px);
+  --space: clamp(12px,1.15vw,18px);
   color-scheme: light;
   --brand: #aa3d12;
   --brand-hover: #87300d;

@@ -18,7 +18,7 @@
 .crumbs b { color: var(--text); font-weight: 600; }
 .doc-toolbar {
   position: sticky; top: var(--top-h); z-index: 20; display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-  margin: 0 0 8px; padding: 6px 0; border-bottom: 1px solid var(--line);
+  margin: 0 0 8px; padding: 3px 0; border-bottom: 1px solid var(--line);
   background: var(--bg);
 }
 .dt-read { font-size: 13px; color: var(--secondary); display: inline-flex; gap: 6px; align-items: center; }
@@ -70,5 +70,5 @@ kbd { font: 600 11px var(--font-mono); padding: 1px 6px; border: 1px solid var(-
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
 /* tiêu đề trang chung */
-.page-title { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.03em; margin: 0; line-height: 1.5; }
+.page-title { font-size: var(--title-size); letter-spacing: -.03em; margin: 0; line-height: 1.5; }
 .page-sub { color: var(--secondary); margin: 6px 0 0; }

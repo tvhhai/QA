@@ -52,21 +52,21 @@ const coach = PAGE_GROUPS.map(g => ({
 </template>
 
 <style scoped>
-.course { max-width:1160px;margin:auto; line-height: 1.5; }
+.course { container-type:inline-size;max-width:1360px;margin:auto; line-height: 1.5; }
 
-h2 { font-size: 21px; margin: 0; }
-p { margin: 4px 0 0; color: var(--secondary); }
+h2 { font-size: 18px; margin: 0; }
+p { margin: 1px 0 0; color: var(--secondary); }
 .heading { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; }
 .heading { justify-content: space-between; }
-ol { list-style: none; padding: 0; margin: 12px 0 40px; border-top: 1px solid var(--line); }
-.lesson { display: grid; grid-template-columns: 3ch 1fr auto; align-items: baseline; gap: 16px; padding: 18px 8px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+ol { list-style: none; padding: 0; margin: 6px 0 20px; border-top: 1px solid var(--line); }
+.lesson { display: grid; grid-template-columns: 3ch 1fr auto; align-items: baseline; gap: 16px; padding: 8px 6px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
 .lesson:hover, .lesson:focus-visible { background: var(--primary-soft); }
 .number { color: var(--primary); font: 600 15px var(--font-mono); }
 .lesson p { font-size: 14px; }
 small { color: var(--secondary); font-size: 14px; }
 b { display: block; color: var(--primary); text-align: right; }
 @media (max-width: 700px) {
-  .lesson { grid-template-columns: 3ch 1fr; gap: 6px; padding: 16px 0; }
+  .lesson { grid-template-columns: 3ch 1fr; gap: 6px; padding: 10px 0; }
   .lesson small { grid-column: 2; }
   b { display: inline; margin-left: 8px; }
 }

@@ -20,9 +20,9 @@
   transition: width .2s ease;
 }
 .app-sidebar.is-collapsed { width: var(--nav-w-collapsed); }
-.app-sidebar-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 16px 12px 40px; }
+.app-sidebar-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 10px 10px 24px; }
 
-.app-main { flex: 1; min-width: 0; padding: 24px clamp(12px, 1.6vw, 24px) 80px; }
+.app-main { flex: 1; min-width: 0; padding: var(--space) var(--space) 42px; }
 
 @media (max-width: 1023px) {
   .app-sidebar { display: none; }

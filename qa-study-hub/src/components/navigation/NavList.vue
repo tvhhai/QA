@@ -105,8 +105,8 @@ nav { font-size: 14px; color: var(--text); }
 .nav-filter { width: 100%; padding: 8px 10px; margin-bottom: 12px; background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 .nav-filter::placeholder { color: var(--secondary); }
 .nav-group + .nav-group { border-top: 1px solid var(--line); }
-.nav-group-head, .nav-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: none; background: transparent; color: inherit; font: inherit; line-height: 1.45; text-align: left; cursor: pointer; text-decoration: none; }
-.nav-group-head, h3 { font-size:14px;font-weight:600;min-height:48px; }
+.nav-group-head, .nav-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: none; background: transparent; color: inherit; font: inherit; line-height: 1.45; text-align: left; cursor: pointer; text-decoration: none; }
+.nav-group-head, h3 { font-size:14px;font-weight:600;min-height:39px; }
 h3 { margin: 0; padding: 10px; }
 .nav-group-head span, .nav-item span:last-of-type { flex: 1; }
 small, .number { font-size: 12px; color: var(--secondary); font-variant-numeric: tabular-nums; font-weight: 400; }
@@ -124,7 +124,7 @@ i {font-size:15px} .pi-chevron-right {font-size:11px}
   .nav-panel { transition: grid-template-rows 220ms ease, opacity 160ms ease; }
   .nav-group-head i { transition: transform 220ms ease; }
 }
-.nav-item { padding: 10px 12px;border-radius:0 7px 7px 0; border-left: 2px solid var(--line); color: var(--secondary); }
+.nav-item { padding: 7px 10px;border-radius:0 7px 7px 0; border-left: 2px solid var(--line); color: var(--secondary); }
 .nav-group-head:hover, .nav-item:hover, .rail-btn:hover { color: var(--text); background: var(--bg); }
 .nav-group-head.current, .nav-item.current, .rail-btn.is-active { color: var(--primary); }
 .nav-item.current { font-weight: 600; background: var(--primary-soft); border-color: currentColor; }
@@ -132,4 +132,5 @@ i {font-size:15px} .pi-chevron-right {font-size:11px}
 .rail-btn { cursor: pointer; width: 40px; height: 40px; background: transparent; color: var(--secondary); border: none; border-radius: 6px; }
 .rail-btn i { font-size: 16px; }
 .rail-btn.is-active { background: var(--primary-soft); }
+@media(max-width:1023px){.nav-item,.nav-group-head{min-height:44px}}
 </style>

@@ -207,7 +207,7 @@ ol {
   margin: 0;
 }
 h1 {
-  font-size: clamp(26px, 4vw, 36px);
+  font-size: var(--title-size);
   letter-spacing: -0.03em;
 }
 header,
@@ -260,7 +260,7 @@ button {
   box-shadow: 0 1px 3px var(--line);
 }
 nav {
-  margin: 24px 0 16px;
+  margin: 12px 0 8px;
   gap: 4px 8px;
 }
 nav a {
@@ -279,7 +279,7 @@ article {
   border: 1px solid var(--line);
   background: var(--card);
   border-radius: 12px;
-  padding: 12px clamp(16px, 4vw, 42px) 24px;
+  padding: 8px var(--space) 14px;
 }
 .line {
   font-size: 14px;
@@ -290,15 +290,15 @@ article {
   color: var(--primary);
 }
 h2 {
-  font-size: clamp(23px, 3vw, 32px);
+  font-size: clamp(20px,2vw,24px);
   line-height: 1.24;
   letter-spacing: -0.02em;
-  margin-top: 24px;
+  margin-top: 12px;
   max-width: 42ch;
   text-wrap: balance;
 }
 .words {
-  margin: 24px 0;
+  margin: 12px 0;
   align-items: stretch;
 }
 .words div {
@@ -321,7 +321,7 @@ li span + span {
   margin-bottom: 18px;
 }
 #answer p {
-  font-size: 18px;
+  font-size: 16px;
 }
 #answer p:first-child {
   color: var(--text);
@@ -364,7 +364,7 @@ li a {
   display: grid;
   grid-template-columns: 2ch 1fr auto;
   gap: 8px;
-  padding: 12px 8px;
+  padding: 8px;
   border-top: 1px solid var(--line);
   line-height: 1.5;
   font-weight: 500;
