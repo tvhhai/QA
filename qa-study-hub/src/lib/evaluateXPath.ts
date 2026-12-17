@@ -19,4 +19,3 @@ export function evaluateXPath(d: Document, e: string, from: Node): Run {
     return { kind: 'error', message: 'Biểu thức không hợp lệ: ' + msg }
   }
 }
-
