@@ -94,7 +94,30 @@ Nội dung viết bằng markdown (dễ sửa, dễ so sánh khi commit); phần
 
 Mỗi câu hỏi cần ít nhất hai lựa chọn và đúng một dòng có dấu `[x]`. Dùng ` | ` để ngăn cách lựa chọn với lời giải thích. Hai khối thực hành mô phỏng phép tính trong trình duyệt. Thay đổi trong các khối này chỉ tồn tại khi đang xem bài và không cộng vào tiến độ bài tập Java.
 
-## Chuyển máy và đồng bộ riêng tư
+## Tự động đồng bộ qua GitHub
+
+Dành cho một người dùng nhiều máy. Hai máy không cần bật cùng lúc. Dùng bản clone Git của tvhhai/QA, Node.js 24, pnpm 11 và Git đã đăng nhập HTTPS có quyền đọc và push. Git cần có user.name và user.email. Không đặt token vào source hoặc biến VITE_*.
+
+Trên từng máy, chạy từ thư mục gốc repo trong PowerShell. Nếu có sẵn .env.local thì thêm QA_GIT_SYNC=1 vào tệp đó thay vì sao chép lại.
+
+```powershell
+git switch master
+git pull --ff-only origin master
+cd qa-study-hub
+pnpm install --frozen-lockfile
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
+pnpm dev
+```
+
+- Mở http://localhost:5173 trên đúng hồ sơ trình duyệt đã học. Nếu trước đây dùng http://127.0.0.1:5173 hãy tiếp tục dùng địa chỉ đó. Mở **Đánh dấu và ghi chú → Sao lưu và đồng bộ** để kiểm tra. Tải bản JSON trước khi chuyển máy nếu muốn có thêm một bản độc lập.
+- Dữ liệu nằm trong [progress.json](https://github.com/tvhhai/QA/blob/study-progress/progress.json) trên nhánh riêng study-progress. Không checkout hoặc merge nhánh này vào master. Người có quyền đọc repo xem được cả ghi chú và các phiên bản cũ. Không lưu mật khẩu, token hoặc dữ liệu công ty vào ghi chú.
+- Khi mở web, lấy lại tiêu điểm tab, có mạng trở lại hoặc sau 30 giây ngừng sửa, web gộp bản đã lưu với tiến độ hiện tại. Chỉ tạo commit khi thay đổi. Trước khi tắt máy hãy đợi thông báo **Đã đồng bộ GitHub** hoặc bấm **Đồng bộ GitHub**. Đóng trình duyệt quá sớm sẽ giữ thay đổi tại máy đến lần mở sau.
+- Mất mạng hoặc lỗi Git sẽ tự thử lại sau một phút. Nếu lỗi kéo dài, kiểm tra Git Credential Manager, quyền push, user.name, user.email và log terminal. Giới hạn mỗi bản JSON là 2 MB.
+- Bản đầu gộp dữ liệu trên hai máy. Lần sau đối chiếu với bản chung gần nhất, hỗ trợ bỏ đánh dấu, giữ hai bản ghi chú khi xung đột, ưu tiên lịch ôn sớm hơn và mức kỹ năng cao hơn. Có cả vị trí đọc gần nhất. Tùy chọn giao diện lưu riêng từng máy.
+- Tạm dừng trong ứng dụng hoặc đặt QA_GIT_SYNC=0 rồi khởi động lại pnpm dev. Chức năng này chỉ chạy ở dev server cục bộ cổng 5173. Bản build tĩnh và preview vẫn dùng được JSON. Đặt lại dữ liệu trên máy sẽ tạm dừng đồng bộ, bản GitHub vẫn còn. Tiếp tục đồng bộ để lấy lại.
+- Khôi phục phiên bản cũ bằng cách tải progress.json trong lịch sử nhánh rồi dùng **Nhập bản sao** để gộp. Không chạy song song SQLite và GitHub nếu chỉ cần một nguồn lưu.
+
+## Sao lưu JSON và SQLite tùy chọn
 
 Bản web dùng được khi không chạy dịch vụ đồng bộ. Dữ liệu cũ nằm trong trình duyệt, theo đúng địa chỉ, cổng và hồ sơ đã học. Mở Đánh dấu và ghi chú, tải JSON trước khi đổi máy, địa chỉ hay trình duyệt. Tệp chứa ghi chú cá nhân, giữ riêng. Có thể nhập tệp ở máy mới để gộp. Bản trước lần gộp gần nhất ở localStorage với khóa qa-before-merge.
 
@@ -103,7 +126,7 @@ Bản web dùng được khi không chạy dịch vụ đồng bộ. Dữ liệu
 1. Trên máy A chạy `pnpm sync:serve` trong qa-study-hub. SQLite lưu lịch sử ở ~/.qa-study-hub/progress.sqlite ngoài thư mục web. Giữ terminal mở. Mỗi lần khởi động có khóa mới, hoặc đặt QA_SYNC_TOKEN riêng dài ít nhất 24 ký tự. Không đưa khóa vào Git.
 2. Trên máy B chạy `ssh -N -L 8787:127.0.0.1:8787 user@may-A` với tài khoản và địa chỉ của A. Chỉ mở dịch vụ ở loopback. Không đặt file SQLite đang chạy vào thư mục đồng bộ đám mây.
 3. Mỗi máy chạy web qua localhost hoặc 127.0.0.1 cổng 5173 hoặc 4173. Vào Đánh dấu và ghi chú, nhập khóa, bấm Đồng bộ ngay trên A rồi B. Để nhận dữ liệu B về A, bấm lại trên A. Đồng bộ trước và sau khi học. Chưa có SSH thì dùng JSON.
-4. Lần đầu sẽ gộp hai bản. Các lần sau, thay đổi một phía kể cả bỏ đánh dấu được áp dụng sang phía kia. Khi cả hai cùng sửa, giữ cả hai đoạn ghi chú khác nhau, ưu tiên lịch ôn sớm hơn và mức kỹ năng cao hơn. Thao tác đặt lại chỉ xóa trạng thái học hiện tại trên máy này. Lịch sử SQLite, tệp tải xuống và bản sao trước gộp vẫn còn. Thiết lập giao diện và vị trí đọc là riêng từng máy.
+4. Lần đầu sẽ gộp hai bản. Các lần sau, thay đổi một phía kể cả bỏ đánh dấu được áp dụng sang phía kia. Khi cả hai cùng sửa, giữ cả hai đoạn ghi chú khác nhau, ưu tiên lịch ôn sớm hơn và mức kỹ năng cao hơn. Thao tác đặt lại chỉ xóa trạng thái học hiện tại trên máy này. Lịch sử SQLite, tệp tải xuống và bản sao trước gộp vẫn còn. Thiết lập giao diện là riêng từng máy.
 
 ## Thêm mục mới
 
