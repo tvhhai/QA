@@ -16,18 +16,17 @@
   --primary: #b44210;
   --primary-soft: #fff1e0;
   --code-bg: #f6f8fa;
-  --inline-code: #fde7d3;
-  --inline-code-text: #9a3412;
+  --inline-code: var(--code-chip);
+  --inline-code-text: #34435e;
   /* tô cú pháp XPath + nhấn chữ */
   --tk-axis: #7c3aed;
-  --tk-fn: #1d4ed8;
+  --tk-fn: #93328c;
   --tk-attr: #b44210;
-  --tk-str: #15803d;
+  --tk-str: #0b7042;
   --tk-num: #0e7490;
   --tk-kw: #be185d;
-  --tk-op: #64748b;
-  --tk-tag: #0f172a;
-  --mark: #fde68a;
+  --tk-op: #475569;
+  --tk-tag: #17539e;
   --code-chip: #f1f5f9;
   --code-chip-line: #dbe3ec;
 }
@@ -45,17 +44,16 @@ html.app-dark {
   --primary: #fb923c;
   --primary-soft: #2a1a0d;
   --code-bg: #0d1424;
-  --inline-code: #3a2312;
-  --inline-code-text: #fdba74;
+  --inline-code: var(--code-chip);
+  --inline-code-text: #dbeafe;
   --tk-axis: #c4b5fd;
-  --tk-fn: #93c5fd;
+  --tk-fn: #f0abfc;
   --tk-attr: #fdba74;
   --tk-str: #86efac;
   --tk-num: #67e8f9;
   --tk-kw: #f9a8d4;
   --tk-op: #8b9bb4;
-  --tk-tag: #f1f5f9;
-  --mark: rgb(251 146 60 / 28%);
+  --tk-tag: #93c5fd;
   --code-chip: #16213a;
   --code-chip-line: #26355a;
 }

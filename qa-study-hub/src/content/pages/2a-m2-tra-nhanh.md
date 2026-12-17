@@ -3,29 +3,51 @@ group: m2
 id: m2-tra-nhanh
 title: M2 · XPath: tra nhanh và nguyên tắc
 icon: pi pi-bolt
-summary: Một trang cho cả XPath: DOM, cú pháp rút gọn, 13 trục, toán tử, hàm và kiểu dữ liệu, nguyên tắc viết XPath bền, gỡ lỗi, cách viết thay thế trong Playwright, thuật ngữ. Có 7 phòng thử XPath chạy ngay trên trang.
+summary: XPath là cách mô tả phần tử cần tìm trên trang web. Thử chọn đúng nút Lưu khi hai khu vực có nút giống hệt nhau.
 ---
 
-Trang gốc của module XPath: tra nhanh cú pháp, hiểu **vì sao** viết như vậy cho bền, và **thử ngay** trên các phòng thử XPath (chạy XPath 1.0 thật của trình duyệt trên một cây DOM nhỏ: gõ biểu thức, bấm vào thẻ để đổi chỗ đứng, xem từng bước ra bao nhiêu node). Bài đã làm nằm ở trang **Đáp án**, lỗi đã mắc nằm ở trang **Lỗi hay gặp**.
+Bạn muốn đổi tên trong **Hồ sơ**. Trang còn có phần **Thanh toán** cũng có nút **Lưu**. Bạn nhìn vị trí để phân biệt. Muốn máy chọn đúng, hãy mô tả cả nơi chứa nút và chữ trên nút. Bấm lần lượt 5 bước dưới đây.
 
-**Lộ trình đọc:** cú pháp (Công thức nền → DOM → Rút gọn → 13 trục → Phạm vi tìm) → biểu thức (Toán tử → Hàm và kiểu → Cặp dễ nhầm → count()) → viết cho bền (Nguyên tắc → Quy tắc chung và scope → Gỡ lỗi) → Playwright → tra cứu (Cheat sheet → Thuật ngữ).
-
-:::note Phiên bản nào đang chạy?
-Trình duyệt (Chrome, Firefox, WebKit) chỉ chạy **XPath 1.0** qua `document.evaluate`, nên Selenium và Playwright cũng chỉ dùng được XPath 1.0. Hàm của 2.0/3.1 như `matches()`, `lower-case()`, `ends-with()`, `string-join()` sẽ báo lỗi cú pháp.
-:::
+::xpath-lab intro | Tìm nút Lưu trong Hồ sơ
 
 ## Công thức nền
 
-Chữ in hoa (`ATTR`, `VAL`, `TEXT`, `TOKEN`) là chỗ bạn thay vào. Mỗi dòng là một mảnh, ghép lại thành XPath.
+### Đọc một câu XPath từ trái sang phải
 
-**Công thức nền**
+```xpath
+//section[@id='profile']/button[.='Lưu']
+```
+
+1. **Tìm vùng.** Trong HTML, `<section id="profile">` mở một vùng và `</section>` đóng vùng ấy. `//section` tìm các vùng này ở mọi độ sâu.
+2. **Lọc vùng.** Ngoặc vuông nghĩa là “chỉ giữ lại nếu…”. `@id` đọc thuộc tính tên là `id` trên từng thẻ. Dấu nháy bao lấy giá trị cần so sánh. `[@id='profile']` giữ vùng Hồ sơ.
+3. **Đi xuống một cấp.** `/button` chọn những nút nằm trực tiếp trong vùng vừa giữ. Nếu nút được bọc thêm bằng `<div>`, thử `//button` sau điều kiện của vùng để tìm sâu hơn.
+4. **Lọc theo chữ.** `.` là nút đang xét. Khi so sánh với chuỗi, XPath dùng cả chữ bên trong thẻ con. `[.='Lưu']` loại nút Hủy. Nếu HTML có xuống dòng, thử `[normalize-space(.)='Lưu']`.
+
+XPath chỉ **tìm**. Việc bấm nút là bước khác. Khi kiểm thử, hãy nhìn xem có đúng **một** kết quả và nó có nằm đúng khu vực không. Một kết quả vẫn có thể là nút Lưu của Thanh toán.
+
+:::quiz Muốn hủy thay đổi trong Thanh toán, cần sửa gì ở bước 5?
+- [ ] Chỉ đổi Lưu thành Hủy | Vẫn đang ở Hồ sơ. Hãy xem thuộc tính id của vùng.
+- [ ] Chỉ đổi profile thành billing | Đúng khu vực nhưng vẫn chọn nút Lưu.
+- [x] Đổi profile thành billing và Lưu thành Hủy | Sửa cả điều kiện của vùng lẫn điều kiện của nút. Hãy thử nhập lại ở trên.
+:::
+
+:::js Nếu bạn đã biết JavaScript
+`document.querySelectorAll('#profile > button')` tìm cùng hai nút với `//section[@id="profile"]/button` trên trang mẫu. Muốn lọc theo chữ, JS có thể dùng `Array.from(buttons).filter(b => b.textContent === "Lưu")`. XPath đặt điều kiện ngay sau tên thẻ. Vị trí đầu tiên trong XPath là `[1]`, còn mảng JS dùng `[0]`.
+:::
+
+### Tra nhanh khi tự viết
+
+Lần đầu học, chỉ cần thử **DOM**, **phạm vi tìm** và **gỡ lỗi** trong mục lục. Khi cần đi từ nhãn sang ô nhập, mở **Bản đồ 13 trục**. Các phòng thử ở dưới dùng XPath 1.0 của trình duyệt. Hàm như `matches()` và `ends-with()` thuộc phiên bản mới hơn.
+
+Chữ in hoa (`ATTR`, `VAL`, `TEXT`, `TOKEN`) là chỗ bạn thay vào. Mỗi dòng là một mảnh, ghép lại thành XPath.
 
 | Cần | Viết | Ví dụ |
 |---|---|---|
 | tìm ở bất kỳ đâu trên trang | `//` | `//input` |
 | bất kỳ tên thẻ | `*` | `//*[@id = "employeeTable"]` |
 | lọc theo thuộc tính | `[@ATTR = "VAL"]` | `//input[@name = "username"]` |
-| class chứa một token | `[contains(@class, "TOKEN")]` | `//*[contains(@class, "spinner")]` |
+| class chứa một đoạn chữ | `[contains(@class, "TOKEN")]` | `//*[contains(@class, "spinner")]` |
+| class có đúng tên, tránh nhầm spinner với spinner-old | `contains(concat(" ", normalize-space(@class), " "), " spinner ")` | `//*[contains(concat(" ", normalize-space(@class), " "), " spinner ")]` |
 | bắt đầu bằng | `[starts-with(@ATTR, "abc")]` | `//*[starts-with(@id, "menu_")]` |
 | text, bỏ khoảng trắng thừa | `[normalize-space() = "TEXT"]` | `//button[normalize-space() = "Save"]` |
 | text chứa một phần | `[contains(normalize-space(), "TEXT")]` | `//*[contains(normalize-space(), "Saved")]` |
@@ -36,7 +58,7 @@ Chữ in hoa (`ATTR`, `VAL`, `TEXT`, `TOKEN`) là chỗ bạn thay vào. Mỗi d
 
 Ghi nhớ nhanh:
 - `/` chỉ là dấu ngăn giữa các bước, không có hướng. Hướng do **trục** quyết định.
-- Sau `trục::` chỉ viết tên thẻ (hoặc `*`) và `[điều kiện]`. Không viết `/[` hay `//[`.
+- Sau `trục::` viết tên thẻ hoặc phép thử như `*`, `text()`, rồi có thể thêm `[điều kiện]`. Không viết `/[` hay `//[`.
 - Trục đã trỏ đúng phần tử đích thì dừng, đừng thêm `//input` (L4-02 ra 0 phần tử vì lỗi này).
 - Nhìn vào **bên trong** phần tử đang xét thì dùng `.//` (có dấu `.`). `//` không có `.` là tìm trên cả trang.
 - `[1]` ngay sau trục là "cái gần nhất theo trục", khác với đếm vị trí trên trang.
@@ -45,7 +67,7 @@ Ghi nhớ nhanh:
 
 XPath **không đọc chuỗi HTML**. Trình duyệt đọc HTML, dựng thành **cây DOM**, rồi XPath đi trên cây đó. Tab **Elements** trong DevTools là cây DOM hiện tại (đã bị JavaScript sửa), còn **View source** chỉ là HTML lúc tải, có thể khác hẳn.
 
-Mỗi thứ trong cây là một **node**. XPath gọi tên từng loại bằng một "phép thử node":
+Mỗi điểm trên cây là một **node** (nút trong sơ đồ, có thể là thẻ, chữ hoặc chú thích). Thẻ bao ngoài là **cha**, thẻ nằm ngay bên trong là **con**. Hai thẻ cùng cha là **anh em**. Trong ví dụ trên, Lưu và Hủy của Hồ sơ cùng cha. Hai nút Lưu khác cha. XPath gọi tên từng loại bằng một "phép thử node":
 
 | Loại node | Ví dụ trong HTML | XPath chọn nó | Ghi chú |
 |---|---|---|---|
@@ -96,6 +118,8 @@ Gợi ý dùng lab: bấm `//p/node()` rồi đếm, sẽ thấy cả text node 
 Chỉ có **4 trục có viết tắt**: `self` (`.`), `parent` (`..`), `child` (bỏ trống), `attribute` (`@`). `//` không phải trục `descendant::` mà là viết tắt của cả một bước `descendant-or-self::node()`. Gõ một XPath rút gọn vào bất kỳ phòng thử nào, ô **Viết đầy đủ** sẽ dịch ra dạng dài.
 
 ## Bản đồ 13 trục
+
+Hãy coi thẻ đang chọn là chỗ bạn đứng. **Trục** là hướng đi từ đó. Ví dụ ô nhập và nhãn cùng cha, nhãn đứng trước ô nhập. Từ ô nhập, dùng `preceding-sibling::label[1]` để tìm nhãn gần nhất phía trước. Hãy thử ba hướng cha, con và anh em trước khi học các trục khác.
 
 Cú pháp `trục::thẻ[điều kiện]`. `/` chỉ là dấu ngăn bước, **hướng do trục quyết định**.
 
@@ -267,7 +291,7 @@ XPath 1.0 chỉ có 4 kiểu: **tập node**, **chuỗi**, **số**, **true/fals
 - Thứ tự các `[ ]` quyết định `position()` đếm trên tập nào.
 :::
 
-## Những cặp trông giống nhưng KHÔNG tương đương
+## Những cặp dễ nhầm
 
 ### `//div[1]` và `(//div)[1]`
 
@@ -276,7 +300,7 @@ XPath 1.0 chỉ có 4 kiểu: **tập node**, **chuỗi**, **số**, **true/fals
 <section><div>C</div><div>D</div></section>
 ```
 
-::diagram xpath-div1-vs-paren | //div[1] lấy div con đầu của MỖI cha (A, C); (//div)[1] lấy div đầu của cả trang (A)
+::xpath-lab position | Đếm riêng từng nhóm hay đếm cả trang?
 
 | XPath | Kết quả | Vì sao |
 |---|---|---|
@@ -420,7 +444,7 @@ tránh:   //div[@id = "employeeTable"]             (bám vào thẻ trình bày)
 
 1. **Một locator chỉ mô tả một điều: phần tử này là gì.** Đừng nhét vị trí, hình dáng, cả chuỗi bố cục vào.
 2. **Ngắn và tương đối**: neo ổn định ở gần phần tử rồi đi vài bước, tránh chuỗi dài `//div/div/ul/li/span` (đổi bố cục là vỡ cả chuỗi).
-3. **Duy nhất**: chạy thử phải ra **đúng 1 phần tử** ("1 of 1"). Ra 0 là sai, ra nhiều là dễ chọn nhầm khi trang thêm phần tử giống nhau.
+3. **Khi cần thao tác với một phần tử**, chạy thử phải ra **đúng 1 phần tử** ("1 of 1"). Ra 0 là sai, ra nhiều là dễ chọn nhầm khi trang thêm phần tử giống nhau.
 4. **Tránh thứ thay đổi theo lần chạy**: id sinh tự động, class có hậu tố số, text có thời gian/ngày/số đếm.
 5. **Tránh thứ phụ thuộc dữ liệu**: số thứ tự dòng, "ô đầu tiên". Neo bằng giá trị ổn định của dòng (mã đơn, email).
 6. **Khoanh vùng khi có nhiều bản giống nhau** (nút Save ở nhiều dialog): chọn container trước (`//*[@role = "dialog"]`), rồi tìm nút bên trong.
@@ -592,10 +616,16 @@ Trong `[ ... ]`, muốn nhìn **vào trong phần tử đang xét** thì mở đ
 
 ## Mẹo và giao diện XPath Lab
 
-### Mẹo nhỏ
+### Thử ngay trên trang này
 
-- Check ra **"1 of 1"** mới là đúng; "0" là sai, "5" là quá rộng.
-- `normalize-space()` (không đối số) là text của chính phần tử; `.` là toàn bộ text gồm cả con cháu.
+Trong phòng thử, bấm một thẻ để chọn điểm xuất phát. Nếu XPath gồm nhiều bước, bấm từng dòng trong phần kết quả để xem cây thay đổi sau mỗi bước. Bấm lại để trở về kết quả cuối.
+
+[Luyện trả lời 6 câu XPath bằng tiếng Anh](#/phong-van/xpath)
+
+### Khi làm bài trên Automation Coach
+
+- Khi đề cần một phần tử, “1 of 1” mới chỉ cho biết số lượng. Kiểm tra thêm khung đánh dấu có đúng đích không. Nếu đề yêu cầu cả danh sách, hãy đối chiếu từng kết quả.
+- Với một thẻ, `normalize-space()` tương đương `normalize-space(.)`. Hàm này lấy cả chữ bên trong thẻ con, cắt khoảng trắng ở hai đầu và gộp các khoảng trắng liên tiếp.
 - Nháy: được dùng `'...'` hoặc `"..."`, chọn cái không trùng với nháy ngoài.
 - Dùng **New Variant** để xáo trang mẫu và xem XPath của mình có bền không trước khi nộp.
 

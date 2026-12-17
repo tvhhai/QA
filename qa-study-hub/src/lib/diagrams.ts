@@ -335,19 +335,6 @@ export const diagrams: Record<string, DiagramSpec> = {
     ],
     edges: [e('c', 'u', 'con'), e('c', 'g', 'con'), e('c', 'b', 'con'), e('g', 'p', 'con')],
   },
-  'xpath-div1-vs-paren': {
-    dir: 'TB', height: 260,
-    nodes: [
-      n('doc', 'body', 'gray'),
-      n('s1', 'section 1', 'blue'),
-      n('s2', 'section 2', 'blue'),
-      n('a', 'div A\n//div[1] ✔  (//div)[1] ✔', 'main', { w: 190 }),
-      n('b', 'div B', 'gray'),
-      n('c', 'div C\n//div[1] ✔', 'green', { w: 150 }),
-      n('d', 'div D', 'gray'),
-    ],
-    edges: [e('doc', 's1'), e('doc', 's2'), e('s1', 'a', 'con thứ 1'), e('s1', 'b', 'con thứ 2'), e('s2', 'c', 'con thứ 1'), e('s2', 'd', 'con thứ 2')],
-  },
 
   /* ───────── Trang chủ ───────── */
   roadmap: {

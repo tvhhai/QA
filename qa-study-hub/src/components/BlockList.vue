@@ -3,6 +3,7 @@
 import QuickQuiz from './practice/QuickQuiz.vue'
 import DivisionLab from './practice/DivisionLab.vue'
 import DurationLab from './practice/DurationLab.vue'
+import XPathIntro from './practice/XPathIntro.vue'
 import XPathLab from './practice/XPathLab.vue'
 import G6Diagram from './G6Diagram.vue'
 import ExerciseCard from './ExerciseCard.vue'
@@ -25,6 +26,7 @@ const TITLES: Record<CalloutVariant, string> = { tip: 'Mẹo', note: 'Ghi nhớ'
     <QuickQuiz v-else-if="b.type === 'quiz'" :id="b.anchor" class="anchor-h" :quiz="b" />
     <DivisionLab v-else-if="b.type === 'division'" :id="b.anchor" class="anchor-h" :title="b.title" />
     <DurationLab v-else-if="b.type === 'duration'" :id="b.anchor" class="anchor-h" :title="b.title" />
+    <XPathIntro v-else-if="b.type === 'xpath-lab' && ['intro', 'position'].includes(b.key)" :key="b.key" :position="b.key === 'position'" :id="b.anchor" class="anchor-h" />
     <XPathLab v-else-if="b.type === 'xpath-lab'" :id="b.anchor" class="anchor-h" :preset="b.key" :title="b.title" />
     <G6Diagram v-else-if="b.type === 'diagram'" :spec="b.key" :caption="b.caption" />
     <ExerciseCard v-else-if="b.type === 'exercise'" :ex="b" />

@@ -64,8 +64,7 @@ a { color: var(--primary); }
 /* XPath trong câu: nền trung tính + viền, từng phần có màu riêng */
 .prose code.xp:not(pre code) { background: var(--code-chip); color: var(--tk-tag); box-shadow: inset 0 0 0 1px var(--code-chip-line); }
 /* nhấn chữ quan trọng: đậm + vệt bút dạ, dễ thấy khi lướt trang dày */
-.prose strong { font-weight: 700; color: var(--text); background: linear-gradient(transparent 62%, var(--mark) 62%); padding: 0 1px; }
-.prose th strong, .callout .co-title strong { background: none; }
+.prose strong { font-weight: 650; color: var(--text); }
 .prose blockquote { margin: 14px 0; padding: 4px 16px; border-left: 4px solid var(--primary); background: var(--primary-soft); border-radius: 0 10px 10px 0; color: var(--text); }
 .table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: var(--radius); }
 .prose table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
@@ -82,11 +81,11 @@ a { color: var(--primary); }
 .out-head { display: flex; align-items: center; gap: 7px; padding: 5px 14px; font: 600 11.5px var(--font-mono); color: var(--success); letter-spacing: .04em; border-bottom: 1px dashed var(--line); }
 .out-head i { font-size: 10px; }
 .out-block pre { margin: 0; padding: 10px 16px; overflow-x: auto; font: 13.5px/1.6 var(--font-mono); white-space: pre; color: var(--text); }
-.code-lang { text-transform: uppercase; letter-spacing: .06em; }
+.code-lang { font-weight: 600; }
 .copy-btn { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; font: 600 12px var(--font-sans); text-transform: none; letter-spacing: 0; padding: 4px 10px; border-radius: 8px; color: var(--secondary); }
 .copy-btn:focus-visible { outline: 2px solid var(--primary); }
 .copy-btn:hover { background: var(--primary-soft); color: var(--primary); }
-.code-block pre.xp-block, .code-block pre.shiki { margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: transparent !important; font: 13.5px/1.65 var(--font-mono); tab-size: 4; }
+.code-block pre.xp-block, .code-block pre.shiki { margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: transparent !important; font: 14px/1.72 var(--font-mono); tab-size: 4; }
 
 /* callout */
 .callout { margin: 18px 0; padding: 10px 16px; border-left: 3px solid var(--secondary); background: var(--card); overflow-wrap: anywhere; }
