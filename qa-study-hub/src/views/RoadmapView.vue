@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { useProgress } from '@/stores/progress'
+import { storeToRefs } from 'pinia'
 import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { useStorage } from '@vueuse/core'
+
 import { sections, phases, skills, fdeSkills, checklists, roadmapPath } from '@/content/roadmap'
 import { renderMd } from '@/lib/markdown'
 
@@ -9,7 +11,7 @@ const route = useRoute()
 const current = computed(() => sections.find(s => s.id === route.params.tab) ?? sections[0])
 const body = computed(() => renderMd(current.value.body))
 const checklist = computed(() => checklists[current.value.id])
-const state = useStorage<Record<string, boolean | number>>('qa-hub-roadmap-v1', {})
+const {roadmap:state} = storeToRefs(useProgress())
 const tasks = phases.map(p => [...p.tasks, p.fde])
 const completed = computed(() => tasks.map((list, i) =>
   list.filter((_, j) => state.value[phases[i].id + '_' + j]).length))

@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed } from 'vue'
 import { useStorage } from '@vueuse/core'
+import type { Backup } from '@/lib/backup'
 import type { Chapter } from '@/types'
 
 type Bucket = 'sections' | 'exercises' | 'bookmarks'
@@ -43,7 +44,10 @@ export const useProgress = defineStore('progress', () => {
     return { done, total: ids.length, percent: ids.length ? Math.round((done / ids.length) * 100) : 0 }
   }
 
-  const bookmarkCount = computed(() => Object.keys(data.value.bookmarks).length)
+  const saved = useStorage<string[]>('qa-interview-saved', [])
+  const roadmap = useStorage<Record<string,boolean|number>>('qa-hub-roadmap-v1', {})
+  const resume = useStorage('qa-last-lesson', '')
+  const bookmarkCount = computed(() => Object.keys(data.value.bookmarks).length + saved.value.length)
   const reviews = useStorage<Record<string, { due: number; streak: number }>>('qa-review-v1', {})
   function grade(id: string, recalled: boolean) {
     const streak = recalled ? (reviews.value[id]?.streak ?? 0) + 1 : 0
@@ -52,10 +56,25 @@ export const useProgress = defineStore('progress', () => {
     due.setDate(due.getDate() + days)
     reviews.value[id] = { streak, due: recalled ? due.getTime() : 0 }
   }
-  const reset = () => { data.value = empty(); reviews.value = {} }
+  const snapshot = ():Backup => JSON.parse(JSON.stringify({
+    version:1, data:data.value,reviews:reviews.value,roadmap:roadmap.value,saved:saved.value
+  }))
+  function restore(value:Backup){
+    data.value=value.data
+    reviews.value=value.reviews
+    roadmap.value=value.roadmap
+    saved.value=value.saved
+  }
+  const reset = () => {
+    data.value=empty()
+    reviews.value={}
+    saved.value=[]
+    roadmap.value={}
+    resume.value=''
+  }
 
   return {
-    data, reviews, grade, bookmarkCount, reset, chapterProgress, sectionsProgress,
+    data, reviews, grade, saved, roadmap, resume, snapshot, restore, bookmarkCount, reset, chapterProgress, sectionsProgress,
     isSectionDone, isExerciseDone, isBookmarked, getNote, setNote,
     toggleSection: (id: string) => toggle('sections', id),
     toggleExercise: (id: string) => toggle('exercises', id),

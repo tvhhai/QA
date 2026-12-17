@@ -89,3 +89,18 @@ Nội dung viết bằng markdown (dễ sửa, dễ so sánh khi commit); phần
 ```
 
 Mỗi câu hỏi cần ít nhất hai lựa chọn và đúng một dòng có dấu `[x]`. Dùng ` | ` để ngăn cách lựa chọn với lời giải thích. Hai khối thực hành mô phỏng phép tính trong trình duyệt. Thay đổi trong các khối này chỉ tồn tại khi đang xem bài và không cộng vào tiến độ bài tập Java.
+
+## Chuyển máy và đồng bộ riêng tư
+
+Bản web dùng được khi không chạy dịch vụ đồng bộ. Dữ liệu cũ nằm trong trình duyệt, theo đúng địa chỉ, cổng và hồ sơ đã học. Mở Đánh dấu và ghi chú, tải JSON trước khi đổi máy, địa chỉ hay trình duyệt. Tệp chứa ghi chú cá nhân, giữ riêng. Có thể nhập tệp ở máy mới để gộp. Bản trước lần gộp gần nhất ở localStorage với khóa qa-before-merge.
+
+Đồng bộ thủ công cho một người trên hai máy cần Node 24 và kết nối SSH đã thiết lập.
+
+1. Trên máy A chạy `pnpm sync:serve` trong qa-study-hub. SQLite lưu lịch sử ở ~/.qa-study-hub/progress.sqlite ngoài thư mục web. Giữ terminal mở. Mỗi lần khởi động có khóa mới, hoặc đặt QA_SYNC_TOKEN riêng dài ít nhất 24 ký tự. Không đưa khóa vào Git.
+2. Trên máy B chạy `ssh -N -L 8787:127.0.0.1:8787 user@may-A` với tài khoản và địa chỉ của A. Chỉ mở dịch vụ ở loopback. Không đặt file SQLite đang chạy vào thư mục đồng bộ đám mây.
+3. Mỗi máy chạy web qua localhost hoặc 127.0.0.1 cổng 5173 hoặc 4173. Vào Đánh dấu và ghi chú, nhập khóa, bấm Đồng bộ ngay trên A rồi B. Để nhận dữ liệu B về A, bấm lại trên A. Đồng bộ trước và sau khi học. Chưa có SSH thì dùng JSON.
+4. Lần đầu sẽ gộp hai bản. Các lần sau, thay đổi một phía kể cả bỏ đánh dấu được áp dụng sang phía kia. Khi cả hai cùng sửa, giữ cả hai đoạn ghi chú khác nhau, ưu tiên lịch ôn sớm hơn và mức kỹ năng cao hơn. Thao tác đặt lại chỉ xóa trạng thái học hiện tại trên máy này. Lịch sử SQLite, tệp tải xuống và bản sao trước gộp vẫn còn. Thiết lập giao diện và vị trí đọc là riêng từng máy.
+
+## Thêm mục mới
+
+Trong chapters và pages, dùng tiêu đề dạng `## Tiêu đề {#id-co-dinh}`. Giữ nguyên ID khi di chuyển hoặc đổi tên mục. Không tái sử dụng ID cũ.

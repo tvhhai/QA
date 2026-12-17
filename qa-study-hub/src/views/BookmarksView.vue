@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
+import BackupPanel from '@/components/BackupPanel.vue'
+import bank from '@/content/interview.json'
 import Button from 'primevue/button'
 import { getChapters, getPages } from '@/content'
 import { useProgress } from '@/stores/progress'
@@ -32,7 +34,8 @@ const groups = computed(() => [
   { title: 'Đã đánh dấu', entries: items.value },
   { title: items.value.length ? 'Ghi chú khác' : 'Ghi chú', entries: notes.value },
 ])
-const resetAll = () => { if (window.confirm('Xóa toàn bộ tiến độ, lịch ôn, đánh dấu và ghi chú?')) progress.reset() }
+const prompts = computed(()=>bank.flatMap(t=>t.questions.map(q=>({...q,topic:t.id,id:t.id+'-'+q.key}))).filter(q=>progress.saved.includes(q.id)))
+const resetAll = () => { if (window.confirm('Xóa tiến độ, Roadmap, câu đã lưu và ghi chú trên máy này?')) { progress.reset(); localStorage.removeItem("qa-sync-base") } }
 </script>
 
 <template>
@@ -53,14 +56,22 @@ const resetAll = () => { if (window.confirm('Xóa toàn bộ tiến độ, lịc
         </div>
       </template>
     </section>
-    <div v-if="!items.length && !notes.length" class="intro">
+    <section v-if="prompts.length">
+      <h2>Phỏng vấn · Luyện lại</h2>
+      <div class="saved-row" v-for="q in prompts" :key="q.id">
+        <RouterLink :to="'/phong-van/'+q.topic+'/'+q.id"><strong>{{q.en}}</strong><small>{{q.vi}}</small></RouterLink>
+        <Button text icon="pi pi-bookmark-fill" :aria-label="'Bỏ lưu '+q.vi" @click="progress.saved = progress.saved.filter(id=>id!==q.id)" />
+      </div>
+    </section>
+    <div v-if="!items.length && !notes.length && !prompts.length" class="intro">
       <h2>Chưa có mục nào được lưu</h2>
       <p>Chọn biểu tượng dấu trang cạnh tiêu đề để lưu một phần bài học. Ghi chú trong bài tập cũng sẽ xuất hiện ở đây.</p>
       <RouterLink to="/">Xem lộ trình học</RouterLink>
     </div>
-    <details v-if="Object.keys(progress.reviews).length || Object.values(progress.data).some(bucket => Object.keys(bucket).length)">
+    <BackupPanel />
+    <details v-if="progress.saved.length || Object.keys(progress.roadmap).length || Object.keys(progress.reviews).length || Object.values(progress.data).some(bucket => Object.keys(bucket).length)">
       <summary>Dữ liệu học tập</summary>
-      <Button label="Xóa toàn bộ tiến độ, lịch ôn, đánh dấu và ghi chú" severity="danger" text @click="resetAll" />
+      <Button label="Xóa tiến độ, Roadmap, câu đã lưu và ghi chú trên máy này" severity="danger" text @click="resetAll" />
     </details>
   </div>
 </template>

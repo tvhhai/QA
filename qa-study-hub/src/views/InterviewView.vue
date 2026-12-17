@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useProgress } from '@/stores/progress'
+import { storeToRefs } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useStorage } from '@vueuse/core'
@@ -6,7 +8,7 @@ import bank from '@/content/interview.json'
 
 const route = useRoute()
 const language = useStorage('qa-interview-language', 'both')
-const saved = useStorage<string[]>('qa-interview-saved', [])
+const {saved} = storeToRefs(useProgress())
 const modes = [['en','English'], ['vi','Tiếng Việt'], ['both','Song ngữ']]
 const topics = bank.map(t => ({
   ...t, questions:t.questions.map(q => ({...q, id:t.id + '-' + q.key, topic:t.title}))

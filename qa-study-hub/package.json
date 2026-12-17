@@ -8,7 +8,12 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "typecheck": "vue-tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync:serve": "node sync.mjs",
+    "test": "vitest run tests/unit",
+    "e2e": "playwright test",
+    "lint": "eslint src",
+    "format": "prettier --write src/**/*.{vue,ts,css}"
   },
   "dependencies": {
     "@antv/g6": "^5.1.1",
