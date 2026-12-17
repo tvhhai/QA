@@ -29,7 +29,7 @@ Mở http://localhost:5173. Kiểm tra kiểu: `pnpm typecheck`. Build tĩnh: `p
 ## Thêm / sửa nội dung
 
 - Mỗi chương là `src/content/chapters/chNN.md`. Cú pháp mở rộng:
-  - `## Tiêu đề` → một section
+  - `## Tiêu đề {#id-co-dinh}` → một section
   - `:::tip|note|warn|danger|qa Tiêu đề` … `:::` → hộp lưu ý
   - `::diagram <key> | chú thích` → biểu đồ G6 (`<key>` khai báo trong `src/lib/diagrams.ts`)
   - `:::exercise chNN-baiX | Tên | easy|medium|hard` … `---hint---` … `- gợi ý` … `:::` → bài tập
@@ -44,10 +44,14 @@ src/
   content/
     review.md              câu ôn nhanh theo chủ đề, mỗi câu có ID ổn định để lưu lịch ôn
     chapters/chNN.md       15 chương Java
-    pages/*.md             trang tài liệu (front matter: group = m1 | m2 | m3 | ref), thứ tự = tên file
+    pages/*.md             trang tài liệu (front matter: group = m1 | m2 | m3 | m4 | foundation | ref), thứ tự = tên file
     cheatsheet/*.md        mục cheatsheet (front matter: group = java | xpath | playwright, icon, title)
     nav.ts                 nhóm của sidebar
-    index.ts               nạp và parse nội dung, chỉ mục tìm kiếm
+    index.ts               metadata tạo khi build bởi catalog.ts
+    reader.ts              nạp chương hoặc trang theo URL
+    search.ts              chỉ mục tìm kiếm khi mở hộp tìm kiếm
+    interview.json         câu phỏng vấn song ngữ và link bài học
+  features/                dashboard, reader, review, interview, xpath
   lib/markdown.ts          markdown → khối (html, hộp lưu ý, biểu đồ, bài tập)
   layout/                  khung trang, sidebar và drawer trên điện thoại
   views/                   các trang theo route, CSS riêng đặt trong từng view
@@ -104,3 +108,7 @@ Bản web dùng được khi không chạy dịch vụ đồng bộ. Dữ liệu
 ## Thêm mục mới
 
 Trong chapters và pages, dùng tiêu đề dạng `## Tiêu đề {#id-co-dinh}`. Giữ nguyên ID khi di chuyển hoặc đổi tên mục. Không tái sử dụng ID cũ.
+
+## Kiểm tra trước khi push
+
+Chạy pnpm lint, pnpm test, pnpm build rồi pnpm e2e. E2E dùng bản dist, mở preview ở cổng 4173. Cài trình duyệt bằng pnpm exec playwright install chromium hoặc đặt QA_BROWSER_CHANNEL=chrome nếu đã có Chrome. Test SQLite dùng thư mục tạm và cổng riêng. Không chạy trên hồ sơ học thật.
