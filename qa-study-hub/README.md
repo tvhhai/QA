@@ -96,26 +96,39 @@ Mỗi câu hỏi cần ít nhất hai lựa chọn và đúng một dòng có d�
 
 ## Tự động đồng bộ qua GitHub
 
-Dành cho một người dùng nhiều máy. Hai máy không cần bật cùng lúc. Dùng bản clone Git của tvhhai/QA, Node.js 24, pnpm 11 và Git đã đăng nhập HTTPS có quyền đọc và push. Git cần có user.name và user.email. Không đặt token vào source hoặc biến VITE_*.
+Dành cho một người dùng nhiều máy. Khi chạy **pnpm dev**, web tự gộp tiến độ với nhánh **study-progress** của **tvhhai/QA** qua Git trên máy. Hai máy có thể bật vào các thời điểm khác nhau. Không cần tạo .env.local hay chạy dịch vụ SQLite. Bản cập nhật mã nguồn vẫn cần git pull.
 
-Trên từng máy, chạy từ thư mục gốc repo trong PowerShell. Nếu có sẵn .env.local thì thêm QA_GIT_SYNC=1 vào tệp đó thay vì sao chép lại.
+Từ thư mục gốc repo, dùng Node.js 24, pnpm 11 và Git có sẵn quyền đọc và ghi qua origin. Web dùng cùng SSH hoặc HTTPS như Git trên máy, kể cả địa chỉ push riêng.
 
 ```powershell
 git switch master
 git pull --ff-only origin master
 cd qa-study-hub
 pnpm install --frozen-lockfile
-if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
 pnpm dev
 ```
 
 - Mở http://localhost:5173 trên đúng hồ sơ trình duyệt đã học. Nếu trước đây dùng http://127.0.0.1:5173 hãy tiếp tục dùng địa chỉ đó. Mở **Đánh dấu và ghi chú → Sao lưu và đồng bộ** để kiểm tra. Tải bản JSON trước khi chuyển máy nếu muốn có thêm một bản độc lập.
 - Dữ liệu nằm trong [progress.json](https://github.com/tvhhai/QA/blob/study-progress/progress.json) trên nhánh riêng study-progress. Không checkout hoặc merge nhánh này vào master. Người có quyền đọc repo xem được cả ghi chú và các phiên bản cũ. Không lưu mật khẩu, token hoặc dữ liệu công ty vào ghi chú.
-- Khi mở web, lấy lại tiêu điểm tab, có mạng trở lại hoặc sau 30 giây ngừng sửa, web gộp bản đã lưu với tiến độ hiện tại. Chỉ tạo commit khi thay đổi. Trước khi tắt máy hãy đợi thông báo **Đã đồng bộ GitHub** hoặc bấm **Đồng bộ GitHub**. Đóng trình duyệt quá sớm sẽ giữ thay đổi tại máy đến lần mở sau.
-- Mất mạng hoặc lỗi Git sẽ tự thử lại sau một phút. Nếu lỗi kéo dài, kiểm tra Git Credential Manager, quyền push, user.name, user.email và log terminal. Giới hạn mỗi bản JSON là 2 MB.
+- Khi mở web, chuyển tab, có mạng trở lại hoặc sau 5 giây ngừng sửa, web gộp bản đã lưu với tiến độ hiện tại. Khi tab hiển thị, web kiểm tra lại sau mỗi 60 giây. Chỉ tạo commit khi thay đổi. Di chuột lên đám mây để xem trạng thái và lần thành công gần nhất. Bấm vào đó để mở bảng đồng bộ. Trước khi tắt máy hãy đợi thông báo **Đã đồng bộ GitHub** hoặc bấm **Đồng bộ GitHub**. Đóng trình duyệt quá sớm sẽ giữ thay đổi tại máy đến lần mở sau.
+- Mất mạng hoặc lỗi Git sẽ tự thử lại sau một phút. Khi push lỗi, tiến độ mới vẫn ở trình duyệt. Giữ nguyên dữ liệu trình duyệt, tải bản sao JSON và kiểm tra theo hướng dẫn bên dưới. Giới hạn mỗi bản JSON là 2 MB.
 - Bản đầu gộp dữ liệu trên hai máy. Lần sau đối chiếu với bản chung gần nhất, hỗ trợ bỏ đánh dấu, giữ hai bản ghi chú khi xung đột, ưu tiên lịch ôn sớm hơn và mức kỹ năng cao hơn. Có cả vị trí đọc gần nhất. Tùy chọn giao diện lưu riêng từng máy.
 - Tạm dừng trong ứng dụng hoặc đặt QA_GIT_SYNC=0 rồi khởi động lại pnpm dev. Chức năng này chỉ chạy ở dev server cục bộ cổng 5173. Bản build tĩnh và preview vẫn dùng được JSON. Đặt lại dữ liệu trên máy sẽ tạm dừng đồng bộ, bản GitHub vẫn còn. Tiếp tục đồng bộ để lấy lại.
 - Khôi phục phiên bản cũ bằng cách tải progress.json trong lịch sử nhánh rồi dùng **Nhập bản sao** để gộp. Không chạy song song SQLite và GitHub nếu chỉ cần một nguồn lưu.
+
+### Khi Git báo lỗi
+
+Chạy trong terminal dùng để mở pnpm dev. Các lệnh dưới đây không thay đổi dữ liệu trên GitHub.
+
+```powershell
+git remote get-url origin
+git remote get-url --push origin
+git ls-remote origin refs/heads/study-progress
+git config user.name
+git config user.email
+```
+
+Cả hai địa chỉ phải trỏ đến tvhhai/QA. Với SSH, kiểm tra khóa đã nạp bằng ssh-add -l và tài khoản GitHub bằng ssh -T git@github.com (thay github.com bằng bí danh Host nếu có). Khởi động lại pnpm dev từ terminal đã có quyền dùng khóa. Với HTTPS, kiểm tra tài khoản trong Git Credential Manager. Đọc thành công vẫn có thể thiếu quyền ghi nhánh study-progress. Khi đã xử lý lỗi, bấm **Đồng bộ GitHub** và đợi dấu kiểm. Không gửi token, khóa riêng hoặc URL chứa mật khẩu khi chia sẻ log.
 
 ## Sao lưu JSON và SQLite tùy chọn
 

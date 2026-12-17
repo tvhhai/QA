@@ -9,4 +9,4 @@
 
 ## Đồng bộ QA Study Hub
 
-Xem [hướng dẫn cấu hình GitHub trên từng máy](qa-study-hub/README.md#tự-động-đồng-bộ-qua-github). Dữ liệu học nằm riêng ở nhánh study-progress trong repo này.
+Xem [hướng dẫn đồng bộ tự động qua GitHub bằng SSH hoặc HTTPS](qa-study-hub/README.md#tự-động-đồng-bộ-qua-github). Dữ liệu học nằm riêng ở nhánh study-progress trong repo này.
