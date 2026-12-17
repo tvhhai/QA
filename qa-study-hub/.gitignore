@@ -7,3 +7,6 @@ dist/
 *.sqlite*
 
 /output/*.log
+
+.env.local
+.env.*.local

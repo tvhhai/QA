@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useProgress } from '@/stores/progress'
 import { parseBackup, mergeBackup, emptyBackup, type Backup } from '@/lib/backup'
 
+import { syncEnabled, syncStatus, runSync, syncing, paused } from '@/stores/gitSync'
 const picker = ref<HTMLInputElement>()
 const progress = useProgress()
 const message = ref('')
@@ -77,7 +78,18 @@ async function sync() {
 </script>
 <template>
   <section>
-    <h2>Sao lưu và đồng bộ</h2>
+    <h2 id="sync">Sao lưu và đồng bộ</h2>
+    <template v-if="syncEnabled">
+      <b>GitHub · tvhhai/QA · study-progress</b>
+      <p role="status">{{ syncStatus }}</p>
+      <div>
+        <button :disabled="syncing || busy || paused" @click="runSync()">Đồng bộ GitHub</button>
+        <button :disabled="syncing" @click="paused = !paused">
+          {{ paused ? 'Tiếp tục đồng bộ' : 'Tạm dừng tự động' }}
+        </button>
+      </div>
+    </template>
+    <p v-else>Đang lưu trên trình duyệt. Để tự đồng bộ với GitHub, xem mục thiết lập trong README.</p>
     <p>
       Tải tệp để chuyển máy hoặc nhập tệp để gộp tiến độ, ghi chú, lịch ôn và câu đã lưu. Khi cả hai bản cùng
       sửa một ghi chú, nội dung khác nhau được giữ lại.

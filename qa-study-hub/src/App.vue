@@ -14,6 +14,8 @@ import {useRoute} from 'vue-router'
 import {getPages,getChapters} from '@/content'
 const route=useRoute()
 const context=computed(()=>[...getPages(),...getChapters()].find(item=>item.id===route.params.id)?.title)
+import {startStudySync,syncEnabled,syncStatus,syncIcon} from '@/stores/gitSync'
+startStudySync()
 const toast = useToast()
 
 // Nút "Sao chép" cho mọi khối code (event delegation)
@@ -37,6 +39,7 @@ useEventListener(document, 'click', async (ev: MouseEvent) => {
       <span v-if="context" class="app-context">{{context}}</span>
       <div class="app-header-spacer"></div>
       <HeaderSearch />
+      <RouterLink v-if="syncEnabled" class="sync-state" :title="syncStatus" :aria-label="syncStatus" to="/danh-dau#sync"><i :class="syncIcon"></i></RouterLink>
       <HeaderActions />
     </template>
     <template #sidebar="{ collapsed, close, expand }">

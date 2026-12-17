@@ -13,6 +13,10 @@ const reviews = z.record(
 )
 const schema = z.object({
   version: z.literal(1),
+  resume: z
+    .string()
+    .regex(/^(?:\/(?:chuong|tai-lieu)\/[a-zA-Z0-9_-]+(?:#[a-zA-Z0-9_-]+)?)?$/)
+    .default(''),
   data: z.object({ sections: checks, exercises: checks, bookmarks: checks, notes }),
   reviews,
   roadmap: z.record(key, z.union([z.boolean(), z.number()])),
@@ -22,6 +26,7 @@ export type Backup = z.infer<typeof schema>
 export const parseBackup = (value: unknown) => schema.parse(value)
 export const emptyBackup = (): Backup => ({
   version: 1,
+  resume: '',
   data: { sections: {}, exercises: {}, bookmarks: {}, notes: {} },
   reviews: {},
   roadmap: {},
@@ -56,6 +61,7 @@ function reconcile<T>(
 }
 export function mergeBackup(a: Backup, b: Backup, base = emptyBackup()): Backup {
   const out = emptyBackup()
+  out.resume = a.resume && a.resume !== base.resume ? a.resume : b.resume || a.resume
   for (const k of ['sections', 'exercises', 'bookmarks'] as const)
     out.data[k] = reconcile(a.data[k], b.data[k], base.data[k], () => true)
   out.data.notes = reconcile(a.data.notes, b.data.notes, base.data.notes, (l, r) =>

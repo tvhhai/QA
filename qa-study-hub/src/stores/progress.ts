@@ -31,7 +31,7 @@ export const useProgress = defineStore('progress', () => {
   }
 
   /** Tiến độ một chương: tính trên (số section + số bài tập). */
-  function chapterProgress(chapter: Pick<Chapter,'sections'>) {
+  function chapterProgress(chapter: Pick<Chapter, 'sections'>) {
     const sectionIds = chapter.sections.map((s) => s.id)
     const exIds = chapter.sections.flatMap((s) => s.exercises.map((e) => e.id))
     const total = sectionIds.length + exIds.length
@@ -45,7 +45,7 @@ export const useProgress = defineStore('progress', () => {
   }
 
   const saved = useStorage<string[]>('qa-interview-saved', [])
-  const roadmap = useStorage<Record<string,boolean|number>>('qa-hub-roadmap-v1', {})
+  const roadmap = useStorage<Record<string, boolean | number>>('qa-hub-roadmap-v1', {})
   const resume = useStorage('qa-last-lesson', '')
   const bookmarkCount = computed(() => Object.keys(data.value.bookmarks).length + saved.value.length)
   const reviews = useStorage<Record<string, { due: number; streak: number }>>('qa-review-v1', {})
@@ -56,26 +56,50 @@ export const useProgress = defineStore('progress', () => {
     due.setDate(due.getDate() + days)
     reviews.value[id] = { streak, due: recalled ? due.getTime() : 0 }
   }
-  const snapshot = ():Backup => JSON.parse(JSON.stringify({
-    version:1, data:data.value,reviews:reviews.value,roadmap:roadmap.value,saved:saved.value
-  }))
-  function restore(value:Backup){
-    data.value=value.data
-    reviews.value=value.reviews
-    roadmap.value=value.roadmap
-    saved.value=value.saved
+  const snapshot = (): Backup =>
+    JSON.parse(
+      JSON.stringify({
+        version: 1,
+        resume: resume.value,
+        data: data.value,
+        reviews: reviews.value,
+        roadmap: roadmap.value,
+        saved: saved.value,
+      }),
+    )
+  function restore(value: Backup) {
+    data.value = value.data
+    reviews.value = value.reviews
+    roadmap.value = value.roadmap
+    saved.value = value.saved
+    resume.value = value.resume
   }
   const reset = () => {
-    data.value=empty()
-    reviews.value={}
-    saved.value=[]
-    roadmap.value={}
-    resume.value=''
+    data.value = empty()
+    reviews.value = {}
+    saved.value = []
+    roadmap.value = {}
+    resume.value = ''
   }
 
   return {
-    data, reviews, grade, saved, roadmap, resume, snapshot, restore, bookmarkCount, reset, chapterProgress, sectionsProgress,
-    isSectionDone, isExerciseDone, isBookmarked, getNote, setNote,
+    data,
+    reviews,
+    grade,
+    saved,
+    roadmap,
+    resume,
+    snapshot,
+    restore,
+    bookmarkCount,
+    reset,
+    chapterProgress,
+    sectionsProgress,
+    isSectionDone,
+    isExerciseDone,
+    isBookmarked,
+    getNote,
+    setNote,
     toggleSection: (id: string) => toggle('sections', id),
     toggleExercise: (id: string) => toggle('exercises', id),
     toggleBookmark: (id: string) => toggle('bookmarks', id),
