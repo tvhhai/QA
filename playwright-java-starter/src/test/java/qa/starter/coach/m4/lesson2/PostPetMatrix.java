@@ -20,7 +20,13 @@ public class PostPetMatrix {
     public record ApiTestCase(String id, String category, String description, int expectedStatus) {}
 
     public static List<ApiTestCase> buildPostPetMatrix() {
-        // TODO: mỗi dòng một ApiTestCase, gom bằng List.of(...)
-        return List.of();
+        return List.of(
+                new ApiTestCase("TC-01", "POSITIVE", "valid pet with learner token", 201),
+                new ApiTestCase("TC-02", "VALIDATION", "malformed JSON body", 400),
+                new ApiTestCase("TC-03", "VALIDATION", "empty name", 422),
+                new ApiTestCase("TC-04", "VALIDATION", "status is lost", 422),
+                new ApiTestCase("TC-05", "FORMAT", "Content-Type is text/plain", 415),
+                new ApiTestCase("TC-06", "AUTH", "request without token", 401),
+                new ApiTestCase("TC-07", "CONFLICT", "id 101 already exists", 409));
     }
 }

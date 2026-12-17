@@ -5,8 +5,19 @@
 //   body {"id":106,"name":"Nemo","status":"available",...}, environment petName = "Nemo"
 // Kết quả mong đợi: 3 pm.test đều xanh, và environment petId = 106 (cho GET {{baseUrl}}/pets/{{petId}})
 
-// TODO 1: pm.test "Status is 201" dùng pm.response.to.have.status(201)
-// TODO 2: const body = pm.response.json(); pm.test thứ hai dùng pm.expect:
-//         id là number, name bằng pm.environment.get("petName")
-// TODO 3: pm.test kiểm tra header Content-Type có chứa "application/json"
-// TODO 4: pm.environment.set("petId", body.id)
+pm.test("Status is 201", function () {
+    pm.response.to.have.status(201);
+});
+
+const body = pm.response.json();
+
+pm.test("Body has a numeric id and the requested name", function () {
+    pm.expect(body.id).to.be.a("number");
+    pm.expect(body.name).to.eql(pm.environment.get("petName"));
+});
+
+pm.test("Content-Type is JSON", function () {
+    pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+});
+
+pm.environment.set("petId", body.id);

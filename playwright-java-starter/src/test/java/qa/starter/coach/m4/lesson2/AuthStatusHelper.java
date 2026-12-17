@@ -15,16 +15,22 @@ package qa.starter.coach.m4.lesson2;
 public class AuthStatusHelper {
 
     public static String bearer(String token) {
-        // TODO: token null/rỗng thì ném IllegalArgumentException, ngược lại trả "Bearer " + token
-        return null;
+        if (token == null || token.trim().isEmpty()) {
+            throw new IllegalArgumentException("Token cannot be null or empty");
+        }
+        return "Bearer " + token;
     }
 
     public static String maskAuthorization(String headerValue) {
-        // TODO: header bắt đầu bằng "Bearer " thì trả "Bearer ***", ngược lại giữ nguyên
+        if (headerValue != null && headerValue.startsWith("Bearer ")) {
+            return "Bearer ***";
+        }
         return headerValue;
     }
 
     public static void assertStatus(int actual, int expected, String body) {
-        // TODO: khác nhau thì ném AssertionError, message chứa expected, actual và body
+        if (actual != expected) {
+            throw new AssertionError("Expected status " + expected + ", but got " + actual + ". Response body: " + body);
+        }
     }
 }
