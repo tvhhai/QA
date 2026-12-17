@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-const key = z.string().min(1).max(256).refine(k => !Object.hasOwn(Object.prototype,k) && k !== 'prototype')
+const key = z.string().min(1).max(256).refine(k => !(k in Object.prototype) && k !== 'prototype')
 const checks = z.record(key,z.literal(true))
 const notes = z.record(key,z.string())
 const reviews = z.record(key,z.object({due:z.number().nonnegative(),streak:z.number().int().nonnegative()}))

@@ -1,6 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 
-export default createRouter({
+const router=createRouter({
   history: createWebHashHistory(),
   routes: [
     { path: '/', name: 'home', component: () => import('./views/HomeView.vue') },
@@ -14,7 +14,14 @@ export default createRouter({
     { path: '/cheatsheet', name: 'cheatsheet', component: () => import('./views/CheatsheetView.vue') },
   ],
   scrollBehavior(to, _from, saved) {
-    if (to.hash) return { el: to.hash, top: to.name === 'chapter' || to.name === 'page' ? 140 : 80, behavior: 'smooth' }
+    if (to.hash && (to.name==='chapter'||to.name==='page'))return false
+    if (to.hash) return { el: to.hash, top:80, behavior: 'smooth' }
     return saved || { top: 0 }
   },
 })
+
+router.beforeResolve(async to=>{
+ if(to.name==='chapter'||to.name==='page') await (await import('./content/reader')).prepare(String(to.params.id))
+ else if(['roadmap','cheatsheet','review'].includes(String(to.name)))await (await import('./lib/markdown')).initHighlighter()
+})
+export default router

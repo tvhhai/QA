@@ -17,7 +17,8 @@ useEventListener(document, 'click', async (ev: MouseEvent) => {
   if (!btn) return
   const pre = btn.closest('.code-block')?.querySelector('pre')
   if (!pre) return
-  await navigator.clipboard.writeText(pre.innerText)
+  try{await navigator.clipboard.writeText(pre.innerText)}
+  catch{toast.add({severity:'warn',summary:'Không thể sao chép. Hãy chọn và sao chép thủ công.',life:3000});return}
   toast.add({ severity: 'success', summary: 'Đã sao chép code', life: 1500 })
 })
 </script>

@@ -3,7 +3,8 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import DocShell from '@/components/DocShell.vue'
 import JavaFiles from '@/components/JavaFiles.vue'
-import { getChapter, getChapters } from '@/content'
+import { getChapter } from '@/content/reader'
+import { getChapters } from '@/content'
 import { useProgress } from '@/stores/progress'
 
 const props = defineProps<{ id: string }>()

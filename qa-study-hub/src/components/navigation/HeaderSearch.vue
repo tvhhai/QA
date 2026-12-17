@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { onKeyStroke } from '@vueuse/core'
 import { roadmapPath } from '@/content/roadmap'
-import { searchIndex } from '@/content'
+import {shallowRef} from 'vue'
 import { createSearch } from '@/lib/search'
 import type { SearchHit } from '@/types'
 
@@ -12,7 +12,7 @@ const modal = ref<HTMLDialogElement>()
 const input = ref<HTMLInputElement>()
 const query = ref('')
 const limit = ref(12)
-const search = computed(() => createSearch(searchIndex()))
+const search=shallowRef<ReturnType<typeof createSearch>>(()=>[])
 const matches = computed(() => query.value.trim() ? search.value(query.value) : [])
 const visible = computed(() => matches.value.slice(0, limit.value))
 watch(query, () => {
@@ -29,7 +29,9 @@ function destination(hit: SearchHit) {
     ? { name: 'cheatsheet', query: { g: hit.parentId }, hash }
     : { name: hit.kind, params: { id: hit.parentId }, hash }
 }
+let loaded: Promise<void>|undefined
 function open() {
+  if (!loaded) loaded=import('@/content/search').then(m=>{search.value=createSearch(m.searchIndex())}).catch(()=>{loaded=undefined})
   modal.value?.showModal()
   input.value?.focus()
   input.value?.select()

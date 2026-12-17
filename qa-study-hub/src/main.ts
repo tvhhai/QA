@@ -7,10 +7,10 @@ import 'primeicons/primeicons.css'
 import App from './App.vue'
 import router from './router'
 import { theme } from './theme'
-import { initHighlighter } from './lib/markdown'
+
 import './assets/main.css'
 
-await initHighlighter()
+
 
 createApp(App)
   .use(createPinia())

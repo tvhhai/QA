@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { computed } from 'vue'
 import { useStorage } from '@vueuse/core'
 import type { Backup } from '@/lib/backup'
-import type { Chapter } from '@/types'
+import type { ChapterInfo as Chapter } from '@/content'
 
 type Bucket = 'sections' | 'exercises' | 'bookmarks'
 interface ProgressData {
@@ -31,7 +31,7 @@ export const useProgress = defineStore('progress', () => {
   }
 
   /** Tiến độ một chương: tính trên (số section + số bài tập). */
-  function chapterProgress(chapter: Chapter) {
+  function chapterProgress(chapter: Pick<Chapter,'sections'>) {
     const sectionIds = chapter.sections.map((s) => s.id)
     const exIds = chapter.sections.flatMap((s) => s.exercises.map((e) => e.id))
     const total = sectionIds.length + exIds.length

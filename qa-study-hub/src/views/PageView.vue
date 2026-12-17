@@ -3,7 +3,8 @@ import { computed } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import DocShell from '@/components/DocShell.vue'
 import BlockList from '@/components/BlockList.vue'
-import { getPage, pagesInGroup } from '@/content'
+import { getPage } from '@/content/reader'
+import { pagesInGroup } from '@/content'
 import { groupLabel } from '@/content/nav'
 
 const props = defineProps<{ id: string }>()

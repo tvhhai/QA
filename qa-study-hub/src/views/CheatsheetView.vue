@@ -6,7 +6,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useElementSize, useStorage } from '@vueuse/core'
 import BlockList from '@/components/BlockList.vue'
-import { getCheats } from '@/content'
+import { getCheats } from '@/content/cheats'
 import { normalizeSearch } from '@/lib/search'
 import { plain } from '@/lib/markdown'
 

@@ -5,7 +5,8 @@ import DivisionLab from './practice/DivisionLab.vue'
 import DurationLab from './practice/DurationLab.vue'
 import XPathIntro from './practice/XPathIntro.vue'
 import XPathLab from './practice/XPathLab.vue'
-import G6Diagram from './G6Diagram.vue'
+import {defineAsyncComponent} from 'vue'
+const G6Diagram=defineAsyncComponent(()=>import('./G6Diagram.vue'))
 import ExerciseCard from './ExerciseCard.vue'
 import type { Block, CalloutVariant } from '@/types'
 

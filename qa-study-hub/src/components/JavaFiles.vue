@@ -7,7 +7,7 @@ import TabPanels from 'primevue/tabpanels'
 import TabPanel from 'primevue/tabpanel'
 import Button from 'primevue/button'
 import Message from 'primevue/message'
-import { loadJava } from '@/content'
+import { loadJava } from '@/content/reader'
 import { highlightCode } from '@/lib/markdown'
 import type { Chapter, JavaKind } from '@/types'
 

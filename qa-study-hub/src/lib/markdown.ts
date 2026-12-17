@@ -8,6 +8,7 @@ let highlighter: HighlighterCore | null = null
 const LANGS = ['java', 'xml', 'bash', 'powershell', 'json', 'text']
 
 export async function initHighlighter(): Promise<void> {
+  if(highlighter)return
   // Chỉ nạp đúng ngôn ngữ/theme cần dùng (thay vì cả trăm ngôn ngữ) → bundle nhỏ.
   highlighter = await createHighlighterCore({
     themes: [import('@shikijs/themes/github-light'), import('@shikijs/themes/github-dark')],
