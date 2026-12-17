@@ -63,4 +63,6 @@ curl -i "http://11.11.7.37:3000/api/sandbox/api-lab/pets?status=available" -H "X
 | L4 | Q&A 3/3, Checkpoint 2/2; Code 3/3 (Coach đạt 100%, có đáp án trên web) |
 | L5 | Q&A 3/3, Checkpoint 2/2; Code 3/3 (Coach đạt 100%, có đáp án và bài luyện cú pháp có `main`) |
 
+Đề thi tổng kết (11 câu đã gặp): xem trang **M4 · Đề thi tổng kết**.
+
 Code khung ở `playwright-java-starter/src/test/java/qa/starter/coach/m4/lessonN/`, test mẫu ở `src/test/java/qa/starter/tests/coach/m4/lessonN/`.
