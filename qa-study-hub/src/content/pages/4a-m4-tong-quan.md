@@ -36,7 +36,8 @@ Mỗi bài: 3 Q&A, 3 Live Coding, 2 Checkpoint; thêm 6 Hands-On Lab. Làm hết
 | JDK 21, Maven | đã có | không |
 | Playwright Java | đã có | không (L3 dùng sẵn) |
 | **Jackson** (đọc JSON) | **đã thêm vào pom** | không, chỉ cần chạy lại Maven |
-| **REST Assured** + json-schema-validator (L4) | chưa có | thêm vào `pom.xml` khi tới L4 |
+| **REST Assured** + json-schema-validator (L4) | **đã thêm vào pom** (5.5.7) | không, Maven đã tải sẵn |
+| TestNG (Coach dùng ở L4, L5) | không thêm | local dùng JUnit; chỉ khác chút cú pháp (xem trang L5) |
 | **Postman** (L2) | chưa thấy trên máy | cài Postman Desktop, hoặc làm L2 bằng cURL; Lab Postman cần Postman + Newman (`npm i -g newman`) |
 | cURL | đã có | dùng được ngay |
 | Sandbox API | chạy sẵn | xem bên dưới |
@@ -58,6 +59,8 @@ curl -i "http://11.11.7.37:3000/api/sandbox/api-lab/pets?status=available" -H "X
 |---|---|
 | L1 | Q&A 3/3, Checkpoint 2/2; Code 3/3 local (đã có đáp án trên web, chưa nộp Coach) |
 | L2 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, có file khung) |
-| L3 đến L5 | chưa làm |
+| L3 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, 1 file khung `Lesson3PlaywrightApi`) |
+| L4 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, 1 file khung `Lesson4RestAssured`) |
+| L5 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, 1 file khung `Lesson5PetApiClient`) |
 
 Code khung ở `playwright-java-starter/src/test/java/qa/starter/coach/m4/lessonN/`, test mẫu ở `src/test/java/qa/starter/tests/coach/m4/lessonN/`.

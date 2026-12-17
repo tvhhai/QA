@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Danh sach pet (GET /pets)",
+  "type": "object",
+  "required": ["data", "pagination"],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "status", "category"],
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["available", "pending", "sold"] },
+          "category": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "price": { "type": "number" }
+        }
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "required": ["page", "limit", "total", "totalPages"],
+      "properties": {
+        "page": { "type": "integer" },
+        "limit": { "type": "integer" },
+        "total": { "type": "integer" },
+        "totalPages": { "type": "integer" }
+      }
+    }
+  }
+}
