@@ -89,7 +89,7 @@ async function sync() {
         </button>
       </div>
     </template>
-    <p v-else>Đang lưu trên trình duyệt. Để tự đồng bộ với GitHub, xem mục thiết lập trong README.</p>
+    <p v-else>Đang lưu trên trình duyệt. Chạy pnpm dev và bỏ QA_GIT_SYNC=0 nếu đã tắt đồng bộ.</p>
     <p>
       Tải tệp để chuyển máy hoặc nhập tệp để gộp tiến độ, ghi chú, lịch ôn và câu đã lưu. Khi cả hai bản cùng
       sửa một ghi chú, nội dung khác nhau được giữ lại.

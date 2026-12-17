@@ -7,18 +7,24 @@ export const syncEnabled = __QA_GIT_SYNC__
 export const paused = useStorage('qa-git-paused', false)
 export const syncing = ref(false)
 const status = ref('Chờ đồng bộ')
+const pending = ref(true)
 const failed = ref(false)
-export const syncStatus = computed(() => (paused.value ? 'Đã tạm dừng đồng bộ GitHub' : status.value))
-export const syncIcon = computed(
-  () =>
-    'pi ' +
-    (syncing.value
+const lastSuccess = useStorage('qa-git-last-success', '')
+export const syncStatus = computed(() => {
+  if (!syncEnabled) return 'Chỉ lưu trên máy. Chạy pnpm dev và bỏ QA_GIT_SYNC=0 nếu đã tắt đồng bộ.'
+  const message = paused.value ? 'Đã tạm dừng đồng bộ GitHub' : status.value
+  return lastSuccess.value ? message + ' · Lần cuối ' + lastSuccess.value : message
+})
+export const syncIcon = computed(() =>
+  !syncEnabled || paused.value
+    ? 'pi-pause'
+    : syncing.value
       ? 'pi-spin pi-sync'
-      : paused.value
-        ? 'pi-pause'
-        : failed.value
-          ? 'pi-exclamation-circle'
-          : 'pi-cloud'),
+      : failed.value
+        ? 'pi-exclamation-circle'
+        : pending.value
+          ? 'pi-clock'
+          : 'pi-check',
 )
 let timer: ReturnType<typeof setTimeout>
 function schedule(ms: number) {
@@ -35,6 +41,7 @@ export async function runSync() {
   clearTimeout(timer)
   syncing.value = true
   status.value = 'Đang đồng bộ GitHub…'
+  let detail = ''
   const progress = useProgress()
   try {
     const { parseBackup, emptyBackup, mergeBackup } = await import('@/lib/backup')
@@ -47,7 +54,11 @@ export async function runSync() {
       body: JSON.stringify({ local, base }),
       signal: AbortSignal.timeout(95000),
     })
-    if (!response.ok) throw Error()
+    if (!response.ok) {
+      detail =
+        (await response.json()).message || (response.status === 409 ? 'Một tab khác đang đồng bộ.' : '')
+      throw Error()
+    }
     const remote = parseBackup((await response.json()).value)
     if (paused.value) return
     if (raw !== localStorage.getItem('qa-git-base')) {
@@ -55,21 +66,24 @@ export async function runSync() {
       return
     }
     const current = parseBackup(progress.snapshot())
-    const merged = mergeBackup(current, remote, local)
+    const merged = equal(current, local) ? remote : mergeBackup(current, remote, local)
     if (!equal(current, merged)) {
       localStorage.setItem('qa-before-merge', JSON.stringify(current))
       progress.restore(merged)
     }
     localStorage.setItem('qa-git-base', JSON.stringify(remote))
     failed.value = false
-    status.value = 'Đã đồng bộ GitHub lúc ' + new Date().toLocaleTimeString('vi-VN')
-    if (!equal(remote, merged)) {
+    lastSuccess.value = new Date().toLocaleString('vi-VN')
+    status.value = 'Đã đồng bộ GitHub'
+    if (document.visibilityState === 'visible') schedule(60000)
+    pending.value = !equal(remote, merged)
+    if (pending.value) {
       status.value = 'Đã lưu trên máy. Chờ đồng bộ thay đổi mới.'
-      schedule(30000)
+      schedule(5000)
     }
   } catch {
     failed.value = true
-    status.value = 'Chưa đồng bộ. Kiểm tra mạng, quyền Git và terminal. Sẽ thử lại sau một phút.'
+    status.value = 'Chưa đồng bộ. ' + (detail || 'Kiểm tra mạng và terminal.') + ' Sẽ thử lại sau một phút.'
     schedule(60000)
   } finally {
     syncing.value = false
@@ -83,8 +97,9 @@ export function startStudySync() {
     (next) => {
       if (paused.value || syncing.value) return
       if (JSON.stringify(next) === localStorage.getItem('qa-git-base')) return
+      pending.value = true
       status.value = 'Đã lưu trên máy. Chờ đồng bộ GitHub.'
-      schedule(30000)
+      schedule(5000)
     },
   )
   watch(paused, (stop) => {

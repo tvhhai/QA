@@ -6,6 +6,16 @@ import { join } from 'node:path'
 import { once } from 'node:events'
 import { randomUUID } from 'node:crypto'
 
+test('cloud control remains accessible in local-only preview', async ({page}) => {
+  await page.goto('/')
+  const cloud = page.locator('.sync-state')
+  await expect(cloud).toBeVisible()
+  await expect(cloud).toHaveAttribute('title', /Chỉ lưu trên máy/)
+  await cloud.click()
+  await expect(page.locator('#sync')).toBeVisible()
+  await expect(page.getByText(/Đang lưu trên trình duyệt/)).toBeVisible()
+})
+
 test('old profile, reading preference, bookmarks and reload', async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => {

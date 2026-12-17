@@ -42,5 +42,10 @@
 .app-main{max-width:1500px;margin-inline:auto}
 .app-sidebar-scroll{scrollbar-width:thin}
 
-.sync-state{display:grid;place-items:center;width:30px;flex:none;text-decoration:none}
-@media(max-width:640px){.sync-state{display:none}}
+.sync-state { position:relative; display:grid; place-items:center; width:34px; height:36px; flex:none; text-decoration:none; color:var(--secondary); border-radius:6px; }
+.sync-state:hover { background:var(--primary-soft); color:var(--primary); }
+.sync-state .pi-cloud { font-size:19px; }
+.sync-state .pi + .pi { position:absolute; bottom:4px; right:2px; background:var(--card); border-radius:50%; padding:2px; font-size:10px; color:var(--primary); }
+.sync-state .pi-exclamation-circle { color:var(--danger, #c24130); }
+.sync-state .pi-pause { color:var(--secondary); }
+#sync { scroll-margin-top:calc(var(--top-h) + 12px); }
