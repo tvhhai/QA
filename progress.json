@@ -1,8 +1,13 @@
 {
   "version": 1,
-  "resume": "",
+  "resume": "/tai-lieu/coach-m1#coach-m1-s2",
   "data": {
-    "sections": {},
+    "sections": {
+      "coach-m1-s12": true,
+      "m3-l4-s1": true,
+      "m3-l5-s1": true,
+      "m3-l5-s2": true
+    },
     "exercises": {},
     "bookmarks": {},
     "notes": {}
