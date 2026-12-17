@@ -49,30 +49,8 @@ watch(result, (r) => {
 })
 
 /* ── Cây DOM dạng hàng ── */
-interface Row { node: Node; depth: number; kind: 'el' | 'text' | 'comment'; attrs: Attr[]; inline: string }
-const rows = computed<Row[]>(() => {
-  const out: Row[] = []
-  const walk = (n: Node, depth: number) => {
-    for (const c of Array.from(n.childNodes)) {
-      if (c.nodeType === Node.ELEMENT_NODE) {
-        const el = c as Element
-        const direct = Array.from(el.childNodes).filter((x) => x.nodeType === Node.TEXT_NODE).map((x) => x.nodeValue || '').join('').replace(/\s+/g, ' ').trim()
-        out.push({ node: el, depth, kind: 'el', attrs: Array.from(el.attributes), inline: direct })
-        walk(el, depth + 1)
-      } else if (showText.value && c.nodeType === Node.TEXT_NODE) {
-        out.push({ node: c, depth, kind: 'text', attrs: [], inline: c.nodeValue || '' })
-      } else if (showText.value && c.nodeType === Node.COMMENT_NODE) {
-        out.push({ node: c, depth, kind: 'comment', attrs: [], inline: (c.nodeValue || '').trim() })
-      }
-    }
-  }
-  const root = doc.value.documentElement
-  out.push({ node: root, depth: 0, kind: 'el', attrs: Array.from(root.attributes), inline: '' })
-  out.push({ node: doc.value.body, depth: 1, kind: 'el', attrs: Array.from(doc.value.body.attributes), inline: '' })
-  walk(doc.value.body, 2)
-  return out
-})
-
+import {buildRows,type Row} from '@/features/xpath/tree'
+const rows=computed(()=>buildRows(doc.value,showText.value))
 /* ── Quan hệ với node đang đứng ── */
 const REL: [string, string][] = [
   ['parent', 'cha'], ['ancestor', 'tổ tiên'], ['child', 'con'], ['descendant', 'con cháu'],
