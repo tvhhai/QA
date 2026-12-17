@@ -56,7 +56,7 @@ curl -i "http://11.11.7.37:3000/api/sandbox/api-lab/pets?status=available" -H "X
 
 | Bài | Trạng thái |
 |---|---|
-| L1 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, có file khung) |
+| L1 | Q&A 3/3, Checkpoint 2/2; Code 3/3 local (đã có đáp án trên web, chưa nộp Coach) |
 | L2 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, có file khung) |
 | L3 đến L5 | chưa làm |
 

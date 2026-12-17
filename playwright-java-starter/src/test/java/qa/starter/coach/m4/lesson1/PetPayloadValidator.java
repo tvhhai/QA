@@ -21,10 +21,34 @@ public class PetPayloadValidator {
 
     public static List<String> validatePet(String json) throws Exception {
         List<String> errors = new ArrayList<>();
-        // TODO 1: parse json thành JsonNode bằng new ObjectMapper().readTree(json)
-        // TODO 2: name phải có, là chuỗi, không rỗng -> "name is required"
-        // TODO 3: status phải là available|pending|sold -> "status must be available|pending|sold"
-        // TODO 4: price nếu có phải là số -> "price must be a number"
+        System.out.println("[B0] Nhan JSON: " + json);
+
+        JsonNode root = new ObjectMapper().readTree(json);
+        System.out.println("[B1] Da parse thanh cay JSON: " + root);
+
+        JsonNode name = root.get("name");
+        boolean nameOk = name != null && name.isTextual() && !name.asText().isBlank();
+        System.out.println("[B2] name = " + name + " -> hop le? " + nameOk);
+        if (!nameOk) {
+            errors.add("name is required");
+        }
+
+        JsonNode status = root.get("status");
+        boolean statusOk = status != null && status.isTextual()
+                && Set.of("available", "pending", "sold").contains(status.asText());
+        System.out.println("[B3] status = " + status + " -> hop le? " + statusOk);
+        if (!statusOk) {
+            errors.add("status must be available|pending|sold");
+        }
+
+        JsonNode price = root.get("price");
+        boolean priceOk = price == null || price.isNumber();
+        System.out.println("[B4] price = " + price + " -> hop le? " + priceOk);
+        if (!priceOk) {
+            errors.add("price must be a number");
+        }
+
+        System.out.println("[B5] Ket qua: " + errors);
         return errors;
     }
 }
