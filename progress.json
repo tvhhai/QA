@@ -3,8 +3,11 @@
   "resume": "/tai-lieu/m3-l4#m3-l4-s1",
   "data": {
     "sections": {
-      "coach-m1-s12": true,
       "m3-l4-s1": true,
+      "m4-tong-quan-s1": true,
+      "m4-tong-quan-s2": true,
+      "m4-tong-quan-s3": true,
+      "coach-m1-s12": true,
       "m3-l5-s1": true,
       "m3-l5-s2": true,
       "m3-l4-s2": true
