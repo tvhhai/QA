@@ -73,15 +73,15 @@ const {activeSec,activeHead,scrollPct,showTop,go,toTop,allFolded,ids}=useReading
     <aside v-if="prefs.showToc" class="toc" aria-label="Mục lục">
       <h4>{{ tocTitle }}</h4>
       <template v-for="(s, i) in sections" :key="s.id">
-        <a :href="'#' + s.id" class="toc-l1" :aria-current="activeSec === s.id && !activeHead ? 'location' : undefined"
+        <a :href="'#' + route.path + '#' + s.id" class="toc-l1" :aria-current="activeSec === s.id && !activeHead ? 'location' : undefined"
           :class="{ active: activeSec === s.id && !activeHead, 'has-current': activeSec === s.id && !!activeHead, done: progress.isSectionDone(s.id), folded: prefs.isFolded(s.id) }" @click.prevent="go(s.id)">
           <span class="toc-n">{{ i + 1 }}</span><span>{{ s.title }}</span>
         </a>
         <div v-if="s.headings.length && activeSec === s.id && !prefs.isFolded(s.id)" class="toc-sub">
-          <a v-for="h in s.headings" :key="h.id" :href="'#' + h.id" :aria-current="activeHead === h.id ? 'location' : undefined" :class="{ active: activeHead === h.id }" @click.prevent="go(h.id)">{{ h.title }}</a>
+          <a v-for="h in s.headings" :key="h.id" :href="'#' + route.path + '#' + h.id" :aria-current="activeHead === h.id ? 'location' : undefined" :class="{ active: activeHead === h.id }" @click.prevent="go(h.id)">{{ h.title }}</a>
         </div>
       </template>
-      <a v-for="x in extraToc" :key="x.id" :href="'#' + x.id" class="toc-l1" :aria-current="activeSec === x.id ? 'location' : undefined" :class="{ active: activeSec === x.id }" @click.prevent="go(x.id)">
+      <a v-for="x in extraToc" :key="x.id" :href="'#' + route.path + '#' + x.id" class="toc-l1" :aria-current="activeSec === x.id ? 'location' : undefined" :class="{ active: activeSec === x.id }" @click.prevent="go(x.id)">
         <span class="toc-n"><i :class="x.icon"></i></span><span>{{ x.title }}</span>
       </a>
       <p class="toc-keys"><kbd>[</kbd> <kbd>]</kbd> phần trước/sau · <kbd>f</kbd> thu gọn · <kbd>t</kbd> mục lục</p>

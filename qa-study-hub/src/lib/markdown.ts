@@ -1,7 +1,7 @@
 import MarkdownIt from 'markdown-it'
 import { createHighlighterCore, type HighlighterCore } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
-import { highlightXPath, looksXPath, looksXPathBlock } from './xpathHighlight'
+import { highlightXPath, looksXPath, looksXPathBlock } from './xpathHighlight.ts'
 import type { Block, CalloutVariant, ExerciseBlock, Heading, Level, Meta, Section } from '@/types'
 
 let highlighter: HighlighterCore | null = null

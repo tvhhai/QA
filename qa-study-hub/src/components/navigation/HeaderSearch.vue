@@ -29,9 +29,17 @@ function destination(hit: SearchHit) {
     ? { name: 'cheatsheet', query: { g: hit.parentId }, hash }
     : { name: hit.kind, params: { id: hit.parentId }, hash }
 }
+const loading=ref(false)
+const searchFailed=ref(false)
 let loaded: Promise<void>|undefined
 function open() {
-  if (!loaded) loaded=import('@/content/search').then(m=>{search.value=createSearch(m.searchIndex())}).catch(()=>{loaded=undefined})
+  if (!loaded){
+    loading.value=true
+    searchFailed.value=false
+    loaded=import('@/content/search').then(m=>{search.value=createSearch(m.searchIndex())})
+     .catch(()=>{loaded=undefined;searchFailed.value=true})
+     .finally(()=>{loading.value=false})
+  }
   modal.value?.showModal()
   input.value?.focus()
   input.value?.select()
@@ -42,7 +50,9 @@ function move(delta: number) {
   if (index + delta < 0) input.value?.focus()
   else links[index + delta]?.focus()
 }
-function firstResult() {
+async function firstResult() {
+  await loaded
+  if(!modal.value?.open)return
   modal.value?.querySelector('a')?.click()
 }
 onKeyStroke(['/', 'k'], e => {
@@ -69,7 +79,9 @@ onKeyStroke(['/', 'k'], e => {
         <button type="button" aria-label="Đóng tìm kiếm" @click="modal?.close()"><i class="pi pi-times"></i></button>
       </div>
       <p role="status">
-        <template v-if="!query.trim()">Tìm trong các chương Java, Automation Coach, Roadmap, phỏng vấn và Cheatsheet. Có thể nhập không dấu.</template>
+        <template v-if="searchFailed">Chưa tải được dữ liệu. Mở lại tìm kiếm để thử tiếp.</template>
+        <template v-else-if="loading">Đang tải mục lục…</template>
+        <template v-else-if="!query.trim()">Tìm trong các chương Java, Automation Coach, Roadmap, phỏng vấn và Cheatsheet. Có thể nhập không dấu.</template>
         <template v-else-if="matches.length">{{ matches.length }} kết quả</template>
         <template v-else>Không có kết quả. Hãy thử từ khóa ngắn hơn.</template>
       </p>
