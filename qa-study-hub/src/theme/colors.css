@@ -1,10 +1,18 @@
 :root {
+  --primary-hover: #163ea8;
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+  --nav-w: 274px;
+  --toc-w: 230px;
+  --top-h: 64px;
+  --radius: 9px;
+  --space: clamp(16px,2vw,28px);
   color-scheme: light;
   --brand: #aa3d12;
   --brand-hover: #87300d;
   --on-brand: #fff;
   --overlay: rgb(15 23 42 / 42%);
-  --success: #13723a;
+  --success: #15803d;
   --warning: #92400e;
   --danger: #b91c1c;
   --on-primary: #fff;
@@ -12,9 +20,9 @@
   --card: #ffffff;
   --line: #e2e8f0;
   --text: #0f172a;
-  --secondary: #526175;
-  --primary: #b44210;
-  --primary-soft: #fff1e0;
+  --secondary: #475569;
+  --primary: #1d4ed8;
+  --primary-soft: #eaf1ff;
   --code-bg: #f6f8fa;
   --inline-code: var(--code-chip);
   --inline-code-text: #34435e;
@@ -31,6 +39,7 @@
   --code-chip-line: #dbe3ec;
 }
 html.app-dark {
+  --primary-hover:#b3d0ff;
   color-scheme: dark;
   --on-primary: #0f172a;
   --success: #4ade80;
@@ -41,8 +50,8 @@ html.app-dark {
   --line: #1f2b45;
   --text: #e2e8f0;
   --secondary: #94a3b8;
-  --primary: #fb923c;
-  --primary-soft: #2a1a0d;
+  --primary: #91baff;
+  --primary-soft: #182e52;
   --code-bg: #0d1424;
   --inline-code: var(--code-chip);
   --inline-code-text: #dbeafe;

@@ -1,5 +1,6 @@
 ---
 id: qa-work
+group: foundation
 title: QA trong dự án từ nhận yêu cầu đến báo lỗi
 icon: pi pi-briefcase
 summary: Thực hành trên một yêu cầu mua hàng. Dùng ví dụ này để kể lại cách bạn làm việc khi phỏng vấn.

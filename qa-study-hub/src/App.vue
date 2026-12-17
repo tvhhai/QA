@@ -9,6 +9,11 @@ import HeaderSearch from './components/navigation/HeaderSearch.vue'
 import HeaderActions from './components/navigation/HeaderActions.vue'
 import NavList from './components/navigation/NavList.vue'
 
+import {computed} from 'vue'
+import {useRoute} from 'vue-router'
+import {getPages,getChapters} from '@/content'
+const route=useRoute()
+const context=computed(()=>[...getPages(),...getChapters()].find(item=>item.id===route.params.id)?.title)
 const toast = useToast()
 
 // Nút "Sao chép" cho mọi khối code (event delegation)
@@ -29,6 +34,7 @@ useEventListener(document, 'click', async (ev: MouseEvent) => {
       <HeaderBrand title="QA Study Hub" />
     </template>
     <template #header>
+      <span v-if="context" class="app-context">{{context}}</span>
       <div class="app-header-spacer"></div>
       <HeaderSearch />
       <HeaderActions />

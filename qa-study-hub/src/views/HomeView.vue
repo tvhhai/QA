@@ -5,10 +5,10 @@ import { getChapters, getPages } from '@/content'
 import { PAGE_GROUPS } from '@/content/nav'
 import { useProgress } from '@/stores/progress'
 
+import TodayPanel from '@/features/dashboard/TodayPanel.vue'
 const progress = useProgress()
 const chapters = getChapters()
 const lessons = computed(() => chapters.map(c => ({ ...c, ...progress.chapterProgress(c) })))
-const resume = computed(() => lessons.value.find(c => c.done < c.total))
 const completed = computed(() => lessons.value.filter(c => c.done === c.total).length)
 const pages = getPages()
 const coach = PAGE_GROUPS.map(g => ({
@@ -18,26 +18,8 @@ const coach = PAGE_GROUPS.map(g => ({
 
 <template>
   <div class="course">
-    <h1>QA Automation và FDE</h1>
-    <p>Luyện Java, XPath và Playwright. Dùng bài kiểm thử để đánh giá sản phẩm trước khi triển khai cho người dùng.</p>
-    <div class="actions">
-      <RouterLink v-if="resume" class="start" :to="{ name: 'chapter', params: { id: resume.id } }">
-        {{ completed || resume.done ? 'Tiếp tục' : 'Bắt đầu' }} chương {{ resume.order }}
-        <i class="pi pi-arrow-right" aria-hidden="true"></i>
-      </RouterLink>
-      <strong v-else>Bạn đã hoàn thành tất cả các chương.</strong>
-      <RouterLink to="/phong-van">Phỏng vấn Anh – Việt</RouterLink>
-      <RouterLink to="/tai-lieu/m2-tra-nhanh">Thử XPath</RouterLink>
-      <RouterLink to="/on-nhanh">Ôn nhanh 5 câu</RouterLink>
-      <RouterLink to="/cheatsheet">Tra cứu nhanh</RouterLink>
-      <RouterLink :to="{ hash: '#resources' }">Tài liệu Automation</RouterLink>
-    </div>
-
-    <nav class="paths" aria-label="Lộ trình học">
-      <RouterLink to="/roadmap"><strong>Roadmap QA</strong><span>Từ frontend đến kiểm thử tự động, CI và đánh giá AI.</span></RouterLink>
-      <RouterLink to="/roadmap/fde"><strong>Học FDE song song</strong><span>Làm rõ nhu cầu, tích hợp dữ liệu, triển khai và đo hiệu quả.</span></RouterLink>
-    </nav>
-    <div class="heading">
+    <TodayPanel />
+    <div class="heading" id="java">
       <h2>Lộ trình Java</h2>
       <small>Đã xong {{ completed }}/{{ chapters.length }} chương</small>
     </div>
@@ -70,21 +52,13 @@ const coach = PAGE_GROUPS.map(g => ({
 </template>
 
 <style scoped>
-.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-bottom: 32px; }
-.paths a { display: grid; gap: 4px; text-decoration: none; color: var(--primary); padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); }
-.paths a:hover { border-color: var(--primary); }
-.paths span { color: var(--secondary); font-size: 14px; }
-.course { width: 100%; line-height: 1.5; }
-h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.03em; margin: 0; }
+.course { max-width:1160px;margin:auto; line-height: 1.5; }
+
 h2 { font-size: 21px; margin: 0; }
 p { margin: 4px 0 0; color: var(--secondary); }
-.actions, .heading { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; }
-.actions { margin: 22px 0 36px; font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
-.start { background: var(--brand); color: var(--on-brand); border-radius: 7px; padding: 11px 17px; text-decoration: none; }
-.start:hover { background: var(--brand-hover); }
-.start i { margin-left: 8px; font-size: 13px; }
+.heading { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; }
 .heading { justify-content: space-between; }
-ol { list-style: none; padding: 0; margin: 12px 0 40px; border-top: 2px solid var(--text); }
+ol { list-style: none; padding: 0; margin: 12px 0 40px; border-top: 1px solid var(--line); }
 .lesson { display: grid; grid-template-columns: 3ch 1fr auto; align-items: baseline; gap: 16px; padding: 18px 8px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
 .lesson:hover, .lesson:focus-visible { background: var(--primary-soft); }
 .number { color: var(--primary); font: 600 15px var(--font-mono); }

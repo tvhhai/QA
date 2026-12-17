@@ -21,6 +21,7 @@ const router = useRouter()
 const items = getCheats()
 const q = useStorage('jbd-cheat-q', '')
 q.value = q.value.trim()
+const syntaxOnly=useStorage('qa-syntax-only',false)
 const showTips = useStorage('jbd-cheat-tips', true)
 const active = computed({
   get: () => (typeof route.query.g === 'string' && GROUPS.some(g => g.id === route.query.g) ? route.query.g : 'java'),
@@ -44,6 +45,7 @@ function jump(event: Event) {
 }
 watch(() => route.hash, async () => {
   if (route.hash) {
+    syntaxOnly.value=false
     q.value = ''
     await nextTick()
     document.getElementById(route.hash.slice(1))?.scrollIntoView({ block: 'start' })
@@ -71,7 +73,7 @@ const columns = computed(() => {
   }
   return cols.map((c) => c.list)
 })
-watch([colCount, showTips, visible], async () => {
+watch([colCount, showTips, visible,syntaxOnly], async () => {
   await nextTick()
   const next = { ...measured.value }
   let changed = false
@@ -84,7 +86,7 @@ watch([colCount, showTips, visible], async () => {
 </script>
 
 <template>
-  <div class="cheat-page">
+  <div class="cheat-page" :class="{syntax:syntaxOnly}">
     <h1 class="page-title">Cheatsheet</h1>
     <p class="page-sub">Tra cứu cú pháp Java, XPath và Playwright.</p>
     <div class="cheat-bar">
@@ -99,7 +101,8 @@ watch([colCount, showTips, visible], async () => {
         <option v-for="it in visible" :key="it.key" :value="it.key">{{ hitTitle(it.title) }}</option>
       </select>
       <label v-if="canSplit"><input v-model="singleColumn" type="checkbox" /> Một cột</label>
-      <label><input v-model="showTips" type="checkbox" /> Hiện lưu ý</label>
+      <label><input v-model="syntaxOnly" type="checkbox"> Chỉ cú pháp</label>
+      <label v-if="!syntaxOnly"><input v-model="showTips" type="checkbox" /> Hiện lưu ý</label>
     </div>
     <p v-if="!visible.length" role="status">Không tìm thấy kết quả trong chủ đề này.
       <button type="button" class="clear" @click="q = ''">Xóa tìm kiếm</button>
@@ -119,6 +122,8 @@ watch([colCount, showTips, visible], async () => {
 </template>
 
 <style scoped>
+.syntax :deep(.cheat-card:has(.code-block,.table-wrap) .prose > :is(p,ul,ol,blockquote):not(:has(code))) { display:none }
+.syntax :deep(.cheat-card:has(.code-block,.table-wrap) .callout){display:none}
 .cheat-page { width: 100%; }
 .cheat-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0 24px; font-size: 14px; }
 .cheat-tabs { display: flex; gap: clamp(10px, 2vw, 26px); width: 100%; border-bottom: 1px solid var(--line); }
@@ -135,6 +140,6 @@ input[type="checkbox"] { accent-color: var(--primary); width: 16px; height: 16px
   .cheat-tabs small { display: none; }
   .cheat-tabs { justify-content: space-between; }
   input[type="search"] { flex-basis: 100%; }
-  select { flex: 1; }
+  select { flex: 1 1 100%; }
 }
 </style>

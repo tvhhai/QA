@@ -61,6 +61,14 @@ md.renderer.rules.code_inline = (tokens, idx) => {
 md.renderer.rules.table_open = () => '<div class="table-wrap"><table>'
 md.renderer.rules.table_close = () => '</table></div>'
 
+md.renderer.rules.td_open = (tokens,idx) => {
+  let start=idx, column=0
+  while(start>0 && tokens[start].type!=='tr_open') if(tokens[--start].type==='td_open')column++
+  while(start>0 && tokens[start].type!=='thead_open')start--
+  const label=tokens[start+3+column*3]?.content ?? ''
+  return '<td data-label="'+esc(label)+'"><div>'
+}
+md.renderer.rules.td_close=()=>'</div></td>'
 export const renderMd = (src: string): string => md.render(src)
 export const renderInline = (src: string): string => md.renderInline(src)
 export const plain = (html: string): string => html.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim()

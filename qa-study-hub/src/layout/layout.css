@@ -36,3 +36,8 @@
   .app-header .search-box { flex: 1; margin: 0 4px; max-width: none; }
   .app-header .p-button { width: 40px; height: 40px; }
 }
+
+.app-context{font-size:14px;color:var(--secondary);border-left:1px solid var(--line);padding-left:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:1023px){.app-context{display:none}}
+.app-main{max-width:1500px;margin-inline:auto}
+.app-sidebar-scroll{scrollbar-width:thin}

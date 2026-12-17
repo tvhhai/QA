@@ -5,11 +5,12 @@ import DivisionLab from './practice/DivisionLab.vue'
 import DurationLab from './practice/DurationLab.vue'
 import XPathIntro from './practice/XPathIntro.vue'
 import XPathLab from './practice/XPathLab.vue'
-import {defineAsyncComponent} from 'vue'
-const G6Diagram=defineAsyncComponent(()=>import('./G6Diagram.vue'))
+import G6Diagram from './G6Diagram.vue'
 import ExerciseCard from './ExerciseCard.vue'
 import type { Block, CalloutVariant } from '@/types'
 
+import {usePrefs} from '@/stores/prefs'
+const prefs=usePrefs()
 defineProps<{ blocks: Block[] }>()
 
 const TITLES: Record<CalloutVariant, string> = { tip: 'Mẹo', note: 'Ghi nhớ', warn: 'Cẩn thận', danger: 'Dễ sai', qa: 'Góc nhìn QA', js: 'So với JS/TS' }
@@ -18,6 +19,10 @@ const TITLES: Record<CalloutVariant, string> = { tip: 'Mẹo', note: 'Ghi nhớ'
 <template>
   <template v-for="(b, i) in blocks" :key="i">
     <div v-if="b.type === 'html'" class="prose" v-html="b.html"></div>
+    <details v-else-if="b.type==='callout' && b.variant==='js' && !prefs.frontend" class="callout js" style="display:block">
+      <summary style="cursor:pointer">{{b.title || TITLES.js}}</summary>
+      <div class="prose" v-html="b.html"></div>
+    </details>
     <div v-else-if="b.type === 'callout'" class="callout" :class="b.variant">
       <div>
         <div class="co-title">{{ b.title || TITLES[b.variant] }}</div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch, computed } from 'vue'
+import {useIntersectionObserver} from '@vueuse/core'
+import { onBeforeUnmount, ref, watch, computed } from 'vue'
 import type { Graph, NodeData, EdgeData, IElementEvent } from '@antv/g6'
 import { LIGHT, DARK } from '@/theme/diagrams'
 import { isDark } from '@/theme'
@@ -93,8 +94,11 @@ function destroy() {
   }
 }
 
-onMounted(build)
-watch([isDark, def], build, { deep: true })
+const started=ref(false)
+const {stop}=useIntersectionObserver(root,([entry])=>{
+ if(entry?.isIntersecting){started.value=true;stop();build()}
+},{rootMargin:'480px'})
+watch([isDark,def],()=>{if(started.value)build()},{deep:true})
 onBeforeUnmount(destroy)
 </script>
 

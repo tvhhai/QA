@@ -118,8 +118,8 @@ h2 { font-size:clamp(23px,3vw,32px); line-height:1.24; letter-spacing:-.02em; ma
 footer { gap:8px 18px; }
 footer a { padding:10px 0; }
 button:hover,a:hover { color:var(--primary); text-decoration:underline; text-underline-offset:4px; }
-.answer { margin-right:auto; background:var(--brand); color:var(--on-brand); padding:10px 16px; }
-.answer:hover { color:var(--on-brand); background:var(--brand-hover); }
+.answer { margin-right:auto; background:var(--primary); color:var(--on-primary); padding:10px 16px; }
+.answer:hover { color:var(--on-primary); background:var(--primary-hover); }
 h3 { margin:26px 0 10px; }
 ol { padding:0; list-style:none; }
 li a { display:grid; grid-template-columns:2ch 1fr auto; gap:8px; padding:12px 8px; border-top:1px solid var(--line); line-height:1.5; font-weight:500; }

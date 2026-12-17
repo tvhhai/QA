@@ -38,7 +38,7 @@ const extraToc = [{ id: 'ma-nguon', title: 'Làm bài tập trên máy', icon: '
           <RouterLink v-if="practice.length" :to="{ hash: '#' + practice[0] }">Thử tương tác ({{ practice.length }})</RouterLink>
           <RouterLink v-if="firstExercise" :to="{ hash: '#' + firstExercise.id }">{{ chapter.exerciseCount }} bài tập</RouterLink>
           <RouterLink :to="{ hash: '#ma-nguon' }">{{ chapter.cls }}.java</RouterLink>
-          <span>{{ pct.done }}/{{ pct.total }} mục hoàn thành</span>
+          <span>{{ pct.done }}/{{ pct.total }} phần đọc và bài tập</span>
         </div>
       </header>
     </template>

@@ -53,6 +53,7 @@ function onScroll() {
     document.querySelectorAll<HTMLElement>('.doc-body .anchor-h').forEach((el) => {
       if (el.offsetParent && el.getBoundingClientRect().top < line) head = el.id
     })
+    if (route.name==='chapter'||route.name==='page') progress.resume=route.path+(sec?'#'+sec:'')
     activeSec.value = sec || ids.value[0] || ''
     activeHead.value = props.sections.find(s => s.id === activeSec.value)?.headings.some(h => h.id === head) ? head : ''
     const max = document.documentElement.scrollHeight - window.innerHeight
@@ -70,7 +71,7 @@ async function go(id: string) {
     await nextTick()
   }
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  history.replaceState(history.state, '', '#' + route.path + '#' + id)
+  if(route.hash!=='#'+id) history.replaceState(history.state, '', '#' + route.path + '#' + id)
 }
 
 watch(() => route.hash, hash => { if (hash) go(hash.slice(1)) })
@@ -110,6 +111,7 @@ onKeyStroke('t', (e) => { if (!typing(e) && !e.ctrlKey && !e.metaKey) prefs.show
           {{ read.done }}/{{ read.total }} đã đọc
         </span>
         <span class="dt-spacer"></span>
+        <label v-if="route.name==='chapter'" class="dt-read"><input type="checkbox" v-model="prefs.frontend"> JS/TS</label>
         <Button size="small" text severity="secondary" :icon="allFolded ? 'pi pi-angle-double-down' : 'pi pi-angle-double-up'"
           :aria-label="allFolded ? 'Mở tất cả' : 'Thu gọn tất cả'" :label="allFolded ? 'Mở tất cả' : 'Thu gọn tất cả'" v-tooltip.bottom="'Phím f'" @click="prefs.setAllFolded(ids, !allFolded)" />
         <span class="dt-group" role="group" aria-label="Cỡ chữ">
