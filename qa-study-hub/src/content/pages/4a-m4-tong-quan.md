@@ -6,7 +6,7 @@ icon: pi pi-map
 summary: M4 là gì, khác M3 chỗ nào, 5 bài học, công cụ cần có, sandbox thực hành, thể lệ thi, và tiến độ.
 ---
 
-## M4 là gì?
+## M4 là gì? {#m4-tong-quan-s1}
 
 M3 bạn điều khiển **trình duyệt** (bấm nút, gõ chữ). M4 **bỏ trình duyệt**, gửi thẳng yêu cầu tới **API** (cửa phía sau của ứng dụng) rồi kiểm tra kết quả. Nhanh hơn UI nhiều lần, ổn định hơn, và là kỹ năng nhà tuyển dụng hay hỏi.
 
@@ -17,7 +17,7 @@ API test (M4): POST /pets {"name":"Nemo"} -> kiểm tra luôn: status 201, body 
 
 Một request gồm: **method** (GET/POST/PUT/PATCH/DELETE), **URL** (có path và query), **header** (Authorization, Content-Type), **body** (JSON). Response gồm: **status code**, header, body. Test API chủ yếu là assert 3 thứ này.
 
-## 5 bài học
+## 5 bài học {#m4-tong-quan-s2}
 
 | Bài | Nội dung | Công cụ |
 |---|---|---|
@@ -29,7 +29,7 @@ Một request gồm: **method** (GET/POST/PUT/PATCH/DELETE), **URL** (có path v
 
 Mỗi bài: 3 Q&A, 3 Live Coding, 2 Checkpoint; thêm 6 Hands-On Lab. Làm hết 15 Q&A + 15 Live Coding thì mở bài thi M4 (15 câu, 45 phút, đạt 80%). Đậu thì mở M5.
 
-## Cần chuẩn bị gì
+## Cần chuẩn bị gì {#m4-tong-quan-s3}
 
 | Thứ | Trạng thái | Việc cần làm |
 |---|---|---|
@@ -41,7 +41,7 @@ Mỗi bài: 3 Q&A, 3 Live Coding, 2 Checkpoint; thêm 6 Hands-On Lab. Làm hết
 | cURL | đã có | dùng được ngay |
 | Sandbox API | chạy sẵn | xem bên dưới |
 
-## Sandbox thực hành
+## Sandbox thực hành {#m4-tong-quan-s4}
 
 - Base URL: `http://11.11.7.37:3000/api/sandbox/api-lab`
 - Mọi request kèm header `X-Lab-Session: tvhhai` (dữ liệu riêng của bạn, nút "Reset My Sandbox Data" trên Coach để làm lại từ đầu).
@@ -52,7 +52,7 @@ Mỗi bài: 3 Q&A, 3 Live Coding, 2 Checkpoint; thêm 6 Hands-On Lab. Làm hết
 curl -i "http://11.11.7.37:3000/api/sandbox/api-lab/pets?status=available" -H "X-Lab-Session: tvhhai"
 ```
 
-## Tiến độ
+## Tiến độ {#m4-tong-quan-s5}
 
 | Bài | Trạng thái |
 |---|---|

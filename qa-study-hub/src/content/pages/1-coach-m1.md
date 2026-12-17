@@ -10,7 +10,7 @@ summary: Ôn nhanh 10 lesson M1 (Java basic): ý chính, bẫy hay gặp, ví d�
 Bài tập tương ứng nằm rải trong các chương (xem bảng ở cuối trang).
 
 
-## Bảng nhớ nhanh (nhìn cái này trước)
+## Bảng nhớ nhanh (nhìn cái này trước) {#coach-m1-s1}
 
 | # | Chủ đề | Nhớ 1 câu |
 |---|---|---|
@@ -26,7 +26,7 @@ Bài tập tương ứng nằm rải trong các chương (xem bảng ở cuối 
 | 10 | Maven/ThreadLocal | GAV = địa chỉ artifact. `-Dkey=value` đọc bằng `System.getProperty`. `ThreadLocal` phải `remove()` trong `finally` |
 
 
-## L1 – Biến, kiểu dữ liệu, scope, so sánh String
+## L1 – Biến, kiểu dữ liệu, scope, so sánh String {#coach-m1-s2}
 
 - **primitive** (int, boolean...) lưu giá trị; **reference** (String, List...) lưu địa chỉ tới object.
 - `==` so **địa chỉ**, `.equals()` so **nội dung**. `new String("Admin")` luôn ra object mới.
@@ -45,7 +45,7 @@ public static boolean isStatusActive(String s) {
 }
 ```
 
-## L2 – Toán tử, short-circuit, ternary, static & final
+## L2 – Toán tử, short-circuit, ternary, static & final {#coach-m1-s3}
 
 - `&&`: vế trái sai → **bỏ luôn vế phải**. Nhờ vậy `text != null && text.contains("x")` không NPE.
 - `&` đơn: **luôn chạy cả hai vế** → `text.contains` trên null → NPE.
@@ -58,7 +58,7 @@ int timeoutSec = isSlowReport ? defaultTimeout * 6 : defaultTimeout + 5; // fals
 public static int resolveTimeout(int customSec) { return customSec > 0 ? customSec : 15; }
 ```
 
-## L3 – Luồng điều khiển
+## L3 – Luồng điều khiển {#coach-m1-s4}
 
 - **Guard clause**: gặp dữ liệu xấu (null/rỗng) thì `continue` hoặc return sớm, đừng lồng if sâu.
 - Trace mẫu (`i<5`, `i==2` continue, `i==4` break, cộng `i` và in `i `) → in `0 1 3 Done:4`.
@@ -74,7 +74,7 @@ for (String code : orderCodes) {
 throw new IllegalArgumentException("No matching order: " + prefix); // không có return sau dòng này
 ```
 
-## L4 – Method, overloading, String
+## L4 – Method, overloading, String {#coach-m1-s5}
 
 - **Overload**: cùng tên, khác số lượng/kiểu/thứ tự tham số. Kiểu trả về và tên biến **không** tính → hai method chỉ khác kiểu trả về là lỗi "already defined".
 - `" Minh   Van   Nguyen ".trim().split("\\s+")` → `[Minh, Van, Nguyen]`. Dùng `split(" ")` sẽ sinh phần tử rỗng.
@@ -86,7 +86,7 @@ String[] p = fullName.trim().split("\\s+"); return p[p.length - 1];
 return String.format(BADGE_TPL, dept, sequence);   // [QA-0042]
 ```
 
-## L5 – OOP: class, constructor, đóng gói
+## L5 – OOP: class, constructor, đóng gói {#coach-m1-s6}
 
 - Field `public` thì ai cũng gán `stock = -500`. **Đóng gói** = field `private` + method tự kiểm tra luật (`deductStock` ném lỗi nếu số lượng sai).
 - Cha chỉ có `Vehicle(String brand)`, con bỏ `super(brand)` → Java tự chèn `super()` → **lỗi biên dịch**. `super(...)` phải là **dòng đầu** constructor.
@@ -99,7 +99,7 @@ public SavingsAccount(String ownerName, double interestRate) {
 }
 ```
 
-## L6 – Kế thừa, @Override, abstract, đa hình
+## L6 – Kế thừa, @Override, abstract, đa hình {#coach-m1-s7}
 
 - Trong method override, gọi `calculateTotal(x)` trần = gọi chính nó → `StackOverflowError` (vẫn compile!). Phải `super.calculateTotal(x)`.
 - **Đa hình lúc chạy**: `PaymentProcessor p = new CardPaymentProcessor(); p.processPayment();` → chạy bản của `Card` ("Card Payment Approved"), vì Java nhìn kiểu **thật**.
@@ -109,7 +109,7 @@ public SavingsAccount(String ownerName, double interestRate) {
 @Override public double calculatePay() { return super.calculatePay() + bonus; } // 2000 + 500 = 2500.0
 ```
 
-## L7 – Dữ liệu kiểu Object
+## L7 – Dữ liệu kiểu Object {#coach-m1-s8}
 
 - Giá trị trong `Map<String,Object>` có thể là String/Integer/Boolean/null. Ép kiểu bừa → `ClassCastException`; `(Boolean) null` rồi unbox → NPE.
 - `String.valueOf(v)`: không bao giờ ném (`null` → `"null"`). `Boolean.TRUE.equals(v)`: chỉ true khi đúng `Boolean.TRUE`, còn lại false, null-safe.
@@ -121,7 +121,7 @@ if (Boolean.TRUE.equals(value)) return key + "=ENABLED";
 return key + "=" + String.valueOf(value);
 ```
 
-## L8 – Collections
+## L8 – Collections {#coach-m1-s9}
 
 - `HashMap`: duyệt không đảm bảo thứ tự. `LinkedHashMap`: đúng thứ tự `put`. `TreeMap`: theo key.
 - `indexOf`: phần tử đầu = 0, **không có = -1**. Hiển thị 1-based thì `+1`, nhưng phải check `< 0` trước (nếu không, -1+1 = 0 nhìn như vị trí hợp lệ).
@@ -133,7 +133,7 @@ if (idx < 0) return -1;
 return idx + 1;
 ```
 
-## L9 – Date-Time & Exception
+## L9 – Date-Time & Exception {#coach-m1-s10}
 
 - `LocalDate` **bất biến**: `startDate.plusDays(3);` mà không gán lại thì bị vứt. Ví dụ trên Coach: `startDate=2026-11-10`, `dueDate = startDate.plusDays(5)` → in `2026-11-10 -> 2026-11-15`.
 - **Checked** (bắt buộc `throws`/`try-catch`): con của `Exception` nhưng không phải `RuntimeException`, ví dụ `IOException`. **Unchecked**: `RuntimeException` và con (`IllegalArgumentException`, NPE...).
@@ -145,7 +145,7 @@ return baseDate.plusDays(daysAhead).format(DateTimeFormatter.ofPattern("yyyy-MM-
 try { return Integer.parseInt(rawPort.trim()); } catch (NumberFormatException e) { return fallback; }
 ```
 
-## L10 – Maven & ThreadLocal
+## L10 – Maven & ThreadLocal {#coach-m1-s11}
 
 - **GAV** = `groupId:artifactId:version` = địa chỉ duy nhất của artifact (`com.acme.billing:invoice-engine:1.2.0`).
 - `mvn clean package` theo thứ tự: **clean** xóa `target/` cũ → **package** biên dịch, chạy test, đóng gói `.jar` (`target/invoice-engine-1.2.0.jar`).
@@ -157,13 +157,13 @@ CURRENT_TRACE_ID.set(id);   CURRENT_TRACE_ID.get();   CURRENT_TRACE_ID.remove();
 ```
 
 
-## Cách trả lời Q&A trên Coach cho nhanh
+## Cách trả lời Q&A trên Coach cho nhanh {#coach-m1-s12}
 
 - Trả lời tiếng Việt kiểu nói chuyện vẫn được 10/10. Cứ có đủ: **kết quả in ra** + **vì sao** + **cách sửa/bẫy**.
 - Với câu "in ra gì": nêu đúng chuỗi in ra trước, rồi mới giải thích.
 
 
-## Phụ lục – Các câu checkpoint (hay lặp lại ở bài kiểm tra)
+## Phụ lục – Các câu checkpoint (hay lặp lại ở bài kiểm tra) {#coach-m1-s13}
 
 | Lesson | Ví dụ | Đáp án nhớ nhanh |
 |---|---|---|
@@ -191,7 +191,7 @@ Code checkpoint đã làm: `shouldRetry` (`isFlaky && attempts < 3`), `countPass
 
 > Mẹo khi nộp code trên Coach: để code sạch, **đừng chèn comment tiếng Việt** vào bài checkpoint, lần có comment bị chấm hụt 1/3.
 
-## Bài thi M1 (đạt 84%) – chỗ bị trừ điểm, đừng lặp lại
+## Bài thi M1 (đạt 84%) – chỗ bị trừ điểm, đừng lặp lại {#coach-m1-s14}
 
 Kết quả thi: **67/80 = 84%** (PASSED ≥ 80%). Nhưng topic **Collections Map** chỉ **30%** nên bị gắn nhãn "Reteach", và hai điều kiện phụ "mọi topic ≥ 60%" và "P0 ≥ 70%" ghi ✗ 5/6.
 
@@ -237,7 +237,7 @@ Cách ngắn hơn: `result.merge(c, 1, Integer::sum)`. Cả 4 hàm nằm trong `
 5. Không để comment tiếng Việt trong code nộp (từng bị chấm sai).
 :::
 
-## Bài tập tương ứng (đã gộp vào 02-java-basic)
+## Bài tập tương ứng (đã gộp vào 02-java-basic) {#coach-m1-s15}
 
 Mỗi bài ghi "bổ sung từ Automation Coach M1" trong javadoc. Làm trong file khung của chương, chạy file `<TênClass>Chay.java` (hoặc `.\tools\chay.ps1 chNN`) để xem kết quả in ra.
 

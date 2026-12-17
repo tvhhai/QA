@@ -5,7 +5,7 @@ icon: pi pi-briefcase
 summary: Thực hành trên một yêu cầu mua hàng. Dùng ví dụ này để kể lại cách bạn làm việc khi phỏng vấn.
 ---
 
-## Từ yêu cầu đến test case
+## Từ yêu cầu đến test case {#qa-work-s1}
 
 Khách đủ 18 tuổi được đặt hàng. Một lần bấm thanh toán chỉ được tạo một đơn. Trước khi kiểm thử, hỏi người phụ trách sản phẩm xem tuổi tính theo ngày sinh hay theo năm và xử lý thế nào nếu thiếu dữ liệu.
 
@@ -25,7 +25,7 @@ Với bản mới, chạy **smoke test** để biết các chức năng chính c
 
 Nên tự động hóa sớm các ca quan trọng có đầu vào ổn định, kết quả đo được và phải chạy nhiều lần. Thử khám phá thủ công các tình huống mới như đóng tab giữa lúc đang thanh toán.
 
-## Jira và một báo cáo lỗi có thể làm lại
+## Jira và một báo cáo lỗi có thể làm lại {#qa-work-s2}
 
 Jira theo dõi công việc của nhóm. Mỗi việc có một mã, người phụ trách và trạng thái. Một **bug** ghi lại điểm khác biệt giữa điều phải xảy ra và điều thực tế xảy ra.
 
@@ -42,7 +42,7 @@ Ví dụ một **workflow** là Mới → Đang sửa → Chờ QA → Hoàn t�
 
 **Severity** đo ảnh hưởng, ví dụ mất tiền. **Priority** cho biết cần xử lý sớm thế nào. Lỗi chữ trên trang quảng cáo có thể ít ảnh hưởng chức năng nhưng cần sửa ngay trước giờ ra mắt. Tên trường và quy trình có thể khác giữa các dự án. [Xem cách Jira tổ chức workflow](https://support.atlassian.com/jira-software-cloud/docs/workflows-and-statuses-for-boards-in-business-projects/).
 
-## Agile và Scrum trong một Sprint
+## Agile và Scrum trong một Sprint {#qa-work-s3}
 
 **Agile** đề cao phản hồi và điều chỉnh sớm. Ví dụ, nhóm đưa luồng mua hàng nhỏ cho khách thử trước để phát hiện họ cần xem tổng phí ở bước nào. **Scrum** là một khung làm việc giúp nhóm kiểm tra và điều chỉnh sản phẩm theo những khoảng thời gian cố định gọi là Sprint, tối đa một tháng.
 
@@ -60,7 +60,7 @@ Trong ví dụ này, Product Owner sắp xếp ưu tiên công việc để tố
 
 Đọc thêm [Agile Manifesto](https://agilemanifesto.org/) và [Scrum Guide](https://scrumguides.org/scrum-guide.html).
 
-## Tận dụng kinh nghiệm frontend
+## Tận dụng kinh nghiệm frontend {#qa-work-s4}
 
 Khi bấm nút mà màn hình không đổi, lần theo luồng **thao tác → gửi yêu cầu → nhận phản hồi → hiển thị**.
 

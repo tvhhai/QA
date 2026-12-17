@@ -8,7 +8,7 @@ summary: Bảng đáp án đã chạy đúng (gộp bài giống nhau), cách ng
 
 Cách dùng: đọc đề, tự gõ lại, rồi đối chiếu cột bên phải. Lỗi hay gặp và bài dài cần chú ý nằm ở trang **Lỗi hay gặp**.
 
-## Bảng đáp án L1 đến L4 (gộp các bài chỉ khác tên)
+## Bảng đáp án L1 đến L4 (gộp các bài chỉ khác tên) {#m2-dap-an-s1}
 
 Dùng để ôn: đọc đề, tự gõ lại, rồi so với cột bên phải. Các bài chỉ khác tên đã gộp vào một dòng. Mọi dòng L1–L3 đạt 100/100; L3-12, L3-13, L4-02 và các bài L4 được ghi theo đáp án đã lưu trên Coach (51/51 Solved).
 

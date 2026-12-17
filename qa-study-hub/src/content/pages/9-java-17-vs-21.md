@@ -6,7 +6,7 @@ icon: pi pi-history
 summary: Java 21 có ổn định không, đáng nâng lên không, cú pháp mới tiện ở đâu, và những điểm khác nhau cần note khi nâng từ 17.
 ---
 
-## Java 21 đã ổn định chưa? Có nên học 21?
+## Java 21 đã ổn định chưa? Có nên học 21? {#ver21-s1}
 
 **Có.** Java 21 (phát hành 9/2023) là bản **LTS** (hỗ trợ dài hạn, thường được bảo trì nhiều năm bởi các nhà phân phối như Temurin, Oracle, Microsoft, Amazon). Mọi tính năng trong chương 15 đều đã là **chính thức**, các thư viện/IDE/Maven/JUnit/Playwright Java đều hỗ trợ.
 
@@ -28,7 +28,7 @@ summary: Java 21 có ổn định không, đáng nâng lên không, cú pháp m�
 Dùng **Eclipse Temurin** (OpenJDK) — miễn phí, không giới hạn thương mại, giấy phép GPLv2 + Classpath Exception. Tránh "Oracle JDK" cho doanh nghiệp trừ khi đã xem kỹ điều khoản (Oracle đổi điều khoản nhiều lần; một số bản yêu cầu trả phí cho dùng thương mại).
 :::
 
-## Cú pháp mới, tiện hơn ra sao?
+## Cú pháp mới, tiện hơn ra sao? {#ver21-s2}
 
 ### 1. instanceof pattern (16)
 ```java
@@ -83,7 +83,7 @@ try (var pool = Executors.newVirtualThreadPerTaskExecutor()) { ... }
 | 19 | `HashMap.newHashMap(n)` |
 | 21 | `Math.clamp(v, min, max)`, `StringBuilder.repeat(...)`, `String.indexOf(ch, from, to)`, `String.splitWithDelimiters`, `Character.isEmoji` |
 
-## Khác biệt giữa 17 và 21 cần note lại
+## Khác biệt giữa 17 và 21 cần note lại {#ver21-s3}
 
 | Chủ đề | Java 17 | Java 21 | Lưu ý |
 |---|---|---|---|
@@ -106,7 +106,7 @@ try (var pool = Executors.newVirtualThreadPerTaskExecutor()) { ... }
 - Bật cờ cảnh báo để thấy sớm: `-Xlint:all`.
 :::
 
-## Kiểm tra & đổi bản JDK
+## Kiểm tra & đổi bản JDK {#ver21-s4}
 
 ```powershell
 java -version        # phiên bản JVM đang chạy

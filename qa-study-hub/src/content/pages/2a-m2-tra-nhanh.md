@@ -10,7 +10,7 @@ Bạn muốn đổi tên trong **Hồ sơ**. Trang còn có phần **Thanh toán
 
 ::xpath-lab intro | Tìm nút Lưu trong Hồ sơ
 
-## Công thức nền
+## Công thức nền {#m2-tra-nhanh-s1}
 
 ### Đọc một câu XPath từ trái sang phải
 
@@ -63,7 +63,7 @@ Ghi nhớ nhanh:
 - Nhìn vào **bên trong** phần tử đang xét thì dùng `.//` (có dấu `.`). `//` không có `.` là tìm trên cả trang.
 - `[1]` ngay sau trục là "cái gần nhất theo trục", khác với đếm vị trí trên trang.
 
-## DOM là cây node: hiểu trước khi viết XPath
+## DOM là cây node: hiểu trước khi viết XPath {#m2-tra-nhanh-s2}
 
 XPath **không đọc chuỗi HTML**. Trình duyệt đọc HTML, dựng thành **cây DOM**, rồi XPath đi trên cây đó. Tab **Elements** trong DevTools là cây DOM hiện tại (đã bị JavaScript sửa), còn **View source** chỉ là HTML lúc tải, có thể khác hẳn.
 
@@ -98,7 +98,7 @@ Gợi ý dùng lab: bấm `//p/node()` rồi đếm, sẽ thấy cả text node 
 - DOM đổi liên tục: XPath chỉ chụp kết quả **tại một thời điểm**. Locator của Playwright tính lại mỗi lần dùng và tự chờ, còn `findElement` của Selenium trả về phần tử có thể bị "stale".
 :::
 
-## Bảng rút gọn ↔ đầy đủ
+## Bảng rút gọn ↔ đầy đủ {#m2-tra-nhanh-s3}
 
 | Rút gọn | Đầy đủ | Nghĩa | Ví dụ rút gọn |
 |---|---|---|---|
@@ -117,7 +117,7 @@ Gợi ý dùng lab: bấm `//p/node()` rồi đếm, sẽ thấy cả text node 
 
 Chỉ có **4 trục có viết tắt**: `self` (`.`), `parent` (`..`), `child` (bỏ trống), `attribute` (`@`). `//` không phải trục `descendant::` mà là viết tắt của cả một bước `descendant-or-self::node()`. Gõ một XPath rút gọn vào bất kỳ phòng thử nào, ô **Viết đầy đủ** sẽ dịch ra dạng dài.
 
-## Bản đồ 13 trục
+## Bản đồ 13 trục {#m2-tra-nhanh-s4}
 
 Hãy coi thẻ đang chọn là chỗ bạn đứng. **Trục** là hướng đi từ đó. Ví dụ ô nhập và nhãn cùng cha, nhãn đứng trước ô nhập. Từ ô nhập, dùng `preceding-sibling::label[1]` để tìm nhãn gần nhất phía trước. Hãy thử ba hướng cha, con và anh em trước khi học các trục khác.
 
@@ -154,7 +154,7 @@ Trục **ngược** (`ancestor`, `preceding-sibling`, `preceding`, `parent`) đ�
 
 ::xpath-lab axes | Đứng ở ô Password, bấm từng trục để thấy nó lấy những node nào
 
-## Khác nhau giữa / // .// ..//
+## Khác nhau giữa / // .// ..// {#m2-tra-nhanh-s5}
 
 HTML mẫu:
 
@@ -201,7 +201,7 @@ group.locator("xpath=..//input").count(); // 2: vẫn lên cha rồi tìm
 Luôn viết `.//` khi tìm bên trong một phần tử đã có. Code chạy đúng ở cả Selenium lẫn Playwright, và người đọc thấy ngay là tìm trong khung.
 :::
 
-## Toán tử trong XPath 1.0 (đầy đủ)
+## Toán tử trong XPath 1.0 (đầy đủ) {#m2-tra-nhanh-s6}
 
 Toán tử **không có dạng rút gọn**: `and`, `or`, `div`, `mod` là chữ, không có `&&`, `||`, `!`, `%`. Cái được **viết tắt** là các **trục và bước đi** (bảng cuối mục này), không phải toán tử.
 
@@ -237,7 +237,7 @@ Toán tử **không có dạng rút gọn**: `and`, `or`, `div`, `mod` là chữ
 - `//button[1]` là "nút đầu tiên của **mỗi cha**" (mình chạy ra 341), còn `(//button)[1]` mới là "nút đầu tiên trên cả trang" (ra 1). Thêm ngoặc thì `[1]` áp lên cả tập.
 - Dấu `<` trong tài liệu XML phải viết `&lt;`; trong chuỗi XPath ở Java hay Playwright thì viết `<` bình thường.
 
-## Hàm và kiểu dữ liệu: những chỗ hay vấp
+## Hàm và kiểu dữ liệu: những chỗ hay vấp {#m2-tra-nhanh-s7}
 
 XPath 1.0 chỉ có 4 kiểu: **tập node**, **chuỗi**, **số**, **true/false**. Phần lớn lỗi "chạy được mà sai" đến từ việc XPath **tự đổi kiểu** ngầm.
 
@@ -274,7 +274,7 @@ XPath 1.0 chỉ có 4 kiểu: **tập node**, **chuỗi**, **số**, **true/fals
 
 ::xpath-lab functions | Thử hàm chuỗi, so sánh không phân biệt hoa thường, SVG và các bẫy kiểu
 
-## Các cách viết tương đương (ngắn hơn, cùng kết quả)
+## Các cách viết tương đương (ngắn hơn, cùng kết quả) {#m2-tra-nhanh-s8}
 
 | Dài | Ngắn | Ghi chú |
 |---|---|---|
@@ -291,7 +291,7 @@ XPath 1.0 chỉ có 4 kiểu: **tập node**, **chuỗi**, **số**, **true/fals
 - Thứ tự các `[ ]` quyết định `position()` đếm trên tập nào.
 :::
 
-## Những cặp dễ nhầm
+## Những cặp dễ nhầm {#m2-tra-nhanh-s9}
 
 ### `//div[1]` và `(//div)[1]`
 
@@ -344,7 +344,7 @@ XPath 1.0 chỉ có 4 kiểu: **tập node**, **chuỗi**, **số**, **true/fals
 
 ::xpath-lab pitfalls | Thử các cặp dễ nhầm
 
-## Hàm `count()`: lấy ô theo tên cột (bảng xáo cột)
+## Hàm `count()`: lấy ô theo tên cột (bảng xáo cột) {#m2-tra-nhanh-s10}
 
 `count(tập-phần-tử)` trả về **một con số**: tập đó có bao nhiêu phần tử. Con số đặt trong `[ ... ]` thì được hiểu là "phần tử thứ đó". Dùng để hỏi bảng: "tiêu đề này đang ở cột mấy?" rồi lấy ô đúng cột ấy trong hàng cần tìm.
 
@@ -387,7 +387,7 @@ Thực tế: có id hoặc `data-testid` thì dùng thẳng. Không có thì hà
 
 ::xpath-lab table | Bảng: tính số cột bằng count(), và chuyện tbody tự thêm
 
-## Nguyên tắc viết XPath bền
+## Nguyên tắc viết XPath bền {#m2-tra-nhanh-s11}
 
 Ghi chú từ module **XPath Lab** của Automation Coach. Mục tiêu của XPath tốt không phải "tìm được phần tử hôm nay" mà là **hôm sau dev đổi giao diện vẫn tìm được**. Hệ thống chấm bằng cách đổi giao diện 9 kiểu rồi chạy lại XPath của bạn, nên mỗi nguyên tắc dưới đây đều có một phép thử tương ứng.
 
@@ -438,7 +438,7 @@ tránh:   //div[@id = "employeeTable"]             (bám vào thẻ trình bày)
 
 **[Coach]** XP008 chấm trừ điểm nếu bạn ghi thẻ trình bày khi đã có neo; 4 nhóm thẻ ngữ nghĩa ở bảng trên được giữ.
 
-## Quy tắc chung và scope
+## Quy tắc chung và scope {#m2-tra-nhanh-s12}
 
 ### Quy tắc chung để ít phải sửa lại sau này
 
@@ -475,7 +475,7 @@ Hàng đổi thứ tự thì vẫn đúng (qua phép thử M7), vì không dùng
 Bảng trong lab là các `<div role="row">`, không có `<tr>`. Gõ `//tr[...]` ra **0 phần tử**. Phải dùng `*[@role = "row"]`. Xem trang **Đáp án**.
 :::
 
-## Kiểm và gỡ lỗi XPath trên trang thật
+## Kiểm và gỡ lỗi XPath trên trang thật {#m2-tra-nhanh-s13}
 
 Đừng đoán, hãy **chạy thử** XPath ngay trên trang trước khi đưa vào code.
 
@@ -499,7 +499,7 @@ Bảng trong lab là các `<div role="row">`, không có `<tr>`. Gõ `//tr[...]`
 Ô `Ctrl + F` ở tab Elements nhận cả chữ thường, CSS và XPath, nên gõ `Login` cũng ra kết quả. Muốn chắc là đang thử XPath thì dùng `$x(...)` ở Console.
 :::
 
-## Playwright: cú pháp thay thế XPath
+## Playwright: cú pháp thay thế XPath {#m2-tra-nhanh-s14}
 
 Playwright vẫn chạy XPath, nhưng tài liệu chính thức xếp CSS và XPath **sau cùng** vì chúng gắn vào cấu trúc DOM. Ưu tiên các locator gắn với **thứ người dùng nhìn thấy**: vai trò, tên, label, chữ, `data-testid`.
 
@@ -541,7 +541,7 @@ Khi XPath khớp đúng **1** phần tử, lab gợi ý cách viết Playwright 
 - Trang cũ không có label, role, testid; bài XPath Lab của khóa.
 :::
 
-## Cheat sheet khi viết locator
+## Cheat sheet khi viết locator {#m2-tra-nhanh-s15}
 
 | Mục đích | XPath |
 |---|---|
@@ -565,7 +565,7 @@ Khi XPath khớp đúng **1** phần tử, lab gợi ý cách viết Playwright 
 Ưu tiên XPath **đọc hiểu được, bền khi DOM đổi, trúng đúng 1 phần tử**. Hạn chế số vị trí gõ cứng (`[3]`) và chuỗi `/../..`: chỉ cần thêm một lớp `div` bọc là hỏng. Muốn lên khung thì dùng `ancestor::*[điều kiện]` thay vì đếm `..`.
 :::
 
-## Thuật ngữ XPath (Việt, Anh, nghĩa)
+## Thuật ngữ XPath (Việt, Anh, nghĩa) {#m2-tra-nhanh-s16}
 
 **Trục** tiếng Anh là **axis** (số nhiều: **axes**). Trục là "hướng đi" từ phần tử hiện tại trong cây HTML: đi lên cha, xuống con, sang anh em... Cú pháp: `tên-trục::thẻ`, ví dụ `parent::div`.
 
@@ -614,7 +614,7 @@ Trong `[ ... ]`, muốn nhìn **vào trong phần tử đang xét** thì mở đ
 | **data-testid** | thuộc tính dành riêng cho test, dev cam kết không đổi |
 | **variant** | bản giao diện bị xáo của lab (nút New Variant) |
 
-## Mẹo và giao diện XPath Lab
+## Mẹo và giao diện XPath Lab {#m2-tra-nhanh-s17}
 
 ### Thử ngay trên trang này
 

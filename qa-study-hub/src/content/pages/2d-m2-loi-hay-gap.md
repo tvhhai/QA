@@ -8,7 +8,7 @@ summary: Các lỗi đã mắc khi làm XPath Lab và bài thi M2, dạng bài d
 
 Tổng hợp từ các bài đã làm. Đọc trang này trước khi thi lại, nhìn nhanh bảng **Lỗi hay gặp** rồi **Dạng bài dài**.
 
-## Quy trình 5 bước viết một XPath
+## Quy trình 5 bước viết một XPath {#m2-loi-hay-gap-s1}
 
 1. **Chọn neo**: ưu tiên `id` tĩnh, rồi thuộc tính (`name`, `type`, `role`), rồi chữ (`normalize-space()`), rồi 1 token class.
 2. **Khoanh khung** nếu chữ hoặc class xuất hiện nhiều chỗ: `table`, `form`, `@role = "dialog"`, `@role = "listbox"`, `header`, `footer`, `#id`.
@@ -16,7 +16,7 @@ Tổng hợp từ các bài đã làm. Đọc trang này trước khi thi lại,
 4. **Bước cuối phải là phần tử cần lấy.** Điều kiện trong `[ ... ]` chỉ để lọc, không đổi phần tử được chọn.
 5. **Check** phải ra **1 of 1** (hoặc đúng số phần tử đề nói) và **không có cảnh báo** `XPnnn`. Bấm **New Variant** để xem có bền không rồi mới nộp.
 
-## Lỗi hay gặp
+## Lỗi hay gặp {#m2-loi-hay-gap-s2}
 
 | Lỗi | Ví dụ sai | Sửa | Luật / bài |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Tổng hợp từ các bài đã làm. Đọc trang này trước khi thi lại,
 | Java: nối chuỗi XPath bằng `+` | `"...[" + n + "]"` | `String.format("...[%d]", n)` | XPath 1.0 không nối chuỗi bằng `+` |
 | Java: để comment trong code nộp | `// TODO ...` | nộp không comment | Coach chấm kém |
 
-## Dạng bài dài, phức tạp: cần chú ý gì
+## Dạng bài dài, phức tạp: cần chú ý gì {#m2-loi-hay-gap-s3}
 
 | Dạng | Bài | Điểm cần chú ý |
 |---|---|---|
@@ -52,7 +52,7 @@ Tổng hợp từ các bài đã làm. Đọc trang này trước khi thi lại,
 | Lịch jQuery | TAP-11 | lịch chỉ có sau khi bấm mở; loại ô tháng khác: `not(contains(@class, 'ui-datepicker-other-month'))` |
 | Bảng phân trang | TAP-08, TAP-09, TAP-16 | locator chỉ tìm trên trang đang hiện; đổi trang rồi mới tìm tiếp |
 
-## Từ bài thi M2 (86%, đạt)
+## Từ bài thi M2 (86%, đạt) {#m2-loi-hay-gap-s4}
 
 | Câu | Điểm | Nguyên nhân mất điểm | Sửa |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Tổng hợp từ các bài đã làm. Đọc trang này trước khi thi lại,
 
 Cách rút ra: hai câu mất nhiều nhất đều là **sai node đích** hoặc **thiếu khung**, không phải sai cú pháp. Trước khi nộp hãy tự hỏi "bước cuối của mình có đúng là phần tử đề muốn lấy không, và đã khoanh khung chưa?".
 
-## Danh sách kiểm trước khi nộp
+## Danh sách kiểm trước khi nộp {#m2-loi-hay-gap-s5}
 
 - Check ra đúng số phần tử đề nói, và **Exact target match**.
 - Không còn cảnh báo `XPnnn` nào.

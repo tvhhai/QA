@@ -8,7 +8,7 @@ summary: đủ Q1 đến Q14 (và Q15) của đề thi M3 (Playwright Java 1.31.
 
 Đề thi **15 câu, 60 phút**, tức khoảng 4 phút một câu. Lần đầu mất điểm không phải vì tiếng Anh mà vì **thiếu code** (giải thích đúng nhưng không viết đoạn sửa) và **hết giờ** (bỏ trống 2 câu cuối, mất 20 điểm). Trang này gom lại để gõ nhanh.
 
-## Chiến thuật 60 phút
+## Chiến thuật 60 phút {#m3-de-thi-s1}
 
 1. **Viết code trước, giải thích sau.** Rubric cho điểm phần lớn ở đoạn code sửa. Gõ code xong mới viết 1 đến 2 câu giải thích.
 2. **Mỗi câu tối đa 3 phút.** Quá 3 phút thì để lại, chuyển câu sau, quay lại nếu còn giờ.
@@ -27,7 +27,7 @@ summary: đủ Q1 đến Q14 (và Q15) của đề thi M3 (Playwright Java 1.31.
 | So sánh 3 cách | `A checks ..., B skips ..., C does not ...` |
 | Hệ quả | `This hides real bugs because the test passes but a user cannot do it.` |
 
-## Đáp án gọn từng câu
+## Đáp án gọn từng câu {#m3-de-thi-s2}
 
 Q5 đến Q10 và Q14 theo bản chấm. Q1 đến Q4 và Q11 đến Q13 mình xếp theo giờ in chìm (watermark) trên ảnh đề, nên số thứ tự rất có thể đúng nhưng không chắc 100%.
 
@@ -201,7 +201,7 @@ c.setFiles(fileToUpload);
 
 Nếu input là `<input type=file>` có sẵn thì ngắn hơn: `page.locator("input[type=file]").setInputFiles(path);`
 
-## Bảng nhớ nhanh: hàm nào có chờ
+## Bảng nhớ nhanh: hàm nào có chờ {#m3-de-thi-s3}
 
 | Có tự chờ | Đọc ngay, không chờ |
 |---|---|

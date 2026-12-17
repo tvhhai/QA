@@ -179,18 +179,23 @@ function indexHeadings(section: Section): Heading[] {
 /** Tách một file tài liệu thành front matter + danh sách section (mỗi ## là một section). */
 export function parseDoc(raw: string): { meta: Meta; intro: Block[]; sections: Section[] } {
   const { meta, body } = parseFrontMatter(raw)
-  const parts: { title: string; lines: string[] }[] = []
+  const parts: { id:string; title: string; lines: string[] }[] = []
   const introLines: string[] = []
   let inFence = false
   for (const line of body.replace(/\r\n/g, '\n').split('\n')) {
     if (/^```/.test(line)) inFence = !inFence
     const h = !inFence && line.match(/^## (.+)$/)
-    if (h) { parts.push({ title: h[1].trim(), lines: [] }); continue }
+    if (h) {
+      const heading = h[1].match(/^(.+) \{#([a-zA-Z0-9_-]+)\}$/)
+      if (!heading) throw new Error('Missing stable section ID: ' + h[1])
+      parts.push({ id: heading[2], title: heading[1].trim(), lines: [] })
+      continue
+    }
     if (parts.length) parts[parts.length - 1].lines.push(line)
     else introLines.push(line) // đoạn mở đầu trước ## đầu tiên → đoạn dẫn dưới tiêu đề
   }
-  const sections: Section[] = parts.map((p, i) => {
-    const s: Section = { id: `${meta.id}-s${i + 1}`, title: p.title, blocks: parseBlocks(p.lines.join('\n')), text: '', exercises: [], headings: [] }
+  const sections: Section[] = parts.map((p) => {
+    const s: Section = { id: p.id, title: p.title, blocks: parseBlocks(p.lines.join('\n')), text: '', exercises: [], headings: [] }
     s.headings = indexHeadings(s)
     s.text = plain(s.blocks.map((b) => ('html' in b ? b.html : 'title' in b ? b.title : '')).join(' '))
     s.exercises = s.blocks.filter((b): b is ExerciseBlock => b.type === 'exercise')
