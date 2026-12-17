@@ -10,7 +10,7 @@ export default defineConfig(({ mode, command, isPreview }) => {
     mode === 'development' &&
     command === 'serve' &&
     !isPreview &&
-    loadEnv(mode, process.cwd(), 'QA_').QA_GIT_SYNC === '1'
+    loadEnv(mode, process.cwd(), 'QA_').QA_GIT_SYNC !== '0'
   return {
     define: { __QA_GIT_SYNC__: JSON.stringify(enabled) },
     plugins: [vue(), catalog(), gitProgress(enabled)],

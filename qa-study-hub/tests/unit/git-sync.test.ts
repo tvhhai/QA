@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { it, expect } from 'vitest'
-import { progressRepo } from '../../git-progress'
+import { progressRepo, studyOrigin } from '../../git-progress'
 import { emptyBackup, parseBackup } from '../../src/lib/backup'
 
 it.each(['sha1', 'sha256'])(
@@ -53,3 +53,30 @@ it.each(['sha1', 'sha256'])(
   },
   20000,
 )
+
+it('accepts GitHub HTTPS, SSH, port 443 and resolved work aliases only for this repo', async () => {
+  for (const url of [
+    'https://github.com/tvhhai/QA',
+    'git@github.com:tvhhai/QA.git',
+    'ssh://git@ssh.github.com:443/tvhhai/QA.git',
+    'git@work:tvhhai/QA.git',
+  ]) {
+    expect(await studyOrigin(url, async (host) => (host === 'work' ? 'github.com' : ''))).toBe(true)
+  }
+  for (const url of [
+    'git@github.com:other/QA.git',
+    'https://github.com/tvhhai/QA2',
+    'git@example.com:tvhhai/QA',
+    'https://github.com/tvhhai/QA\nhttps://example.com',
+  ]) {
+    expect(await studyOrigin(url, async () => 'example.com')).toBe(false)
+  }
+})
+it('rejects a different push destination before any network request', async () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'study-origin-'))
+  const git = (...args: string[]) => execFileSync('git', args, { cwd })
+  git('init', '-q')
+  git('remote', 'add', 'origin', 'git@github.com:tvhhai/QA.git')
+  git('remote', 'set-url', '--push', 'origin', 'git@github.com:other/QA.git')
+  await expect(progressRepo(cwd).sync(emptyBackup(), emptyBackup())).rejects.toThrow(/origin/)
+})
