@@ -52,23 +52,22 @@ class Lesson4RestAssuredTest {
 
     @Test
     void bai1_createsPetAndChecksResponse() {
-        Response res = Lesson4RestAssured.createPet(BASE, SESSION, learnerToken, "Nemo");
-        assertNotNull(res, "createPet phải trả về Response (.extract().response())");
-        assertEquals(201, res.statusCode());
+        Lesson4RestAssured.RestAssuredCreatePet.createPet(BASE, SESSION, learnerToken, "Nemo");
+        Response res = given().spec(spec).when().get("/pets/106");
+        assertEquals(200, res.statusCode(), "createPet phải tạo ra pet id 106");
         assertEquals("Nemo", res.path("name"));
         assertEquals("Fish", res.path("category"));
-        assertNotNull(res.header("Location"));
     }
 
     @Test
     void bai1_failsWhenTokenIsWrong() {
         assertThrows(AssertionError.class,
-                () -> Lesson4RestAssured.createPet(BASE, SESSION, "token-sai", "Nemo"));
+                () -> Lesson4RestAssured.RestAssuredCreatePet.createPet(BASE, SESSION, "token-sai", "Nemo"));
     }
 
     @Test
     void bai2_createsThenReadsBack() {
-        int id = Lesson4RestAssured.createThenRead(BASE, SESSION, learnerToken, "Nemo-2");
+        int id = Lesson4RestAssured.ChainedPetFlow.createAndRead(BASE, SESSION, learnerToken, "Nemo-2");
         assertTrue(id > 101, "id mới phải lớn hơn id seed, nhận được " + id);
         given().spec(spec).when().get("/pets/{id}", id)
                 .then().statusCode(200).extract().path("name");
@@ -77,14 +76,14 @@ class Lesson4RestAssuredTest {
 
     @Test
     void bai3_returnsAvailableNames() {
-        assertEquals(List.of("Buddy", "Whiskers", "Tweety"), Lesson4RestAssured.availablePetNames(spec));
+        assertEquals(List.of("Buddy", "Whiskers", "Tweety"), Lesson4RestAssured.AvailablePetsQuery.availablePetNames(spec));
     }
 
     @Test
     void bai3_changesWhenAPetIsSold() {
         given().spec(spec).header("Authorization", "Bearer " + learnerToken)
                 .body(Map.of("status", "sold")).when().patch("/pets/101").then().statusCode(200);
-        assertEquals(List.of("Whiskers", "Tweety"), Lesson4RestAssured.availablePetNames(spec));
+        assertEquals(List.of("Whiskers", "Tweety"), Lesson4RestAssured.AvailablePetsQuery.availablePetNames(spec));
     }
 
     // ===== Demo: kiểm chứng các điều Q&A và Checkpoint nói (không phải bài tập) =====

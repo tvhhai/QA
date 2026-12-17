@@ -57,9 +57,9 @@ curl -i "http://11.11.7.37:3000/api/sandbox/api-lab/pets?status=available" -H "X
 
 | Bài | Trạng thái |
 |---|---|
-| L1 | Q&A 3/3, Checkpoint 2/2; Code 3/3 local (đã có đáp án trên web, chưa nộp Coach) |
-| L2 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, có file khung) |
-| L3 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, 1 file khung `Lesson3PlaywrightApi`) |
+| L1 | Q&A 3/3, Checkpoint 2/2; Code 3/3 (Coach đã Passed, có đáp án trên web) |
+| L2 | Q&A 3/3, Checkpoint 2/2; Code 3/3 (Coach đã Passed) |
+| L3 | Q&A 3/3, Checkpoint 2/2; Code 3/3 (Coach đạt 100%, file `Lesson3PlaywrightApi`) |
 | L4 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, 1 file khung `Lesson4RestAssured`) |
 | L5 | Q&A 3/3, Checkpoint 2/2; Code 0/3 (tự làm, 1 file khung `Lesson5PetApiClient`) |
 

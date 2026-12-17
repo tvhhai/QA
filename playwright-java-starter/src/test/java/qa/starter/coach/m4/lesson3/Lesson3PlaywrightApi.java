@@ -8,71 +8,100 @@ import com.microsoft.playwright.APIResponse;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.RequestOptions;
 
-import java.util.HashMap;
 import java.util.Map;
 
 /**
- * M4 Lesson 3: Playwright Java APIRequestContext (gom 3 bài vào 1 class, giống M3).
- * KHUNG: điền thân hàm (chỗ // TODO), chạy test, rồi dán vào Coach (nộp code KHÔNG có comment).
+ * M4 Lesson 3: Playwright Java APIRequestContext. Gom 3 bài vào 1 file, mỗi bài là 1 class con
+ * có TÊN và CHỮ KÝ HÀM giống hệt khung Coach (PetSearchApi, PetCreator, PetStatusUpdater).
+ * Khi nộp Coach: copy class con của bài đó, bỏ comment, dán thay toàn bộ ô code.
  *
- * Quy tắc chung của cả 3 bài:
- *   - baseURL phải kết thúc bằng "/", đường dẫn gọi KHÔNG có "/" đầu: request.get("pets"), không phải "/pets".
- *     Lý do: "/pets" tính từ gốc host (mất đoạn /api/sandbox/api-lab), "pets" mới nối vào sau baseURL.
- *   - Header X-Lab-Session gắn 1 lần ở setExtraHTTPHeaders, không lặp ở từng request.
- *   - dispose() context trong finally.
- *   - Lỗi HTTP (404, 500...) KHÔNG ném exception, phải tự kiểm tra status().
+ * Quy tắc chung:
+ * - baseURL kết thúc bằng "/", đường dẫn gọi KHÔNG có "/" đầu: request.get("pets"), không phải "/pets".
+ *   Hàm nhận baseUrl không có "/" cuối nên tự nối: setBaseURL(baseUrl + "/").
+ * - Header X-Lab-Session gắn 1 lần ở setExtraHTTPHeaders.
+ * - dispose() context trong finally.
+ * - Lỗi HTTP (404, 500...) không ném exception, phải tự kiểm tra status().
  */
 public class Lesson3PlaywrightApi {
 
-    private static final ObjectMapper MAPPER = new ObjectMapper();
-
-    /**
-     * Bài 1 (khởi động): đếm số chó đang available.
-     *
-     * Ví dụ với dữ liệu seed: baseUrl = ".../api-lab", session = "alice" -> 1 (chỉ có Buddy).
-     * Các bước: tạo context -> GET "pets" với setQueryParam("status","available") và ("category","Dogs")
-     *           -> status() phải là 200, nếu không ném AssertionError -> đọc pagination.total -> dispose.
-     * Cấm tự nối "?status=..." bằng tay.
-     */
-    public static int countAvailableDogs(Playwright playwright, String baseUrl, String session) throws Exception {
-        // TODO 1: playwright.request().newContext(new APIRequest.NewContextOptions().setBaseURL(...).setExtraHTTPHeaders(...))
-        // TODO 2: request.get("pets", RequestOptions.create().setQueryParam(...).setQueryParam(...))
-        // TODO 3: status() khác 200 thì throw new AssertionError(...); rồi MAPPER.readTree(res.text()).path("pagination").path("total").asInt()
-        // TODO 4: try { ... } finally { request.dispose(); }
-        return -1;
+    /** Bài 1 (khởi động): đếm số chó đang available. Ví dụ với dữ liệu seed: trả 1 (chỉ có Buddy). */
+    public static class PetSearchApi {
+        public static int countAvailableDogs(String baseUrl, String session) throws Exception {
+            try (Playwright playwright = Playwright.create()) {
+                APIRequestContext request = playwright.request().newContext(new APIRequest.NewContextOptions()
+                        .setBaseURL(baseUrl + "/")
+                        .setExtraHTTPHeaders(Map.of("X-Lab-Session", session)));
+                try {
+                    APIResponse response = request.get("pets", RequestOptions.create()
+                            .setQueryParam("status", "available")
+                            .setQueryParam("category", "Dogs"));
+                    if (response.status() != 200) {
+                        throw new AssertionError("Expected status 200, but got " + response.status());
+                    }
+                    return new ObjectMapper().readTree(response.text()).path("pagination").path("total").asInt();
+                } finally {
+                    request.dispose();
+                }
+            }
+        }
     }
 
-    /**
-     * Bài 2: tạo pet, trả về id mới. Context do người gọi tạo và dispose, nên ở đây KHÔNG dispose.
-     *
-     * Ví dụ: createPet(request, "sandbox-learner-tvhhai", "Nemo-1") -> 106 (id mới, tăng dần).
-     * Các bước: Map<String,Object> pet (name, status="available", category="Dogs")
-     *           -> request.post("pets", RequestOptions.create().setHeader("Authorization","Bearer "+token).setData(pet))
-     *           -> status() phải ĐÚNG 201 và có header "location" (tên header trong headers() là chữ thường)
-     *           -> đọc id từ body.
-     */
-    public static int createPet(APIRequestContext request, String token, String name) throws Exception {
-        // TODO 1: dựng Map pet
-        // TODO 2: gọi request.post("pets", ...setHeader(...).setData(pet))
-        // TODO 3: kiểm tra status() == 201 và res.headers().containsKey("location"), sai thì ném AssertionError
-        // TODO 4: MAPPER.readTree(res.text()).path("id").asInt()
-        return -1;
+    /** Bài 2: tạo pet, trả về id mới (ví dụ 106). Context do người gọi tạo và dispose nên KHÔNG dispose ở đây. */
+    public static class PetCreator {
+        public static int createPet(APIRequestContext request, String token, String name) throws Exception {
+            Map<String, Object> pet = Map.of("name", name, "status", "available", "category", "Dogs");
+            APIResponse response = request.post("pets", RequestOptions.create()
+                    .setHeader("Authorization", "Bearer " + token)
+                    .setData(pet));
+            if (response.status() != 201) {
+                throw new AssertionError("Expected status 201, but got " + response.status());
+            }
+            if (!response.headers().containsKey("location")) {
+                throw new AssertionError("Missing 'location' header in response");
+            }
+            JsonNode id = new ObjectMapper().readTree(response.text()).get("id");
+            if (id == null) {
+                throw new AssertionError("Response body does not contain 'id'");
+            }
+            return id.asInt();
+        }
     }
 
-    /**
-     * Bài 3: đăng nhập, PATCH status=sold, trả về tên pet.
-     *
-     * Ví dụ: markSold(playwright, base, "alice", "learner", "lab-password", 101) -> "Buddy".
-     * Các bước: tạo context -> POST "auth/token" với Map.of("username",..,"password",..) -> 200, đọc accessToken
-     *           -> PATCH "pets/" + petId, Bearer token, setData(Map.of("status","sold")) -> 200
-     *           -> body.status phải là "sold", nếu không ném AssertionError -> trả body.name -> dispose trong finally.
-     */
-    public static String markSold(Playwright playwright, String baseUrl, String session,
-                                  String username, String password, int petId) throws Exception {
-        // TODO 1: tạo context như bài 1
-        // TODO 2: POST "auth/token", kiểm tra 200, lấy accessToken
-        // TODO 3: PATCH "pets/" + petId với header Authorization và body {"status":"sold"}, kiểm tra 200
-        // TODO 4: kiểm tra status trong body == "sold", trả về name; finally dispose
-        return null;
+    /** Bài 3: đăng nhập, PATCH status=sold, trả về tên pet. Ví dụ: markSold(base, "alice", "learner", "lab-password", 101) -> "Buddy". */
+    public static class PetStatusUpdater {
+        public static String markSold(String baseUrl, String session, String username, String password, int petId)
+                throws Exception {
+            ObjectMapper mapper = new ObjectMapper();
+            try (Playwright playwright = Playwright.create()) {
+                APIRequestContext request = playwright.request().newContext(new APIRequest.NewContextOptions()
+                        .setBaseURL(baseUrl + "/")
+                        .setExtraHTTPHeaders(Map.of("X-Lab-Session", session)));
+                try {
+                    APIResponse login = request.post("auth/token",
+                            RequestOptions.create().setData(Map.of("username", username, "password", password)));
+                    expectStatus(login, 200);
+                    String token = mapper.readTree(login.text()).path("accessToken").asText();
+
+                    APIResponse patch = request.patch("pets/" + petId, RequestOptions.create()
+                            .setHeader("Authorization", "Bearer " + token)
+                            .setData(Map.of("status", "sold")));
+                    expectStatus(patch, 200);
+
+                    JsonNode pet = mapper.readTree(patch.text());
+                    if (!"sold".equals(pet.path("status").asText())) {
+                        throw new AssertionError("Expected status 'sold', but got '" + pet.path("status").asText() + "'");
+                    }
+                    return pet.path("name").asText();
+                } finally {
+                    request.dispose();
+                }
+            }
+        }
+
+        private static void expectStatus(APIResponse response, int expected) {
+            if (response.status() != expected) {
+                throw new AssertionError("Expected status " + expected + ", but got " + response.status());
+            }
+        }
     }
 }

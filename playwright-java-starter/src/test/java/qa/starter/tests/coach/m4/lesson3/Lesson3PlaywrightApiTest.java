@@ -68,7 +68,7 @@ class Lesson3PlaywrightApiTest {
     // ===== Bài 1 =====
     @Test
     void bai1_countsOnlyAvailableDogs() throws Exception {
-        assertEquals(1, Lesson3PlaywrightApi.countAvailableDogs(playwright, BASE, SESSION));
+        assertEquals(1, Lesson3PlaywrightApi.PetSearchApi.countAvailableDogs(BASE, SESSION));
     }
 
     @Test
@@ -76,14 +76,14 @@ class Lesson3PlaywrightApiTest {
         String token = login("admin", "admin-password");
         assertEquals(204, request.delete("pets/101",
                 RequestOptions.create().setHeader("Authorization", "Bearer " + token)).status());
-        assertEquals(0, Lesson3PlaywrightApi.countAvailableDogs(playwright, BASE, SESSION));
+        assertEquals(0, Lesson3PlaywrightApi.PetSearchApi.countAvailableDogs(BASE, SESSION));
     }
 
     // ===== Bài 2 =====
     @Test
     void bai2_createsPetAndReturnsItsId() throws Exception {
         String token = login("learner", "lab-password");
-        int id = Lesson3PlaywrightApi.createPet(request, token, "Nemo-1");
+        int id = Lesson3PlaywrightApi.PetCreator.createPet(request, token, "Nemo-1");
         assertTrue(id > 101, "id mới phải lớn hơn các id seed, nhận được " + id);
 
         APIResponse get = request.get("pets/" + id);
@@ -93,13 +93,13 @@ class Lesson3PlaywrightApiTest {
 
     @Test
     void bai2_throwsAssertionErrorWithBadToken() {
-        assertThrows(AssertionError.class, () -> Lesson3PlaywrightApi.createPet(request, "token-sai", "Nemo-2"));
+        assertThrows(AssertionError.class, () -> Lesson3PlaywrightApi.PetCreator.createPet(request, "token-sai", "Nemo-2"));
     }
 
     // ===== Bài 3 =====
     @Test
     void bai3_marksPetSoldAndReturnsName() throws Exception {
-        String name = Lesson3PlaywrightApi.markSold(playwright, BASE, SESSION, "learner", "lab-password", 101);
+        String name = Lesson3PlaywrightApi.PetStatusUpdater.markSold(BASE, SESSION, "learner", "lab-password", 101);
         assertEquals("Buddy", name);
 
         APIResponse get = request.get("pets/101");
@@ -109,7 +109,7 @@ class Lesson3PlaywrightApiTest {
     @Test
     void bai3_throwsAssertionErrorWithWrongPassword() {
         assertThrows(AssertionError.class,
-                () -> Lesson3PlaywrightApi.markSold(playwright, BASE, SESSION, "learner", "sai-mat-khau", 101));
+                () -> Lesson3PlaywrightApi.PetStatusUpdater.markSold(BASE, SESSION, "learner", "sai-mat-khau", 101));
     }
 
     // ===== Demo: kiểm chứng các điều Q&A nói (không phải bài tập) =====
