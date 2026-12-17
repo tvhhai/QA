@@ -33,6 +33,10 @@ Module **M3 Playwright Java 1.31.0** của Automation Coach: 5 lesson, tổng 15
 - Điểm tốt nhất (Best Score) được giữ, nộp lại không làm mất điểm đã qua.
 - Code Live Coding nộp **không comment**; bộ test của Coach kiểm tra bằng cách đọc code (ví dụ có `.fill(` và `.check(`), không chạy trình duyệt thật.
 
+## Đề thi
+
+Bài thi M3 gồm 15 câu trong 60 phút: xem trang **M3 · Đề thi 15 câu / 60 phút** (đáp án gọn, khung câu tiếng Anh, cách chia giờ).
+
 ## Code đã lưu
 
 Thư mục `playwright-java-starter/src/test/java/qa/starter/coach/m3/`, chia theo lesson. `lesson1` đến `lesson3` là bài đã qua (có comment giải thích); `lesson4`, `lesson5` là file khung còn `// TODO` để tự làm. Xem `README.md` trong thư mục đó.

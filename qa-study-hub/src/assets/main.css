@@ -86,7 +86,7 @@ a { color: var(--primary); }
 .copy-btn { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; font: 600 12px var(--font-sans); text-transform: none; letter-spacing: 0; padding: 4px 10px; border-radius: 8px; color: var(--secondary); }
 .copy-btn:focus-visible { outline: 2px solid var(--primary); }
 .copy-btn:hover { background: var(--primary-soft); color: var(--primary); }
-.code-block pre.xp-block, .code-block pre.shiki { margin: 0; padding: 14px 16px; overflow-x: auto; background: transparent !important; font: 13.5px/1.65 var(--font-mono); tab-size: 4; }
+.code-block pre.xp-block, .code-block pre.shiki { margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: transparent !important; font: 13.5px/1.65 var(--font-mono); tab-size: 4; }
 
 /* callout */
 .callout { margin: 18px 0; padding: 10px 16px; border-left: 3px solid var(--secondary); background: var(--card); overflow-wrap: anywhere; }
