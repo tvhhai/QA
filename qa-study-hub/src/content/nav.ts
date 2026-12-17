@@ -10,6 +10,7 @@ export const PAGE_GROUPS: NavGroupDef[] = [
   { id: 'm2', label: 'XPath · M2', icon: 'pi pi-search' },
   { id: 'm3', label: 'Playwright · M3', icon: 'pi pi-globe' },
   { id: 'm4', label: 'API Testing · M4', icon: 'pi pi-server' },
+  { id: 'review', label: 'Ôn tập · Live code', icon: 'pi pi-bolt' },
   { id: 'foundation', label: 'QA căn bản', icon: 'pi pi-briefcase' },
   { id: 'ref', label: 'Tham khảo', icon: 'pi pi-compass' },
 ]

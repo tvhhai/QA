@@ -190,6 +190,58 @@
           ["inherit", "kế thừa"]
         ],
         "lesson": "/chuong/ch07#ch07-s3"
+      },
+      {
+        "key": "hashmap-order",
+        "en": "What is the difference between HashMap and LinkedHashMap?",
+        "vi": "HashMap và LinkedHashMap khác nhau thế nào?",
+        "answer": "HashMap does not keep any order. LinkedHashMap keeps the insertion order, so \"banana\" gives {b=1, a=3, n=2} in that order.",
+        "translation": "HashMap không giữ thứ tự. LinkedHashMap giữ thứ tự thêm vào, nên \"banana\" ra {b=1, a=3, n=2} đúng thứ tự đó.",
+        "words": [
+          ["order", "thứ tự"],
+          ["insertion", "việc thêm vào"],
+          ["key", "khoá"]
+        ],
+        "lesson": "/tai-lieu/on-tap-bai-tap#on-tap-bai-tap-s2"
+      },
+      {
+        "key": "checked",
+        "en": "What is the difference between checked and unchecked exceptions?",
+        "vi": "Checked và unchecked exception khác nhau thế nào?",
+        "answer": "The compiler forces me to handle a checked exception, like IOException. An unchecked exception, like NullPointerException, extends RuntimeException and is usually a bug.",
+        "translation": "Trình biên dịch bắt phải xử lý checked exception như IOException. Unchecked exception như NullPointerException kế thừa RuntimeException và thường là lỗi lập trình.",
+        "words": [
+          ["compiler", "trình biên dịch"],
+          ["handle", "xử lý"],
+          ["bug", "lỗi code"]
+        ],
+        "lesson": "/tai-lieu/on-tap-bai-tap#on-tap-bai-tap-s2"
+      },
+      {
+        "key": "static",
+        "en": "What does static mean?",
+        "vi": "static nghĩa là gì?",
+        "answer": "A static member belongs to the class, not to an object. I call it without new, like Integer.parseInt(\"42\").",
+        "translation": "Thành phần static thuộc về class, không thuộc object. Gọi được mà không cần new, ví dụ Integer.parseInt(\"42\").",
+        "words": [
+          ["member", "thành phần"],
+          ["belong", "thuộc về"],
+          ["object", "đối tượng"]
+        ],
+        "lesson": "/tai-lieu/on-tap-lo-trinh#on-tap-lo-trinh-s3"
+      },
+      {
+        "key": "null-safe",
+        "en": "How do you avoid a NullPointerException when comparing strings?",
+        "vi": "Tránh NullPointerException khi so sánh chuỗi thế nào?",
+        "answer": "I put the constant first: \"FAIL\".equals(status). If status is null, it returns false instead of throwing.",
+        "translation": "Đặt chuỗi hằng trước: \"FAIL\".equals(status). Nếu status là null thì trả false, không ném lỗi.",
+        "words": [
+          ["constant", "hằng"],
+          ["instead of", "thay vì"],
+          ["throw", "ném lỗi"]
+        ],
+        "lesson": "/tai-lieu/on-tap-bai-tap#on-tap-bai-tap-s2"
       }
     ]
   },
@@ -274,6 +326,32 @@
           ["match", "khớp"]
         ],
         "lesson": "/tai-lieu/m2-tra-nhanh#m2-tra-nhanh-s11"
+      },
+      {
+        "key": "sibling",
+        "en": "How do you read the price in the same row as a book name?",
+        "vi": "Đọc giá cùng hàng với tên sách thế nào?",
+        "answer": "I anchor on the book name cell and move right: //td[normalize-space()='Learn Java']/following-sibling::td[3].",
+        "translation": "Neo vào ô tên sách rồi đi sang phải: //td[normalize-space()='Learn Java']/following-sibling::td[3].",
+        "words": [
+          ["anchor", "neo"],
+          ["cell", "ô"],
+          ["sibling", "anh chị em (cùng cha)"]
+        ],
+        "lesson": "/tai-lieu/on-tap-bai-tap#on-tap-bai-tap-s3"
+      },
+      {
+        "key": "param",
+        "en": "How do you reuse one XPath for different values?",
+        "vi": "Dùng lại một XPath cho nhiều giá trị thế nào?",
+        "answer": "I keep a template with %s and fill it with String.format. One template works for every product name.",
+        "translation": "Giữ một mẫu có %s rồi điền bằng String.format. Một mẫu dùng được cho mọi tên sản phẩm.",
+        "words": [
+          ["template", "mẫu"],
+          ["reuse", "dùng lại"],
+          ["value", "giá trị"]
+        ],
+        "lesson": "/tai-lieu/on-tap-bai-tap#on-tap-bai-tap-s3"
       }
     ]
   },
@@ -384,6 +462,45 @@
           ["status", "trạng thái"]
         ],
         "lesson": "/tai-lieu/m3-l3"
+      },
+      {
+        "key": "dialog",
+        "en": "How do you handle a confirm dialog?",
+        "vi": "Xử lý hộp thoại confirm thế nào?",
+        "answer": "I register page.onceDialog before the click, then call accept or dismiss. If I register after the click, the dialog is already gone.",
+        "translation": "Đăng ký page.onceDialog trước khi click, rồi gọi accept hoặc dismiss. Đăng ký sau click thì hộp thoại đã qua mất.",
+        "words": [
+          ["register", "đăng ký"],
+          ["dismiss", "bỏ qua / Cancel"],
+          ["before", "trước"]
+        ],
+        "lesson": "/tai-lieu/on-tap-bai-tap#on-tap-bai-tap-s5"
+      },
+      {
+        "key": "read-vs-assert",
+        "en": "Why use assertThat(locator).hasText instead of innerText and assertEquals?",
+        "vi": "Vì sao dùng assertThat(locator).hasText thay vì innerText rồi assertEquals?",
+        "answer": "assertThat retries until the text matches or the timeout ends. innerText reads only once, so it can fail while the page is still loading.",
+        "translation": "assertThat thử lại tới khi chữ khớp hoặc hết thời gian chờ. innerText chỉ đọc một lần nên có thể fail khi trang còn đang tải.",
+        "words": [
+          ["retry", "thử lại"],
+          ["timeout", "thời gian chờ"],
+          ["match", "khớp"]
+        ],
+        "lesson": "/tai-lieu/m3-l4"
+      },
+      {
+        "key": "pagination",
+        "en": "How do you check a table with many pages?",
+        "vi": "Kiểm tra bảng có nhiều trang thế nào?",
+        "answer": "I loop over the page links, click each one and read the rows on that page. I collect the values in a list and check the list at the end.",
+        "translation": "Duyệt các link phân trang, bấm từng link và đọc các hàng của trang đó. Gom giá trị vào list rồi kiểm tra list ở cuối.",
+        "words": [
+          ["loop", "vòng lặp"],
+          ["collect", "gom"],
+          ["row", "hàng"]
+        ],
+        "lesson": "/tai-lieu/on-tap-bai-tap#on-tap-bai-tap-s5"
       }
     ]
   },
@@ -468,6 +585,129 @@
           ["business rule", "quy tắc nghiệp vụ"]
         ],
         "lesson": "/tai-lieu/m4-l2"
+      },
+      {
+        "key": "chain",
+        "en": "How do you test that a created item can be read back?",
+        "vi": "Kiểm tra dữ liệu vừa tạo đọc lại được thế nào?",
+        "answer": "I send POST and check 201, then read the new id from the body. Next I send GET with that id and compare the fields.",
+        "translation": "Gửi POST và kiểm 201, lấy id mới trong body. Sau đó GET theo id đó và so các trường.",
+        "words": [
+          ["create", "tạo"],
+          ["body", "phần thân"],
+          ["compare", "so sánh"]
+        ],
+        "lesson": "/tai-lieu/on-tap-bai-tap#on-tap-bai-tap-s4"
+      },
+      {
+        "key": "400-404",
+        "en": "What is the difference between 400 and 404?",
+        "vi": "400 và 404 khác nhau thế nào?",
+        "answer": "400 means the request is wrong, for example a missing name. 404 means the resource does not exist, for example pet 999.",
+        "translation": "400 nghĩa là request sai, ví dụ thiếu name. 404 nghĩa là tài nguyên không tồn tại, ví dụ pet 999.",
+        "words": [
+          ["request", "yêu cầu"],
+          ["resource", "tài nguyên"],
+          ["missing", "thiếu"]
+        ],
+        "lesson": "/tai-lieu/on-tap-bai-tap#on-tap-bai-tap-s4"
+      },
+      {
+        "key": "playwright-api",
+        "en": "Why test APIs with Playwright instead of a separate tool?",
+        "vi": "Vì sao test API bằng Playwright thay vì công cụ riêng?",
+        "answer": "APIRequestContext lives in the same project as UI tests. I can create data by API, then check it in the UI, with one language and one report.",
+        "translation": "APIRequestContext nằm chung project với test UI. Có thể tạo dữ liệu bằng API rồi kiểm tra trên UI, cùng một ngôn ngữ và một báo cáo.",
+        "words": [
+          ["context", "ngữ cảnh"],
+          ["data", "dữ liệu"],
+          ["report", "báo cáo"]
+        ],
+        "lesson": "/tai-lieu/m4-l3"
+      }
+    ]
+  },
+  {
+    "id": "framework",
+    "title": "Framework (M5)",
+    "questions": [
+      {
+        "key": "pom",
+        "en": "What is the Page Object Model?",
+        "vi": "Page Object Model là gì?",
+        "answer": "Each page has a class that keeps its locators and actions. Tests call methods like loginPage.login(user), so a locator change is fixed in one place.",
+        "translation": "Mỗi trang có một class giữ locator và thao tác của trang. Test gọi hàm như loginPage.login(user), nên đổi locator chỉ sửa một chỗ.",
+        "words": [
+          ["page object", "đối tượng trang"],
+          ["action", "thao tác"],
+          ["maintain", "bảo trì"]
+        ],
+        "lesson": "/tai-lieu/on-tap-lo-trinh#on-tap-lo-trinh-s4"
+      },
+      {
+        "key": "layers",
+        "en": "How are the layers of your framework organized?",
+        "vi": "Framework chia tầng thế nào?",
+        "answer": "Tests call pages, pages extend BasePage, and BasePage uses a wrapper around the Playwright API. Calls only go one way, from top to bottom.",
+        "translation": "Test gọi page, page kế thừa BasePage, BasePage dùng lớp bọc quanh Playwright API. Chỉ gọi một chiều từ trên xuống.",
+        "words": [
+          ["layer", "tầng"],
+          ["wrapper", "lớp bọc"],
+          ["one way", "một chiều"]
+        ],
+        "lesson": "/tai-lieu/on-tap-lo-trinh#on-tap-lo-trinh-s4"
+      },
+      {
+        "key": "basetest",
+        "en": "What does a BaseTest do?",
+        "vi": "BaseTest làm gì?",
+        "answer": "It opens the browser and the page before each test and closes them after. Test classes extend it, so they do not repeat setup code.",
+        "translation": "Mở trình duyệt và trang trước mỗi test, đóng sau test. Các class test kế thừa nó nên không lặp code khởi tạo.",
+        "words": [
+          ["setup", "khởi tạo"],
+          ["teardown", "dọn dẹp"],
+          ["extend", "kế thừa"]
+        ],
+        "lesson": "/tai-lieu/on-tap-lo-trinh#on-tap-lo-trinh-s4"
+      },
+      {
+        "key": "threadlocal",
+        "en": "Why use ThreadLocal in a test framework?",
+        "vi": "Vì sao framework dùng ThreadLocal?",
+        "answer": "When tests run in parallel, each thread needs its own page or API client. ThreadLocal gives every thread a separate copy, so tests do not share state.",
+        "translation": "Khi chạy song song, mỗi luồng cần page hoặc API client riêng. ThreadLocal cho mỗi luồng một bản riêng nên test không dùng chung trạng thái.",
+        "words": [
+          ["parallel", "song song"],
+          ["thread", "luồng"],
+          ["state", "trạng thái"]
+        ],
+        "lesson": "/tai-lieu/on-tap-lo-trinh#on-tap-lo-trinh-s4"
+      },
+      {
+        "key": "testng",
+        "en": "Which TestNG annotations do you use most?",
+        "vi": "Bạn hay dùng annotation TestNG nào?",
+        "answer": "I use @BeforeMethod and @AfterMethod for setup and cleanup, and @Test with description, priority, groups and dataProvider when needed.",
+        "translation": "Dùng @BeforeMethod và @AfterMethod để khởi tạo và dọn dẹp, @Test kèm description, priority, groups và dataProvider khi cần.",
+        "words": [
+          ["annotation", "chú thích"],
+          ["priority", "độ ưu tiên"],
+          ["group", "nhóm"]
+        ],
+        "lesson": "/tai-lieu/on-tap-lo-trinh#on-tap-lo-trinh-s4"
+      },
+      {
+        "key": "hardwait",
+        "en": "Why does the framework ban Thread.sleep?",
+        "vi": "Vì sao framework cấm Thread.sleep?",
+        "answer": "A fixed sleep is too short on a slow server and wastes time on a fast one. I wait for a condition instead, like a spinner becoming hidden.",
+        "translation": "Ngủ cố định thì thiếu khi server chậm, phí thời gian khi server nhanh. Thay bằng chờ điều kiện, ví dụ spinner biến mất.",
+        "words": [
+          ["fixed", "cố định"],
+          ["condition", "điều kiện"],
+          ["hidden", "ẩn"]
+        ],
+        "lesson": "/tai-lieu/on-tap-lo-trinh#on-tap-lo-trinh-s4"
       }
     ]
   },
