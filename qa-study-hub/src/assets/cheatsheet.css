@@ -1,0 +1,57 @@
+/* ═════════ Cheatsheet ═════════ */
+.cheat-masonry { display: grid; gap: 22px; align-items: start; }
+.cheat-col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.cheat-masonry.single .cheat-col { width: 100%; }
+.cheat-card {
+  min-width: 0; padding: clamp(14px, 1.5vw, 22px); background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--line) 84%, var(--secondary));
+  border-radius: var(--radius); overflow-wrap: anywhere;
+}
+.cheat-card h2 { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 20px; line-height: 1.4; letter-spacing: -.015em; }
+.cheat-card h2 small { display: block; color: var(--primary); font-size: 13px; margin-bottom: 4px; }
+.cheat-card .prose { font-size: 15px; }
+.cheat-card .prose p { margin: 8px 0; }
+.cheat-card .code-block, .cheat-card .table-wrap { margin: 14px 0; border-radius: 6px; }
+.cheat-card .code-block pre.shiki { font-size: 13.5px; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cheat-card .prose table { font-size: 14px; line-height: 1.55; }
+.cheat-card .prose th { background: var(--bg); }
+.cheat-card .prose table:has(th:nth-child(3)) { min-width: 420px; }
+.cheat-card .prose td code:not(pre code) { overflow-wrap: normal; }
+.cheat-card .table-wrap { scrollbar-width: thin; }
+.cheat-card .prose tbody tr:hover { background: var(--bg); }
+.cheat-card .prose td, .cheat-card .prose th { overflow-wrap: normal; }
+.cheat-card .prose tr:last-child td { border-bottom: none; }
+@media (max-width: 640px) {
+  .cheat-card { padding: 12px; }
+  .cheat-card h2 { font-size: 18px; }
+  .cheat-col { gap: 18px; }
+}
+.prose td code:not(pre code) { padding: 1px 5px; font-size: .92em; overflow-wrap: anywhere; }
+.cheat-card .prose th, .cheat-card .prose td { padding: 8px 10px; }
+.cheat-card .callout { margin: 14px 0 0; padding: 10px 14px; background: var(--bg); }
+.cheat-card .callout .prose { font-size: 14px; }
+.cheat-card .callout ul { margin: 4px 0; padding-left: 18px; }
+
+@media (max-width: 640px) {
+  .pager { grid-template-columns: 1fr; }
+  .pager-card.right { grid-column: 1; }
+  .section-head { gap: 6px; }
+  .section-head .p-button { flex-shrink: 0; }
+  .section-head h2 { min-width: 0; font-size: 19px; }
+  .sec-count { display: none; }
+  .doc-toolbar .p-button-label { display: none; }
+}
+.doc-intro { margin: 0 0 22px; overflow-wrap: anywhere; }
+.doc-intro .callout { margin: 10px 0; }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media(max-width:620px){
+ .cheat-card .prose table:has(th:nth-child(3)){ min-width:0 }
+ .cheat-card .prose table:has(th:nth-child(3)) :is(table,tbody,tr,td){display:block}
+ .cheat-card .prose table:has(th:nth-child(3)) thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+ .cheat-card .prose table:has(th:nth-child(3)) td{display:grid;grid-template-columns:30% minmax(0,1fr);gap:8px;overflow-wrap:anywhere;border:none;padding:5px 9px}
+ .cheat-card .prose table:has(th:nth-child(3)) td::before{content:attr(data-label);color:var(--secondary);font-size:13px}
+ .cheat-card .prose tr + tr{border-top:1px solid var(--line)}
+ .cheat-card .prose td code:not(pre code){overflow-wrap:anywhere}
+}

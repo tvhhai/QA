@@ -1,0 +1,17 @@
+{
+  "01-kieu-du-lieu": ["double x = 7.0 / 2;", "const x = 7 / 2;"],
+  "02-dieu-khien": ["for (String s : names) { ... }", "for (const s of names) { ... }"],
+  "03-mang-string": ["int[] ids = {1, 2};", "const ids = [1, 2];"],
+  "04-string": ["\"QA\".equals(name)", "name === \"QA\""],
+  "05-method": ["int sum(int a, int b) { return a+b; }", "const sum = (a:number,b:number) => a+b;"],
+  "06-oop": ["new LoginPage(page)", "new LoginPage(page)"],
+  "07-ke-thua": ["class Form extends Page {}", "class Form extends Page {}"],
+  "08-collections": ["map.put(\"id\", 7);", "map.set(\"id\", 7);"],
+  "09-generics": ["List<String> names", "Array<string>"],
+  "10-java-hien-dai": ["String x = name == null ? \"QA\" : name;", "const x = name ?? \"QA\";"],
+  "11-stream": ["ids.stream().filter(i -> i > 0).toList()", "ids.filter(i => i > 0)"],
+  "12-exception": ["throw new IllegalArgumentException(\"id\");", "throw new TypeError(\"id\");"],
+  "13-ngay-gio": ["Instant.now().toEpochMilli()", "Date.now()"],
+  "14-file-json": ["mapper.readTree(json)", "JSON.parse(json)"],
+  "15-junit-maven": ["mvn test", "npm test"]
+}

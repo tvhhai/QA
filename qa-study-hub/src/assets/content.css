@@ -1,0 +1,91 @@
+/* nội dung markdown */
+.prose { font-size: 16px; }
+.prose h3 { font-size: 18px; margin: 26px 0 8px; letter-spacing: -.01em; padding-left: 10px; border-left: 3px solid var(--primary); line-height: 1.4; }
+.prose p { margin: 10px 0; }
+.prose ul, .prose ol { padding-left: 24px; margin: 10px 0; }
+.prose li { margin: 4px 0; }
+.prose code:not(pre code) {
+  font-family: var(--font-mono); font-size: .88em; padding: 2px 7px; border-radius: 6px;
+  background: var(--inline-code); color: var(--inline-code-text);
+}
+/* XPath trong câu: nền trung tính + viền, từng phần có màu riêng */
+.prose code.xp:not(pre code) { background: var(--code-chip); color: var(--tk-tag); box-shadow: inset 0 0 0 1px var(--code-chip-line); }
+.prose strong { font-weight: 650; color: var(--text); }
+.prose blockquote { margin: 14px 0; padding: 4px 16px; border-left: 4px solid var(--primary); background: var(--primary-soft); border-radius: 0 10px 10px 0; color: var(--text); }
+.table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.prose th { background: var(--bg); text-align: left; font-weight: 700; font-size: .92em; color: var(--secondary); text-transform: none; }
+.prose tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.prose tbody tr:hover td { background: var(--primary-soft); }
+.prose th, .prose td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose tr:last-child td { border-bottom: 0; }
+
+/* code */
+.code-block { margin: 14px 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--code-bg); }
+.code-head { display: flex; flex-wrap: wrap; overflow-wrap: anywhere; align-items: center; justify-content: space-between; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); font: 600 11.5px var(--font-mono); color: var(--secondary); letter-spacing: .02em; }
+.out-block { margin: -8px 0 16px; border: 1px solid color-mix(in srgb, var(--success) 35%, var(--line)); border-radius: 0 0 12px 12px; overflow: hidden; background: color-mix(in srgb, var(--success) 6%, var(--code-bg)); }
+.out-head { display: flex; align-items: center; gap: 7px; padding: 5px 14px; font: 600 11.5px var(--font-mono); color: var(--success); letter-spacing: .04em; border-bottom: 1px dashed var(--line); }
+.out-head i { font-size: 10px; }
+.out-block pre { margin: 0; padding: 10px 16px; overflow-x: auto; font: 13.5px/1.6 var(--font-mono); white-space: pre; color: var(--text); }
+.code-lang { font-weight: 600; }
+.copy-btn { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; font: 600 12px var(--font-sans); text-transform: none; letter-spacing: 0; padding: 4px 10px; border-radius: 8px; color: var(--secondary); }
+.copy-btn:focus-visible { outline: 2px solid var(--primary); }
+.copy-btn:hover { background: var(--primary-soft); color: var(--primary); }
+.code-block pre.xp-block, .code-block pre.shiki { margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: transparent !important; font: 14px/1.72 var(--font-mono); tab-size: 4; }
+
+/* callout */
+.callout { margin: 18px 0; padding: 10px 16px; border-left: 3px solid var(--secondary); background: var(--card); overflow-wrap: anywhere; }
+.callout.warn, .callout.danger { border-color: var(--primary); }
+.callout.warn .co-title { color: var(--warning); }
+.callout.danger .co-title { color: var(--danger); }
+.callout .co-title { font-weight: 800; margin-bottom: 2px; }
+.callout .co-body :first-child { margin-top: 0; }
+.callout .co-body :last-child { margin-bottom: 0; }
+/* diagram */
+.diagram { margin: 18px 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); }
+.diagram-canvas { width: 100%; }
+.diagram figcaption { display: flex; gap: 8px; align-items: center; padding: 8px 14px; font-size: 12.5px; color: var(--secondary); border-top: 1px solid var(--line); background: var(--card); }
+
+/* exercise */
+.exercise { margin: 24px 0; padding: 18px clamp(12px, 2vw, 22px); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 64px; }
+.ex-head small { font-size: 14px; color: var(--secondary); }
+.completion { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; font-weight: 600; margin-right: auto; min-height: 40px; }
+.completion input { accent-color: var(--primary); width: 18px; height: 18px; margin: 0; }
+@media (max-width: 640px) { .completion { width: 100%; } }
+.ex-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ex-head h3 { margin: 0; font-size: 17px; flex: 1; }
+.ex-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.hint-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.hint-list li { border-left: 2px solid var(--primary); padding: 6px 14px; font-size: 15px; }
+.hint-list li b { color: var(--primary); margin-right: 6px; }
+
+/* java file panel */
+.files-panel { margin-top: 8px; }
+.how-to { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: 10px; margin: 12px 0; }
+.how-to .step { display: flex; gap: 12px; align-items: flex-start; }
+.how-to .step > b { width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-size: 13px; }
+
+/* utility */
+.empty { text-align: center; padding: 60px 20px; color: var(--secondary); }
+.empty i { font-size: 42px; display: block; margin-bottom: 10px; opacity: .6; }
+
+@media (max-width: 1280px) { .toc { display: none; } }
+@media (max-width: 640px) {
+  .brand span.brand-text { display: none; }
+}
+
+/* Code hiện đúng ký tự gõ: không gộp != thành ≠, -> thành →, => thành ⇒ */
+code, pre, kbd, samp, input, textarea, .xp-mono { font-feature-settings: "liga" 0, "calt" 0; }
+
+/* ═════════ Tô cú pháp XPath (dùng chung: câu, khối code, phòng thử) ═════════ */
+.tk-axis { color: var(--tk-axis); font-weight: 600; }
+.tk-fn { color: var(--tk-fn); }
+.tk-attr { color: var(--tk-attr); }
+.tk-str { color: var(--tk-str); }
+.tk-num { color: var(--tk-num); }
+.tk-kw { color: var(--tk-kw); font-weight: 600; }
+.tk-op { color: var(--tk-op); }
+.tk-br { color: var(--tk-op); }
+.tk-tag { color: var(--tk-tag); font-weight: 600; }
+.xp-block { white-space: pre; color: var(--text); }
+
