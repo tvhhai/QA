@@ -4,23 +4,40 @@ import { storeToRefs } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useStorage } from '@vueuse/core'
+import SpeakingPractice from '@/features/interview/SpeakingPractice.vue'
 import bank from '@/content/interview.json'
 
 const route = useRoute()
 const language = useStorage('qa-interview-language', 'both')
-const {saved} = storeToRefs(useProgress())
+const progress=useProgress()
+const {saved}=storeToRefs(progress)
 const modes = [['en','English'], ['vi','Tiếng Việt'], ['both','Song ngữ']]
 const topics = bank.map(t => ({
   ...t, questions:t.questions.map(q => ({...q, id:t.id + '-' + q.key, topic:t.title}))
 }))
 const all = topics.flatMap(t => t.questions)
 const marked = computed(() => all.filter(q => saved.value.includes(q.id)))
+const due=computed(()=>all.filter(q=>(progress.reviews['itv-'+q.id]?.due??0)<=Date.now()))
+const session=ref(due.value.slice().sort(()=>Math.random()-.5).slice(0,5))
+const turn=ref(0)
+const practicing=ref(false)
+function judge(ok:boolean){
+ const id=card.value.id
+ progress.grade('itv-'+id,ok)
+ if(ok===saved.value.includes(id))toggle(id)
+ turn.value++
+}
+function start(){
+ session.value=due.value.slice().sort(()=>Math.random()-.5).slice(0,5)
+ turn.value=0
+ practicing.value=true
+}
 const group = computed(() => route.params.topic === 'saved'
   ? { id:'saved', title:'Cần luyện thêm', questions:marked.value }
   : topics.find(t => t.id === route.params.topic) ?? topics[0])
 const pool = computed(() => group.value.questions)
 const index = computed(() => Math.max(0,pool.value.findIndex(q => q.id === route.params.question)))
-const card = computed(() => pool.value[index.value])
+const card = computed(() => practicing.value?session.value[turn.value]:pool.value[index.value])
 const revealed = ref(false)
 const path = (i:number) => '/phong-van/' + group.value.id + '/' + pool.value[i].id
 watch(card, () => { revealed.value = false })
@@ -38,14 +55,20 @@ function toggle(id:string) {
       </div>
     </header>
     <p>{{ all.length }} câu hỏi. Chọn một chủ đề, dùng ba từ khóa để nói thành câu rồi đối chiếu với câu mẫu.</p>
-    <nav aria-label="Chủ đề phỏng vấn">
+    <nav @click="practicing=false" aria-label="Chủ đề phỏng vấn">
       <RouterLink v-for="t in topics" :key="t.id" :to="'/phong-van/'+t.id" :class="{active:group.id === t.id}">{{ t.title }} <small>{{ t.questions.length }}</small></RouterLink>
       <RouterLink to="/phong-van/saved" :class="{active:group.id === 'saved'}"><i class="pi pi-bookmark"></i> Cần luyện thêm {{ marked.length }}</RouterLink>
     </nav>
-    <template v-if="card">
+    <div class="mock">
+      <button v-if="!practicing && due.length" @click="start">Phỏng vấn thử · {{Math.min(5,due.length)}} câu trộn</button>
+      <button v-if="practicing" @click="practicing=false">Về chủ đề</button>
+      <small>{{due.length}} câu mới hoặc đến hạn</small>
+    </div>
+    <p v-if="practicing && !card" role="status">Đã luyện {{session.length}} câu. Các câu chưa nhớ nằm trong Cần luyện thêm.</p>
+    <template v-else-if="card">
       <article>
         <div class="line">
-          <span>{{ card.topic }} · Câu {{ index+1 }} / {{ pool.length }}</span>
+          <span>{{ card.topic }} · Câu {{ (practicing?turn:index)+1 }} / {{ practicing?session.length:pool.length }}</span>
           <button :aria-pressed="saved.includes(card.id)" @click="toggle(card.id)">
             <i :class="saved.includes(card.id) ? 'pi pi-bookmark-fill' : 'pi pi-bookmark'"></i>
             {{ saved.includes(card.id) ? 'Bỏ lưu' : 'Luyện lại' }}
@@ -55,7 +78,8 @@ function toggle(id:string) {
           <h2 :lang="language === 'vi' ? 'vi' : 'en'">{{ language === 'vi' ? card.vi : card.en }}</h2>
           <p v-if="language === 'both'">{{ card.vi }}</p>
         </div>
-        <div class="words">
+        <SpeakingPractice v-if="language!=='vi'" :key="card.id" :question="card.en" :answer="card.answer" :revealed="revealed"/>
+        <div class="words" v-if="!practicing||revealed">
           <div v-for="[en,vi] in card.words" :key="en">
             <strong v-if="language !== 'vi'" lang="en">{{ en }}</strong>
             <span v-if="language !== 'en'">{{ vi }}</span>
@@ -68,12 +92,16 @@ function toggle(id:string) {
         </div>
         <footer>
           <button class="answer" :aria-expanded="revealed" @click="revealed = !revealed">{{ revealed ? 'Ẩn câu mẫu' : 'Xem câu mẫu' }}</button>
-          <RouterLink v-if="index" :to="path(index-1)">Câu trước</RouterLink>
-          <RouterLink v-if="pool.length > 1" :to="path((index+1)%pool.length)">{{ index+1 === pool.length ? 'Về câu đầu' : 'Câu tiếp' }} <i class="pi pi-angle-right"></i></RouterLink>
+          <template v-if="practicing">
+            <button v-if="revealed" @click="judge(false)">Chưa nhớ</button>
+            <button v-if="revealed" @click="judge(true)">Đã nhớ</button>
+          </template>
+          <RouterLink v-if="!practicing&&index" :to="path(index-1)">Câu trước</RouterLink>
+          <RouterLink v-if="!practicing && pool.length > 1" :to="path((index+1)%pool.length)">{{ index+1 === pool.length ? 'Về câu đầu' : 'Câu tiếp' }} <i class="pi pi-angle-right"></i></RouterLink>
         </footer>
       </article>
-      <h3>{{ group.title }}</h3>
-      <ol>
+      <h3 v-if="!practicing">{{ group.title }}</h3>
+      <ol v-if="!practicing">
         <li v-for="(q,i) in pool" :key="q.id">
           <RouterLink :to="path(i)" :aria-current="q.id === card.id ? 'step' : undefined">
             <span>{{ i+1 }}</span>
@@ -88,6 +116,8 @@ function toggle(id:string) {
 </template>
 
 <style scoped>
+.mock{margin-bottom:12px;color:var(--secondary);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mock button{background:var(--primary-soft);color:var(--primary)}
 .desk { max-width:980px; margin:auto; line-height:1.5; overflow-wrap:anywhere; }
 h1,h2,h3,p,ol { margin:0; }
 h1 { font-size:clamp(26px,4vw,36px); letter-spacing:-.03em; }
