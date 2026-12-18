@@ -38,8 +38,10 @@ Code được build bằng Java 21. Chạy bằng Java 17 sẽ báo `Unsupported
 │   ├── config/ConfigReader.java         đọc cấu hình
 │   ├── driver/DriverManager.java        tạo và đóng trình duyệt
 │   ├── actions/WebUI.java               lớp bọc Playwright
-│   ├── locators/FormLocators.java       chuỗi XPath/CSS
-│   ├── pages/BasePage.java, FormPage.java   page object
+│   ├── locators/FormLocators, HomeLocators   chuỗi XPath/CSS (kiểu chính)
+│   ├── locators/RoleLocators            BẢN THAM KHẢO: lấy theo vai trò
+│   ├── pages/BasePage, FormPage, HomePage    page object (@Step)
+│   ├── pages/RoleFormPage               BẢN THAM KHẢO: page dùng RoleLocators
 │   └── utils/Log.java                   ghi log
 ├── src/main/resources/config.properties cấu hình mặc định
 ├── src/test/java/qa/thucchien/          ===== TEST =====
@@ -47,7 +49,9 @@ Code được build bằng Java 21. Chạy bằng Java 17 sẽ báo `Unsupported
 │   ├── listeners/TestListener.java      log BẮT ĐẦU / PASS / FAIL / TỔNG KẾT
 │   ├── data/                            @DataProvider (đang trống)
 │   └── tests/smoke/, tests/regression/  TEST CASE nằm ở đây
+│                                        (FormSmokeTest TC00, HomeSmokeTest TC01, RoleSmokeTest)
 └── src/test/resources/
+    ├── allure.properties                nơi Allure ghi kết quả
     ├── testng/smoke.xml, regression.xml, all.xml   định nghĩa suite
     └── files/file-one.txt, file-two.txt            file mẫu để upload
 ```
@@ -118,21 +122,26 @@ Dùng `ThreadLocal` để mỗi luồng có trình duyệt riêng. Khi chạy so
 
 ### `WebUI`
 
-Lớp bọc Playwright. Mỗi hàm ghi một dòng `STEP` rồi mới gọi Playwright.
+Lớp bọc Playwright. Mỗi hàm là một **bước**: ghi một dòng `STEP` ra console và một step trong báo cáo Allure, rồi mới gọi Playwright.
 
 | Nhóm | Hàm có sẵn |
 |---|---|
+| Tìm theo vai trò (trả về `Locator`) | `byRole(AriaRole, "tên")`, `byRole(AriaRole, options)`, `byLabel`, `byPlaceholder` |
 | Điều hướng | `navigate(url)`, `title()` |
 | Thao tác | `click`, `doubleClick`, `fill`, `check`, `selectByValue`, `hover`, `uploadFiles` |
 | Đọc | `getText`, `getValue`, `getTexts` (List), `count`, `isChecked` |
 | Kiểm tra (tự chờ) | `verifyTitle`, `verifyText`, `verifyContainsText`, `verifyValue`, `verifyChecked`, `verifyVisible`, `verifyCount` |
 | Kiểm tra giá trị Java | `verifyEquals(actual, expected, "mô tả")` |
 
+`click`, `fill`, `check`, `verifyText`, `verifyValue`, `verifyChecked` có 2 bản: nhận chuỗi XPath/CSS, hoặc nhận `Locator` (dùng cho cách lấy theo vai trò).
+
 Các hàm `verify...` dùng `assertThat` của Playwright: **tự thử lại tới khi đúng hoặc hết `timeout.ms`**, nên không cần sleep. Thiếu thao tác nào (dialog, tab mới, kéo thả...) thì **thêm vào `WebUI`**. Đó cũng là một phần bài tập.
 
-### `BasePage`, `FormPage`, `FormLocators`
+### `BasePage`, `HomePage`, `FormPage`, `FormLocators`
 
 - `BasePage`: việc chung của mọi trang, gồm `openHome()` và `verifyTitle(...)`.
+- `HomePage extends BasePage`: phần chung đầu trang, có `verifyHeader(expectedText)`. Locator `HomeLocators.HEADER` neo theo khối chứa tiêu đề, **không chứa chữ cần kiểm tra**.
+- Mỗi hàm page có `@Step("Nhập tên: {name}")`: trong Allure thành bước cha, `{name}` được thay bằng giá trị thật.
 - `FormPage extends BasePage`: page mẫu cho khối Data Entry Form. Các hàm thao tác `return this` để gọi nối tiếp được:
 
 ```java
@@ -151,9 +160,9 @@ String.format(DAY_BY_LABEL, "Sunday")
 
 - `BaseTest`: mọi class test `extends BaseTest`.
   - `@BeforeMethod`: gọi `DriverManager.start()`, tức mỗi test có trình duyệt mới, sạch cookie.
-  - `@AfterMethod`: nếu test **FAIL** thì chụp ảnh `target/screenshots/<Class>_<method>.png` và lưu trace `target/traces/<Class>_<method>.zip`. Sau đó đóng trình duyệt.
+  - `@AfterMethod`: nếu test **FAIL** thì chụp ảnh `target/screenshots/<Class>_<method>.png` và lưu trace `target/traces/<Class>_<method>.zip`, **đính cả hai vào Allure**. Sau đó đóng trình duyệt.
   - `@Listeners(TestListener.class)`: gắn listener cho mọi test, kể cả khi chạy lẻ bằng `-Dtest`.
-- `TestListener`: in `BẮT ĐẦU`, `PASS (x ms)`, `FAIL ... -> lý do`, và dòng `TỔNG KẾT 'all': pass=.., fail=.., skip=..`.
+- `TestListener`: in `BẮT ĐẦU`, `PASS (x ms)`, `FAIL ... -> lý do`, và dòng `TỔNG KẾT 'all': pass=.., fail=.., skip=..`. Đầu suite ghi `environment.properties` (trình duyệt, URL, Java) cho mục Environment của Allure.
 
 ### `testng/*.xml` và `pom.xml`
 
@@ -214,6 +223,9 @@ cd C:\Users\tvhhai\Desktop\WorkSpace\QA\03-playwright-thuc-chien
 | Đổi trình duyệt | `mvn test -Dbrowser=firefox` (cần cài firefox, xem README) |
 | Mạng chậm | `mvn test "-Dtimeout.ms=30000"` |
 | Xoá kết quả cũ rồi chạy | `mvn clean test` |
+| Báo cáo Allure, mở luôn trình duyệt | `mvn allure:serve` (Ctrl+C để tắt) |
+| Chỉ sinh thư mục báo cáo Allure | `mvn allure:report` |
+| Bản tham khảo lấy theo vai trò | `mvn test -Dtest=RoleSmokeTest` |
 
 :::tip PowerShell và dấu ngoặc kép
 Tham số có `#` hoặc tên khoá có dấu `.` thì bọc cả cụm trong ngoặc kép: `"-Dtest=Class#method"`, `"-Dslow.mo.ms=500"`. Không bọc thì PowerShell cắt sai tham số.
@@ -230,6 +242,7 @@ Trong VS Code: cài extension **Test Runner for Java**, mở file test, bấm �
 | `target/surefire-reports/emailable-report.html` | Báo cáo một trang | Gửi người khác |
 | `target/screenshots/*.png` | Ảnh toàn trang lúc fail | Test fail |
 | `target/traces/*.zip` | Trace Playwright lúc fail | Test fail mà chưa rõ lý do |
+| Allure (`mvn allure:serve`) | Báo cáo đẹp, từng bước, ảnh + trace đính kèm | Xem tổng thể, gửi người khác |
 
 **Mở trace**: vào https://trace.playwright.dev rồi kéo file `.zip` vào. Trace được đọc ngay trong trình duyệt, không gửi lên server. Trong trace có: từng bước đã chạy, ảnh DOM trước/sau mỗi bước, console, network, và dòng lỗi.
 
@@ -261,6 +274,88 @@ Remove-Item Env:PWDEBUG
 
 Chỉ log thường chưa đủ với test giao diện: log cho biết fail ở bước nào, nhưng trace mới cho biết vì sao (popup che, trang chưa tải xong, locator trúng phần tử khác...).
 
+## Báo cáo Allure {#thuc-chien-s12}
+
+Allure là báo cáo HTML có từng bước, ảnh, biểu đồ. Framework công ty ở M5 cũng dùng Allure.
+
+**Cách hoạt động:**
+
+```text
+mvn test          -> allure-testng tự gắn vào TestNG, ghi JSON vào target/allure-results/
+mvn allure:serve  -> đọc target/allure-results/, sinh HTML, mở trình duyệt
+```
+
+Lần đầu `allure:serve` hoặc `allure:report`, Maven tải công cụ Allure về (vài phút). File `target/site/allure-maven-plugin/index.html` **không mở bằng double click được** (trình duyệt chặn đọc file cục bộ), phải dùng `allure:serve`.
+
+**Trong báo cáo, xem ở đâu:**
+
+| Mục | Có gì |
+|---|---|
+| Overview | Tổng pass/fail, mục **Environment** (trình duyệt, headless, URL, Java) |
+| Suites | Cây suite → class → test, màu xanh/đỏ |
+| Một test → Execution → Test body | Các bước `@Step` của page, bên trong là bước của WebUI. Bước lỗi màu đỏ |
+| Một test fail → Tear down | **Ảnh lúc fail** và **trace** (tải về, mở ở trace.playwright.dev) |
+| Khung đỏ trên cùng | Lỗi: `Expected: ... Received: ...` |
+
+Ví dụ phần Execution của TC00R:
+
+```text
+✔ Mở trang chủ
+   ✔ Mở https://testautomationpractice.blogspot.com/
+✔ Nhập tên: Hai Tran
+   ✔ Nhập 'Hai Tran' vào Locator@internal:attr=[placeholder="Enter Name"]
+```
+
+**Đã cấu hình gì trong `pom.xml`:**
+
+| Phần | Để làm gì |
+|---|---|
+| `allure-testng` | Ghi kết quả TestNG cho Allure |
+| `aspectjweaver` + `-javaagent` trong `argLine` | Bắt buộc để `@Step` trên hàm page hoạt động. Thiếu thì báo cáo không có bước của page |
+| `maven.compiler.parameters=true` | Giữ tên tham số, để `{name}` trong `@Step` được thay bằng giá trị |
+| Plugin `allure-maven` | Lệnh `allure:serve`, `allure:report` |
+
+:::warn Kết quả cũ bị dồn lại
+`target/allure-results/` giữ kết quả mọi lần chạy cho tới khi xoá. Muốn báo cáo chỉ có lần chạy mới nhất thì dùng `mvn clean test`.
+:::
+
+## Hai cách lấy phần tử: XPath và vai trò {#thuc-chien-s13}
+
+Dự án dùng **XPath làm chính** (giống framework M5). Có thêm một **bản tham khảo lấy theo vai trò** (role) làm lại TC00 và TC01 để học song song.
+
+| | XPath (chính) | Vai trò (tham khảo) |
+|---|---|---|
+| Locator | `FormLocators`, `HomeLocators`: hằng `String` | `RoleLocators`: hàm trả về `Locator` |
+| Page | `FormPage`, `HomePage` | `RoleFormPage` (cùng tên hàm) |
+| Test | `FormSmokeTest`, `HomeSmokeTest` | `RoleSmokeTest` |
+
+Cùng một phần tử, hai cách viết:
+
+| Phần tử | XPath | Vai trò |
+|---|---|---|
+| Tiêu đề trang | `//div[contains(@class,'titlewrapper')]//h1` | `byRole(AriaRole.HEADING, new Page.GetByRoleOptions().setLevel(1))` |
+| Ô Name | `#name` | `byPlaceholder("Enter Name")` |
+| Radio Male | `//label[normalize-space()='Male']/preceding-sibling::input[@type='radio'][1]` | `byRole(AriaRole.RADIO, "Male")` |
+| Checkbox Sunday | `//label[normalize-space()='Sunday']/preceding-sibling::input[@type='checkbox'][1]` | `byRole(AriaRole.CHECKBOX, "Sunday")` |
+
+**Vì sao ô Name không dùng `byLabel("Name:")`?** Trên trang này `<label for="textbox">` trỏ tới id không tồn tại, nên label không gắn với ô nhập. Playwright tìm theo label sẽ không thấy. Đây là lỗi HTML thật hay gặp, phải đổi sang placeholder. Radio và checkbox có `for` đúng id nên tìm theo tên được.
+
+**`setExact(true)`**: mặc định Playwright so tên **chứa** chữ, không phân biệt hoa thường. `byRole(RADIO, "Male")` sẽ khớp cả "Female" và báo `strict mode violation`. `WebUI.byRole` đã bật exact sẵn.
+
+**Luật vẫn giữ:** hàm *verify* không đưa chữ cần kiểm tra vào locator. Tiêu đề tìm theo `HEADING` + level, rồi mới `verifyText`. Đưa vào `setName("...")` thì khi sai sẽ ra `TimeoutError` thay vì `Expected / Received`.
+
+| | XPath | Vai trò |
+|---|---|---|
+| Ưu | Tìm được mọi thứ, kể cả HTML viết ẩu. Framework công ty dùng | Đọc như người dùng thấy. Ít gãy khi đổi class/div |
+| Nhược | Dài, dễ gãy khi đổi cấu trúc | Phụ thuộc HTML chuẩn (label, role). Trang viết ẩu thì không dùng được |
+| Khi nào | Mặc định ở dự án theo framework M5 | Trang có HTML chuẩn, dự án Playwright thuần |
+
+Chạy thử hai bản rồi so log:
+
+```powershell
+mvn test "-Dtest=FormSmokeTest,RoleSmokeTest"
+```
+
 ## Quy trình thêm một test case {#thuc-chien-s8}
 
 Lấy ví dụ **TC08 BookTable** trong `BAI-TAP.md`:
@@ -275,6 +370,8 @@ Lấy ví dụ **TC08 BookTable** trong `BAI-TAP.md`:
 
 Tự kiểm tra trước khi coi là xong:
 - File test không có `page.locator`, `Thread.sleep` hay chuỗi XPath.
+- Locator dùng để *tìm*, không chứa chữ cần *kiểm tra*. Thử đổi chữ mong đợi cho sai: lỗi phải ra `Expected / Received`, không phải `TimeoutError`.
+- Hàm page có `@Step` mô tả bằng lời nghiệp vụ.
 - Page không gọi `DriverManager.page()` hay Playwright trực tiếp.
 - `description` bắt đầu bằng mã TC, có `groups`.
 - Đọc log của test lên được như các bước test case thủ công.
@@ -310,5 +407,7 @@ Tự kiểm tra trước khi coi là xong:
 | Why a WebUI wrapper? | Every action is logged in one place, and if the Playwright API changes we fix one class instead of every page. |
 | How do you run tests in parallel safely? | Each thread gets its own Playwright, browser, context and page through ThreadLocal, and tests share no static state. |
 | How do you debug a failure on CI? | I read the log to find the failing step, then the screenshot, then the Playwright trace, which shows the DOM, network and console at each step. |
+| XPath or role locators? | Role locators read like the user sees the page and break less when the layout changes, but they need proper HTML. XPath works everywhere. I follow the project's rule; our framework uses XPath. |
+| Why is your report Allure? | It shows each step, the failure message, and the screenshot and trace attached to a failed test, so anyone can see why it failed without running it again. |
 | Smoke vs regression? | Smoke is a small set of critical checks run first and fast. Regression is the full set that checks nothing old is broken. I separate them with TestNG groups and suite files. |
 | Why no Thread.sleep? | A fixed wait is too short on a slow run and wastes time on a fast one. Web-first assertions retry until the condition is true or the timeout ends. |

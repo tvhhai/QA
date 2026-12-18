@@ -13,16 +13,18 @@ Dự án test tự động cho https://testautomationpractice.blogspot.com/, b�
 ├── src/main/java/qa/thucchien/     ===== FRAMEWORK =====
 │   ├── config/ConfigReader         đọc config.properties, cho ghi đè bằng -D
 │   ├── driver/DriverManager        tạo/đóng Playwright, Browser, Context, Page (ThreadLocal)
-│   ├── actions/WebUI               lớp bọc Playwright: click, fill, verify... có ghi log
-│   ├── locators/FormLocators       chỉ chứa chuỗi XPath/CSS
-│   ├── pages/BasePage, FormPage    page object: thao tác nghiệp vụ + verify
+│   ├── actions/WebUI               lớp bọc Playwright: click, fill, verify... ghi log + step Allure
+│   ├── locators/FormLocators, HomeLocators   chuỗi XPath/CSS (kiểu chính)
+│   ├── locators/RoleLocators       BẢN THAM KHẢO: lấy theo vai trò (getByRole...)
+│   ├── pages/BasePage, FormPage, HomePage    page object: thao tác nghiệp vụ + verify (@Step)
+│   ├── pages/RoleFormPage          BẢN THAM KHẢO: page dùng RoleLocators
 │   └── utils/Log                   log có giờ + tên luồng
 ├── src/main/resources/config.properties
 ├── src/test/java/qa/thucchien/     ===== TEST =====
 │   ├── base/BaseTest               @BeforeMethod mở trình duyệt, @AfterMethod chụp ảnh/trace nếu fail
 │   ├── listeners/TestListener      log BẮT ĐẦU / PASS / FAIL / TỔNG KẾT
 │   ├── data/                       (trống) đặt @DataProvider ở đây
-│   └── tests/smoke, tests/regression
+│   └── tests/smoke (FormSmokeTest, HomeSmokeTest, RoleSmokeTest), tests/regression
 └── src/test/resources/
     ├── testng/smoke.xml, regression.xml, all.xml
     └── files/file-one.txt, file-two.txt     file mẫu để upload
@@ -69,8 +71,41 @@ Chạy trong VS Code: cài extension **Test Runner for Java**, mở file test, b
 | `target/surefire-reports/emailable-report.html` | Báo cáo gọn một trang |
 | `target/screenshots/<Class>_<method>.png` | Ảnh toàn trang lúc test **fail** |
 | `target/traces/<Class>_<method>.zip` | Trace Playwright lúc test **fail** |
+| `target/allure-results/` | Dữ liệu thô cho báo cáo Allure (JSON). Không mở trực tiếp |
 
 Mở trace: vào https://trace.playwright.dev rồi kéo file `.zip` vào. Trace được đọc ngay trong trình duyệt của bạn, không gửi lên server. Trace cho xem lại từng bước, ảnh DOM trước/sau mỗi thao tác, console và network.
+
+## Báo cáo Allure
+
+Allure là báo cáo HTML đẹp, framework công ty ở M5 cũng dùng. Mỗi lần `mvn test` sẽ tự ghi dữ liệu vào `target/allure-results/`. Sau đó sinh báo cáo:
+
+| Việc | Lệnh |
+|---|---|
+| Sinh báo cáo **và mở luôn** trình duyệt | `mvn allure:serve` (Ctrl+C để tắt) |
+| Chỉ sinh ra thư mục HTML | `mvn allure:report` → `target/site/allure-maven-plugin/index.html` |
+
+Lần đầu chạy, Maven sẽ tải công cụ Allure về (mất vài phút). File `index.html` **không mở bằng double click được** (trình duyệt chặn đọc file cục bộ), phải dùng `allure:serve`.
+
+Trong báo cáo có:
+- **Suites**: cây suite → class → test, màu xanh/đỏ.
+- **Execution** của từng test: các bước `@Step` của page (ví dụ "Nhập tên: Hai Tran"), bên trong là bước của WebUI. Bước lỗi hiện đỏ.
+- **Tear down** của test fail: đính kèm **ảnh lúc fail** và **trace** (tải về rồi mở ở trace.playwright.dev).
+- **Environment** ở trang Overview: trình duyệt, headless, URL, phiên bản Java.
+
+Báo cáo chỉ gồm dữ liệu của các lần chạy còn trong `target/allure-results/`. Dùng `mvn clean test` để chỉ giữ lần chạy mới nhất.
+
+## Hai cách lấy phần tử: XPath và vai trò (role)
+
+Dự án dùng **XPath làm chính** (giống framework M5). Bản tham khảo lấy theo vai trò để học song song, cùng làm TC00 và TC01:
+
+| | XPath (chính) | Vai trò (tham khảo) |
+|---|---|---|
+| Locator | `locators/FormLocators`, `HomeLocators` (hằng String) | `locators/RoleLocators` (hàm trả về `Locator`) |
+| Page | `FormPage`, `HomePage` | `RoleFormPage` |
+| Test | `FormSmokeTest`, `HomeSmokeTest` | `RoleSmokeTest` |
+| Chạy | `mvn test -Dtest=FormSmokeTest` | `mvn test -Dtest=RoleSmokeTest` |
+
+Chạy cả hai rồi so log: cùng các bước, chỉ khác dòng locator.
 
 ## Cấu hình
 
