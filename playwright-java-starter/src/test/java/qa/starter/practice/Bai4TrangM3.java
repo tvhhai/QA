@@ -29,8 +29,8 @@ public class Bai4TrangM3 {
      *   -> "Automation Testing Practice"
      */
     static String openAndGetTitle(Page page) {
-        // TODO: page.navigate(URL); return page.title();
-        return "";
+        page.navigate(URL); 
+        return page.title();
     }
 
     /**
@@ -40,8 +40,12 @@ public class Bai4TrangM3 {
      *   XPath ngày: //label[normalize-space()='Sunday']/preceding-sibling::input[1]
      */
     static String fillForm(Page page, String name, String phone, String address, String day) {
-        // TODO: fill 3 ô; page.locator("#female").check(); page.locator(String.format("//label[normalize-space()='%s']/preceding-sibling::input[1]", day)).check(); return page.locator("#name").inputValue();
-        return "";
+        page.locator("#name").fill(name);
+        page.locator("#phone").fill(phone);
+        page.locator("#textarea").fill(address);
+        page.locator("#female").check();
+        page.locator(String.format("//label[normalize-space()='%s']/preceding-sibling::input[1]", day)).check();
+        return page.locator("#name").inputValue();
     }
 
     /**

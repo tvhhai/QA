@@ -14,6 +14,7 @@ list.forEach(System.out::println);
 ```
 
 :::tip Mẹo
+- Cần đầy đủ hàm, Collectors, `groupingBy` giữ thứ tự, stream trên `String`/`int[]`: xem trang **Stream API: toàn bộ cú pháp cần nhớ** (nhóm Tham khảo).
 - Stream không sửa list gốc; kết quả nằm ở giá trị trả về.
 - `toList()` (Java 16+) trả list bất biến; cần sửa tiếp thì dùng `collect(Collectors.toList())`.
 :::

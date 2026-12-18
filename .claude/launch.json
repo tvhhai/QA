@@ -4,8 +4,29 @@
     {
       "name": "qa-study-hub",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "qa-study-hub", "run", "dev", "--", "--port", "5173", "--strictPort"],
+      "runtimeArgs": [
+        "--prefix",
+        "qa-study-hub",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
       "port": 5173
+    },
+    {
+      "name": "allure-report",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5055",
+        "--directory",
+        "03-playwright-thuc-chien/target/site/allure-maven-plugin"
+      ],
+      "port": 5055
     }
   ]
 }

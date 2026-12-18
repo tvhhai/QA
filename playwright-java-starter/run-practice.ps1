@@ -10,6 +10,11 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
+# Ép console sang UTF-8 để tiếng Việt và ✓/✗ không bị vỡ chữ
+chcp 65001 | Out-Null
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
 mvn -o -q test-compile
 if ($LASTEXITCODE -ne 0) { Write-Host 'Biên dịch lỗi, xem dòng lỗi ở trên.' -ForegroundColor Red; exit 1 }
 

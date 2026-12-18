@@ -175,6 +175,14 @@ public final class WebUI {
         step("Kiểm tra " + target + " đã tick", () -> assertThat(target).isChecked());
     }
 
+    public static void verifyNotChecked(String selector) {
+        verifyNotChecked(find(selector));
+    }
+
+    public static void verifyNotChecked(Locator target) {
+        step("Kiểm tra " + target + " chưa tick", () -> assertThat(target).not().isChecked());
+    }
+
     public static void verifyVisible(String selector) {
         Locator target = find(selector);
         step("Kiểm tra " + target + " hiển thị", () -> assertThat(target).isVisible());
