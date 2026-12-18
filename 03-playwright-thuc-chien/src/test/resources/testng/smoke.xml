@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Smoke: các TC quan trọng nhất, chạy nhanh trước khi chạy cả bộ -->
+<suite name="smoke" parallel="none" verbose="1">
+  <test name="smoke">
+    <groups><run><include name="smoke"/></run></groups>
+    <packages>
+      <package name="qa.thucchien.tests.*"/>
+    </packages>
+  </test>
+</suite>
