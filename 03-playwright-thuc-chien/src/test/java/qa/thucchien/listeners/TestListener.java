@@ -3,13 +3,36 @@ package qa.thucchien.listeners;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+import qa.thucchien.config.ConfigReader;
 import qa.thucchien.utils.Log;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 /**
  * In ra đầu/cuối mỗi test và bảng tổng kết cuối suite.
  * Gắn cho mọi test bằng @Listeners ở BaseTest.
+ * Đầu suite: ghi environment.properties để báo cáo Allure hiện mục "Environment".
  */
 public class TestListener implements ITestListener {
+
+    @Override
+    public void onStart(ITestContext context) {
+        Path file = Paths.get("target", "allure-results", "environment.properties");
+        String content = "Browser=" + ConfigReader.browser() + "\n"
+                + "Headless=" + ConfigReader.headless() + "\n"
+                + "Base.URL=" + ConfigReader.baseUrl() + "\n"
+                + "Java=" + System.getProperty("java.version") + "\n"
+                + "Suite=" + context.getSuite().getName() + "\n";
+        try {
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, content);
+        } catch (IOException e) {
+            Log.info("Không ghi được environment.properties: " + e.getMessage());
+        }
+    }
 
     @Override
     public void onTestStart(ITestResult result) {

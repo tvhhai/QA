@@ -1,5 +1,6 @@
 package qa.thucchien.pages;
 
+import io.qameta.allure.Step;
 import qa.thucchien.actions.WebUI;
 import qa.thucchien.config.ConfigReader;
 
@@ -11,10 +12,12 @@ import qa.thucchien.config.ConfigReader;
 public abstract class BasePage {
 
     /** Mở trang chủ của site (base.url trong config). */
+    @Step("Mở trang chủ")
     public void openHome() {
         WebUI.navigate(ConfigReader.baseUrl());
     }
 
+    @Step("Kiểm tra tiêu đề tab = {expected}")
     public void verifyTitle(String expected) {
         WebUI.verifyTitle(expected);
     }
