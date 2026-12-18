@@ -345,6 +345,8 @@ Families: 2xx success, 3xx redirect, 4xx client error, 5xx server error.
 429 = too many requests: wait for the Retry-After header, then retry.
 ```
 
+Ảnh đề lần 2 (API-EXAM-06) bị cắt sau dòng 16: thấy được nhãn 2xx, 401, 403, 429 và 4xx còn lại, nhưng **không thấy** nhánh 5xx, 302 và `main`. Dòng output ở trên (gồm `503=SERVER_BUG`, `302=UNEXPECTED`, dấu `|`, thứ tự code) lấy từ barem, chưa đối chiếu được với ảnh.
+
 ## Câu mới ở lần 2 (N1 đến N7) {#m4-de-thi-s6}
 
 Trang kết quả không hiện ảnh code của đề, nên đáp án dưới đây viết theo câu hỏi và barem. Chỗ nào phụ thuộc vào code trong ảnh thì có ghi **giả định**. Khi thi, viết giả định ở dòng đầu.
@@ -356,13 +358,13 @@ Lần 2 **mất 3 điểm vì chỉ viết "add the JSON header" mà không vi�
 ```text
 C1 Cause: -d sends Content-Type: application/x-www-form-urlencoded by default.
    The endpoint expects JSON, so it answers 415 Unsupported Media Type. Client mistake, not a server bug.
-C2 Fixed command (same URL and body as in the image):
-   curl -i -v -X POST "https://staging.../api/orders" -H "Content-Type: application/json" -H "X-Api-Key: ***" -d '{"sku":"A1","qty":1}'
+C2 Fixed command (same URL, key and body as in the image, only the Content-Type header is added):
+   curl -i -v -X POST https://staging.shop.example.test/api/v2/orders -H "X-Api-Key: qa-staging-key" -H "Content-Type: application/json" -d '{"sku": "LAMP-01", "quantity": 2}'
 C3 -i prints the status line + response headers. -v prints the request headers actually sent
    (proves the Content-Type), so the bug report is reproducible. Mask X-Api-Key/tokens before pasting.
 ```
 
-URL và body trong lệnh là giả định. Khi thi, chép URL và body từ ảnh đề, chỉ thêm `-H "Content-Type: application/json"`.
+URL, key và body trong lệnh đã đối chiếu với ảnh đề (API-EXAM-10): `.../api/v2/orders`, `qa-staging-key`, `{"sku": "LAMP-01", "quantity": 2}`. Chỉ thêm `-H "Content-Type: application/json"`.
 
 ### N2 (lần 2 Q6). Ma trận test lỗi cho `POST /pets` (Theory) · lần 2: 3/10
 
@@ -496,4 +498,4 @@ Chạy thử từng nhánh:
 | Q10 (API-EXAM-03) | Ảnh dừng ở dòng 16, không thấy dữ liệu `profileU42` và lệnh in | Ghi giả định ở dòng đầu, viết đủ 4 nhãn và giải thích |
 | Q9 (API-EXAM-27) | Ảnh dừng ở dòng 16, không thấy dòng log response | Nêu đủ 3 secret theo barem (header, request body, response body) |
 | Q14 | Lần 1 bỏ trống, chưa chụp đề | Chụp lại ảnh đề để bổ sung output chính xác |
-| N1, N6, N7 | Trang kết quả không có ảnh code, đáp án dựa vào giả định | Chép URL/body, các lệnh gọi, tên hàm client từ ảnh đề rồi áp khung đáp án |
+| N5, N6, N7 | Trang kết quả không có ảnh code, đáp án dựa vào giả định | Chép các lệnh gọi, tên hàm client, định dạng dòng in từ ảnh đề rồi áp khung đáp án |
