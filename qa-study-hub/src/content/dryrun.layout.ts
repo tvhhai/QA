@@ -27,8 +27,17 @@ export const layout: { id: string; title: string; sections: [string, string[]][]
     title: 'Framework',
     sections: [
       ['Playwright', ['adv', 'selenium', 'context', 'methods', 'headless', 'shot']],
-      ['Cấu trúc dự án', ['pom', 'allure', 'data', 'exception', 'testng', 'env', 'parallel']],
+      ['Cấu trúc dự án', ['pom', 'data', 'exception', 'env', 'parallel']],
       ['CI và Git', ['jenkins', 'git']],
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Allure · TestNG',
+    sections: [
+      ['Allure', ['allurewhat', 'allure', 'allureanno', 'allureattach', 'allurerun']],
+      ['TestNG', ['testng', 'order', 'tgattr', 'provider', 'tgassert', 'suite']],
+      ['Method hay dùng', ['common']],
     ],
   },
   {
