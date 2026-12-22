@@ -1,12 +1,36 @@
 ---
 group: m4
 id: m4-de-thi
-title: M4 · Đề thi tổng kết (15 câu / 45 phút)
+title: M4 · Đề thi tổng kết (15 câu / 60 phút)
 icon: pi pi-stopwatch
-summary: 23 câu của đề tổng kết M4 (lần 1 và câu mới ở lần 2), đáp án ngắn viết theo barem C1/C2/C3 của Coach, kèm cách gõ tay nhanh. Lần 1 được 46%, lần 2 được 34%, chủ yếu vì bỏ trống câu và gõ sai.
+summary: 24 câu M4. Bản 60 phút cập nhật đề, đáp án và tiêu chí chấm theo lượt QA ngày 19/12/2026. Các lượt 45 phút được giữ để đối chiếu.
 ---
 
-Đề tổng kết **15 câu, 45 phút**, tức khoảng 3 phút một câu, **không paste, không thoát trang**. Code trong đề là **ảnh tĩnh**: không cuộn, không zoom, không copy được, có câu bị cắt giữa chừng. Mọi thứ phải gõ tay. Mỗi câu 10 điểm, chấm theo **3 tiêu chí C1, C2, C3** (3 hoặc 4 điểm mỗi tiêu chí). Cần **từ 80%** tổng điểm, mỗi chủ đề từ 60%, chủ đề P0 từ 70%.
+**15 câu trong 60 phút** (trung bình 4 phút/câu). Giữ toàn màn hình, không dán từ ngoài. Câu đã nộp sẽ khóa, không thể quay lại. Cần đạt ít nhất **80% tổng điểm**. Với chủ đề có **từ 4 câu**, điểm sàn là 70% cho P0 và 60% cho chủ đề khác. Chủ đề có 1–3 câu chỉ dùng để tự đánh giá.
+
+## Bản 60 phút · 19/12/2026 {#m4-de-thi-s9}
+
+Lượt QA đạt **140/150 (93%)** sau khoảng 48 phút, không dùng clipboard. Cả 15 đề đều đã có trong 24 mục. Dùng mã API-EXAM để tra vì thứ tự thay đổi. Cột “Mục” giữ số thứ tự của tài liệu.
+
+| Câu thi | Mã | Mục | Điểm | Cập nhật |
+|---|---|---|---:|---|
+| 1 | 10 | N1 | 10 | Đã đối chiếu URL, payload, cờ cURL và cách che thông tin. |
+| 2 | 19 | Q3 | 10 | Giữ đáp án về spec dùng lại. |
+| 3 | 12 | N6 | 7 | Đã sửa 5 dòng output. Thiếu đề xuất biên bổ sung mất 3 điểm. |
+| 4 | 16 | Q8 | 7 | Phải assert 201 khi seed dù đề chưa ghi rõ. |
+| 5 | 23 | N9 | 10 | Giữ các kiểm tra schema, items, page và thời gian. |
+| 6 | 13 | Q5 | 10 | Chữ ký hàm đã hiển thị đủ. |
+| 7 | 14 | N8 | 10 | Giữ cách sửa URL và dispose. |
+| 8 | 08 | Q1 | 10 | Đề chưa nêu status thực tế. Ghi rõ giả định tạo thành công trả 201. |
+| 9 | 01 | N4 | 10 | Đã thấy GraphQL body. **REVIEW** vì bỏ ví dụ kiểm thử gRPC vẫn đủ điểm. |
+| 10 | 06 | Q15 | 10 | Đủ 35 dòng. Đề đã hỏi rõ nhóm status và Retry-After. |
+| 11 | 25 | Q2 | 6 | Thiếu sửa JSON parsing mất 4 điểm dù đã giải thích negative test. |
+| 12 | 05 | Q7 | 10 | Gửi status qua query và encode riêng từng giá trị. |
+| 13 | 26 | N7 | 10 | Giữ đúng interface và cleanup. |
+| 14 | 09 | Q13 | 10 | Đề đã hỏi lịch CI và exit code. Viết ý (c) dưới lệnh CLI. |
+| 15 | 28 | Q14 | 10 | Đã đối chiếu bốn dòng và sửa điều kiện che header. |
+
+**Cần kiểm tra lại** mã 03, 27 và 30 vì chưa gặp trong lượt 60 phút. Các ghi nhận lỗi bên dưới thuộc bản cũ trừ khi có chú thích mới.
 
 ## Bài học từ lần thi 1 (46%) {#m4-de-thi-s1}
 
@@ -15,7 +39,7 @@ summary: 23 câu của đề tổng kết M4 (lần 1 và câu mới ở lần 2
 | Bỏ trống Q12 đến Q15 | 40 | Mỗi câu tối đa 3 phút, hết giờ thì sang câu khác. Viết 1 dòng vẫn hơn để trống |
 | Sót ý mà đề có hỏi (Q2, Q3, Q8, Q9, Q10) | khoảng 25 | Trước khi gõ, đếm các ý đề hỏi. Mỗi ý trả lời 1 dòng |
 | Gõ sai: `collectionVaribles`, `setBaseuRL`, `APIresponse`, `ress`, thiếu `;` | khoảng 10 | Tên biến 1 đến 2 chữ cái (`c`, `r`, `t`). Gõ lại khung code mỗi ngày đến khi thuộc |
-| Q11 hết giờ, mới gõ 2 dòng | 10 | Câu code dài làm cuối. Gõ khung `try/finally` trước, các bước sau tính sau |
+| Q11 hết giờ, mới gõ 2 dòng | 10 | Không quay lại được câu trước. Gõ khung `try/finally` trước, các bước sau tính sau |
 
 ## Lần 2 (34%): vì sao chép đáp án mà vẫn sai {#m4-de-thi-s5}
 
@@ -31,7 +55,7 @@ Lần 2 được 51/150. Đề **giữ lại 8 câu** của lần 1 và **thay 7
 
 Rút ra 3 điều:
 
-1. **Đáp án đúng nhưng câu bị bỏ trống thì vẫn 0 điểm.** Lỗi lớn nhất vẫn là hết giờ. Làm câu ngắn và câu đã thuộc trước, câu Write Snippet dài để sau cùng.
+1. **Đáp án đúng nhưng câu bị bỏ trống thì vẫn 0 điểm.** Lỗi lớn nhất vẫn là hết giờ. Tiết kiệm thời gian ở câu ngắn để dành cho câu dài phía sau. Không thể đổi thứ tự.
 2. **Mỗi dòng trong đáp án là một tiêu chí chấm.** Q3 bỏ dòng "Newman exits non-zero" nên mất 3 điểm. Q5 viết "add the JSON header" mà không viết lệnh, nên mất 3 điểm.
 3. **Predict Output phải ghi đúng dòng in ra**, không mô tả định dạng. Q1 chỉ viết "code=LABEL per code" nên mất 4 điểm.
 
@@ -58,6 +82,42 @@ Bảng ứng câu giữa lần 2 và lần 1 (đáp án nằm ở mục tương 
 :::tip Đọc đề tìm barem
 Câu hỏi thường liệt kê sẵn các ý: "(1)... (2)... (3)..." hoặc "explain X, Y **and** why Z". Mỗi ý gần như là một tiêu chí chấm. Ý "why" thường đáng 4 điểm và cũng là ý hay bị quên nhất (Q2, Q10).
 :::
+
+## Lịch sử bản 45 phút · 82% {#m4-de-thi-s7}
+
+**13 câu trùng, 2 câu mới.** Tìm theo mã API-EXAM vì thứ tự thay đổi. Cột đầu là thứ tự lượt QA ngày 18/12/2026. Q1–Q15 trong cột ghi chú thuộc lần 1, N1–N7 thuộc lần 2. N8 và N9 bổ sung bên dưới.
+
+| Lượt QA | API-EXAM | Ghi chú | Điểm /10 | Kết luận và việc cần làm |
+|---|---|---|---:|---|
+| 1 | 08 | Q1 | 10 | Postman chaining. Nên ghi rõ contract tạo đơn trả 201. |
+| 2 | 11 | Q6 | 10 | Đủ sáu ca. Phân biệt thiếu token với thiếu quyền. |
+| 3 | 16 | Q8 | 10 | Đủ dữ kiện. Nên đưa sẵn endpoint danh sách thay cho ảnh import. |
+| 4 | 25 | Q2 | 10 | Đủ dữ kiện để giải thích tại sao client trả raw response. |
+| 5 | 19 | Q3 | 10 | Đủ dữ kiện về REST Assured và tái sử dụng spec. |
+| 6 | 14 | N8 | 10 | Mới. Dòng 16 kết thúc class, đủ code. |
+| 7 | 26 | N7 | 10 | Đủ interface. Đã sửa chữ ký giả định trong ghi chú. |
+| 8 | 06 | Q15 | 3 | **REVIEW · thiếu mã**. Thiếu input, nhánh cuối và lệnh in. |
+| 9 | 13 | Q5 | 10 | **REVIEW · hiển thị**. Chữ ký bị cắt ngang nhưng editor có đủ. |
+| 10 | 01 | N4 | 10 | **REVIEW · hiển thị**. Có thể suy ra GraphQL từ URL, cần hiện cả body. |
+| 11 | 30 | N5 | 6 | **REVIEW · thiếu mã**. Không thấy thứ tự tám thao tác. |
+| 12 | 23 | N9 | 10 | Mới. Cùng nghiệp vụ đơn mở với câu sau, khác công cụ và tiêu chí. |
+| 13 | 09 | Q13 | 7 | **REVIEW · barem**. Hỏi rõ lịch chạy CI và exit code. |
+| 14 | 27 | Q9 | 7 | **REVIEW · ảnh và barem**. Thiếu log response, cần thống nhất cách chấm. |
+| 15 | 03 | Q10 | 0 | **REVIEW · thiếu mã**. Cố ý đảo PUT/PATCH để thử chấm. |
+
+**Giải thích kết quả cũ.** Fundamentals 13/30 chỉ gồm 3 câu nên thuộc diện miễn điểm sàn theo Rules mới. 3/4 là số chủ đề P0 đạt ngưỡng, không phải công thức xét đậu.
+
+### Thời gian thực tế và giới hạn 45 phút
+
+| Nhóm | Đồng hồ còn lại | Đã dùng | Trung bình/câu |
+|---|---|---:|---:|
+| 1–5 | 45:00 → 41:03 | 3:57 | 47 giây |
+| 6–10 | 41:03 → 30:42 | 10:21 | 124 giây |
+| 11–15 | 30:42 → khoảng 10:05 | 20:37 | 247 giây |
+
+Khoảng 7.953 ký tự trong ô trả lời, gồm khung và thụt dòng tự động. Ước tính gõ khoảng 6.900–7.100 ký tự. Bình quân cả bài khoảng 200 ký tự/phút tính cả đọc, sửa và chờ. Nhịp gõ cuối chỉ khoảng 120 ký tự/phút. Lượt QA chủ động giảm tốc, không đại diện cho một người gõ đều từ đầu.
+
+Với 7.000 ký tự và 15 phút đọc, suy nghĩ, sửa và chuyển câu, còn 30 phút nhập liệu. Cần khoảng **233 ký tự/phút**. Ở 150 ký tự/phút chỉ đủ 4.500 ký tự, tương đương khoảng 10 câu có độ dài trung bình. Để kiểm tra mốc 45 phút, đo riêng thời gian đọc đến phím đầu, gõ và sửa, chờ lưu từng câu trên nhóm học viên. Ghi riêng 4 câu xác minh sau nộp, mỗi câu tối đa 2 phút. Lượt này cả bốn hỏi về null hoặc rỗng ở câu 1–4. Nên hỏi theo tình huống thực tế của từng lời giải.
 
 ## Gõ tay cho nhanh {#m4-de-thi-s4}
 
@@ -91,7 +151,7 @@ pm.collectionVariables.set("orderRef", pm.response.json().reference);
 pm.test("readable", () => pm.expect(pm.response.code).to.eql(200));
 ```
 
-### Q2 (API-EXAM-25). Phân lớp client thay "God Test" (Theory) · lần 1: 5/10
+### Q2 (API-EXAM-25). Phân lớp client thay "God Test" (Theory) · lần 1: 5/10 · Nêu rõ thay split bằng Jackson và giải phóng context trong finally.
 
 Lần 1 viết danh sách Owns/Avoids quá dài và **thiếu ý "why raw reply" đáng 4 điểm**.
 
@@ -135,7 +195,7 @@ given().spec(billingRequest(billingHost, apiKey)).pathParam("invoiceId", "abc")
   .then().spec(errorContract(400));
 ```
 
-### Q5 (API-EXAM-13). `createTicketViaApi` với Playwright (Write Snippet) · lần 1: 8/10 · lần 2 (Q7): 8/10
+### Q5 (API-EXAM-13). `createTicketViaApi` với Playwright (Write Snippet) · lần 1: 8/10 · lần 2 (Q7): 8/10 · Đã sửa ảnh
 
 Lần 1 gõ sai `setBaseuRL`, `APIresponse`, `ress`. Đúng là `setBaseURL`, `APIResponse`.
 
@@ -178,7 +238,7 @@ return baseUrl + "/pets?status=" + URLEncoder.encode(status, StandardCharsets.UT
   + "&page=" + pageNumber;
 ```
 
-### Q8 (API-EXAM-16). Test lai: seed bằng API, kiểm bằng UI (Theory) · lần 1: 7/10 · lần 2 (Q4): 8/10
+### Q8 (API-EXAM-16). Test lai: seed bằng API, kiểm bằng UI (Theory) · lần 1: 7/10 · lần 2 (Q4): 8/10 · REVIEW yêu cầu 201
 
 Lần 1 **thiếu "tên unique + kiểm 201"**, viết sai `waitingForResponse` và không ghi dạng (predicate, callback).
 
@@ -191,7 +251,7 @@ C2 POST the pet with name "pet-" + runId, assert 201, keep the id. Then:
 C3 Cleanup: DELETE /pets/{id} in finally (or @AfterMethod), so it runs even if the UI assert fails.
 ```
 
-### Q9 (API-EXAM-27). Log làm lộ token, mật khẩu (Spot the Bug) · lần 1: 5/10
+### Q9 (API-EXAM-27). Log làm lộ token, mật khẩu (Spot the Bug) · lần 1: 5/10 · REVIEW ảnh và barem
 
 Lần 1 chỉ xoá header và body khỏi log. **Barem cần che bằng `***` theo tên khoá, không phân biệt hoa thường, và chỉ in body khi lỗi.**
 
@@ -213,12 +273,12 @@ if (!r.ok()) System.out.println(maskJson(r.text())); // body only on failure, ke
 return r;
 ```
 
-### Q10 (API-EXAM-03). PUT thay toàn bộ vs PATCH cập nhật một phần (Predict Output) · lần 1: 3/10
+### Q10 (API-EXAM-03). PUT thay toàn bộ vs PATCH cập nhật một phần (Predict Output) · lần 1: 3/10 · REVIEW thiếu mã
 
 :::warn Ảnh đề bị cắt ở dòng 16
 Ảnh chỉ hiện tới `profileU42 = new LinkedHashMap<>()`, không thấy dữ liệu ban đầu và các lệnh in. Ảnh không cuộn hay zoom được. Barem cho biết 4 dòng in ra có nhãn **`MERGED`, `REPLACED`, `REPEAT_SAME`, `TEAM_LOST`** và chấm cả **thứ tự khoá trong MERGED**.
 
-Khi đề bị cắt, ghi rõ giả định ở dòng đầu (ví dụ `Assume U-42 = {name=Linh, team=QA, role=viewer}`), rồi viết output theo giả định đó. Người chấm thấy logic đúng sẽ cho điểm, phần giải thích C2 và C3 (6 điểm) không phụ thuộc vào dữ liệu.
+Nếu thiếu ảnh, chỉ có thể minh họa bằng giả định. Không có căn cứ đảm bảo điểm output. Phần giải thích vẫn làm được.
 :::
 
 Hai hàm trong đề:
@@ -284,7 +344,7 @@ a 415  b 403  c 401  d 409  e 422  f 400  g 405  h 404
 409: conflict with current state (duplicate / version clash). 415: wrong Content-Type.
 ```
 
-### Q13. Script Postman cho danh sách đơn + Newman (Write Snippet) · lần 1: để trống · lần 2: 2/10
+### Q13 (API-EXAM-09). Script Postman cho danh sách đơn + Newman (Write Snippet) · lần 1: để trống · lần 2: 2/10 · Đã sửa đề
 
 Lần 2 chép đáp án này nhưng sai 4 chỗ:
 - `x.stable` thay `x.state`, mất 4 điểm. Người chấm coi đây là sai tên trường chứ không phải lỗi gõ.
@@ -308,32 +368,33 @@ pm.collectionVariables.set("firstOpenOrder", o[0].reference);
 
 ```text
 newman run webshop.postman_collection.json -e staging.postman_environment.json -r cli,junit --reporter-junit-export results.xml
-Newman exits non-zero when a test fails, so the nightly CI job turns red.
+Schedule this command nightly in CI (e.g. cron 0 2 * * *). Newman exits non-zero on test failure, so fail the job.
 ```
 
-### Q14. `SafeHeaderLogger` vẫn lộ thông tin đăng nhập (Predict Output) · lần 1: để trống
+### Q14 (API-EXAM-28). SafeHeaderLogger · 10/10
 
-Chưa có ảnh đề. Barem cho biết:
-- **C1**: dòng `Proxy-Authorization` **không bị che**, vì `mask` dùng `equals("authorization")`.
-- **C2**: Basic auth chỉ là Base64, giải mã ra `user:password` ngay.
-- **C3**: sửa bằng `contains`/`endsWith` hoặc một danh sách từ khoá rộng hơn.
+Bốn dòng theo thứ tự chèn trong LinkedHashMap của đề mẫu. Giữ nguyên scheme của Authorization.
 
 ```text
-Line with Proxy-Authorization: Basic ... still leaks: equals("authorization") only matches that exact name.
-Basic credentials are Base64, not encryption - anyone can decode user:password.
+Authorization: Bearer ***
+X-Lab-Session: nga-lab
+X-Api-Key: ***
+Proxy-Authorization: Basic YWRtaW46cHc=
 ```
 
+Line 4 leaks Basic credentials. Exact equality with authorization misses proxy-authorization. Base64 is reversible encoding, not encryption.
+
+Chỉ thay điều kiện trong hàm hiện có, giữ nguyên nhánh che API key và password.
+
 ```java
-static String mask(String name, String value) {
-  String n = name.toLowerCase();
-  return n.contains("authorization") || n.contains("token") || n.contains("secret")
-      || n.contains("cookie") || n.contains("password") ? "***" : value;
+String lower = name.toLowerCase(java.util.Locale.ROOT);
+if (lower.equals("authorization") || lower.equals("proxy-authorization")) {
+  int space = value.indexOf(' ');
+  return space > 0 ? value.substring(0, space) + " ***" : "***";
 }
 ```
 
-Bốn dòng in ra: đọc header trong đề. Header nhạy cảm in `***`, riêng `Proxy-Authorization` (code cũ) in nguyên giá trị.
-
-### Q15. `StatusTriage` gán nhãn cho status code (Predict Output) · lần 1: để trống · lần 2 (Q1): 6/10
+### Q15 (API-EXAM-06). `StatusTriage` gán nhãn cho status code (Predict Output) · lần 1: để trống · lần 2 (Q1): 6/10 · Đã sửa ảnh và đề
 
 Lần 2 gặp lại câu này (Q1, được 6/10). **Mất 4 điểm vì chỉ mô tả định dạng mà không ghi dòng in ra.** Barem lần 2 cho đúng dòng output:
 
@@ -349,7 +410,7 @@ Families: 2xx success, 3xx redirect, 4xx client error, 5xx server error.
 
 Trang kết quả không hiện ảnh code của đề, nên đáp án dưới đây viết theo câu hỏi và barem. Chỗ nào phụ thuộc vào code trong ảnh thì có ghi **giả định**. Khi thi, viết giả định ở dòng đầu.
 
-### N1 (lần 2 Q5). cURL trả 415 (Theory) · lần 2: 7/10
+### N1 (API-EXAM-10) (lần 2 Q5). cURL trả 415 (Theory) · lần 2: 7/10
 
 Lần 2 **mất 3 điểm vì chỉ viết "add the JSON header" mà không viết lệnh**. Barem yêu cầu viết lệnh đã sửa.
 
@@ -357,12 +418,12 @@ Lần 2 **mất 3 điểm vì chỉ viết "add the JSON header" mà không vi�
 C1 Cause: -d sends Content-Type: application/x-www-form-urlencoded by default.
    The endpoint expects JSON, so it answers 415 Unsupported Media Type. Client mistake, not a server bug.
 C2 Fixed command (same URL and body as in the image):
-   curl -i -v -X POST "https://staging.../api/orders" -H "Content-Type: application/json" -H "X-Api-Key: ***" -d '{"sku":"A1","qty":1}'
+   curl -i -X POST https://staging.shop.example.test/api/v2/orders -H 'X-Api-Key: ***' -H 'Content-Type: application/json' -d '{"sku":"LAMP-01","quantity":2}'
 C3 -i prints the status line + response headers. -v prints the request headers actually sent
    (proves the Content-Type), so the bug report is reproducible. Mask X-Api-Key/tokens before pasting.
 ```
 
-URL và body trong lệnh là giả định. Khi thi, chép URL và body từ ảnh đề, chỉ thêm `-H "Content-Type: application/json"`.
+URL và body theo đề mẫu. Dấu `***` thay cho khóa ví dụ trong ảnh.
 
 ### N2 (lần 2 Q6). Ma trận test lỗi cho `POST /pets` (Theory) · lần 2: 3/10
 
@@ -398,9 +459,9 @@ Response r = page.waitForResponse(
 Assert.assertEquals(r.status(), 201);
 ```
 
-### N4 (lần 2 Q9). 5 kiểu API (Theory) · lần 2: 0/10
+### N4 (lần 2 Q9) (API-EXAM-01). 5 kiểu API (Theory) · lần 2: 0/10 · Đã sửa ảnh · REVIEW barem từng kiểu API
 
-Lần 2 bị cắt giữa chừng ở chữ "B = SOAP: one", nên 0 điểm. Câu Theory này ngắn, nên làm sớm.
+Lần 2 bị cắt giữa chừng ở chữ "B = SOAP: one", nên 0 điểm. Câu Theory này ngắn, cần trả lời ngay khi gặp.
 
 ```text
 A = REST: resource URL (/books/{isbn}), HTTP verbs, JSON. Test: status code + JSON schema.
@@ -413,7 +474,7 @@ gRPC: HTTP/2 + binary Protobuf generated from a .proto contract.
     Test: need generated stubs or grpcurl, check gRPC status codes (e.g. NOT_FOUND), not HTTP codes.
 ```
 
-### N5 (lần 2 Q12). `ChainedLifecycleTrace` (Predict Output) · lần 2: để trống
+### N5 (lần 2 Q12) (API-EXAM-30). `ChainedLifecycleTrace` (Predict Output) · lần 2: để trống · REVIEW thiếu mã
 
 Barem cho đúng dòng in ra:
 
@@ -432,50 +493,53 @@ Giả định thứ tự lệnh trong ảnh, suy từ dòng trên: tạo pet (id
 404 final GET proves the chained lifecycle really removed it (create -> read -> delete -> read 404).
 ```
 
-### N6 (lần 2 Q13). `PaginationProbe` (Predict Output) · lần 2: để trống
+### N6 (API-EXAM-12) (lần 2 Q13). `PaginationProbe` (Predict Output) · lần 2: để trống
 
 Barem: có 12 pet, phải ra `items=2` ở trang 3 và `items=0` ở trang 4. Như vậy `limit=5` và `totalPages = ceil(12/5) = 3`.
 
-Giả định 5 lệnh gọi và định dạng dòng in (ảnh đề chưa có):
+Năm lần gọi (page, limit) là (1,5), (3,5), (4,5), (0,5), (1,100). Chỉ in năm dòng sau rồi giải thích riêng.
 
 ```text
-Assume probes: (page 1, limit 5) (page 3, limit 5) (page 4, limit 5) (page 0, limit 5) (page 1, limit 51)
-page=1 limit=5 -> 200 items=5 totalPages=3
-page=3 limit=5 -> 200 items=2 totalPages=3
-page=4 limit=5 -> 200 items=0 totalPages=3
-page=0 limit=5 -> 400 page must be >= 1
-page=1 limit=51 -> 400 limit must be 1..50
+200 items=5 totalPages=3
+200 items=2 totalPages=3
+200 items=0 totalPages=3
+400
+400
+```
+
+```text
 totalPages = ceil(12/5) = 3 (integer: (12 + 5 - 1) / 5). Page 3 holds the last 12 - 10 = 2 pets.
 Page past the end is not an error in this model: it is a valid page number, the slice is just empty -> items=0.
-Negative/boundary tests: page 0, limit 51 (and 0), last partial page 3, page past the end 4.
+Page 0 and limit 100 violate bounds. Also test both sides of each limit boundary.
 Boundary values: limit 1, 50 (valid) and 0, 51 (invalid); page 1 (valid) and 0 (invalid).
 ```
 
-### N7 (lần 2 Q14). `bookingRoundTrip` (Write Snippet) · lần 2: để trống
+### N7 (lần 2 Q14) (API-EXAM-26). `bookingRoundTrip` (Write Snippet) · lần 2: để trống · Đã đối chiếu
 
-Giả định tên hàm của `BookingApiClient` (đọc lại trong ảnh đề): `book(guest)`, `get(id)`, `patchNights(id, n)`, `cancel(id)`, cùng trả về `APIResponse`. Method khai báo `throws Exception` vì `readTree` ném lỗi checked.
+Đề có sẵn `operatorBookings` và `mapper`. ID là String. Dùng `book(Map)`, `read(id)`, `amend(id, Map)`, `cancel(id)`. Chỉ điền thân hàm, giả sử TestNG Assert, Map và UUID có sẵn.
 
 ```java
-ObjectMapper m = new ObjectMapper();
+var api = operatorBookings;
 String guest = "guest-" + UUID.randomUUID();
-Long id = null;
+String id = null;
 boolean cancelled = false;
 try {
-  APIResponse b = api.book(guest);
+  APIResponse b = api.book(Map.of("guest", guest, "nights", 1));
+  id = mapper.readTree(b.body()).path("bookingId").asText(null);
   Assert.assertEquals(b.status(), 201);
-  id = m.readTree(b.text()).get("bookingId").asLong();
+  Assert.assertNotNull(id);
 
-  APIResponse g = api.get(id);
+  APIResponse g = api.read(id);
   Assert.assertEquals(g.status(), 200);
-  Assert.assertEquals(m.readTree(g.text()).get("guest").asText(), guest);
+  Assert.assertEquals(mapper.readTree(g.text()).get("guest").asText(), guest);
 
-  APIResponse p = api.patchNights(id, 3);
+  APIResponse p = api.amend(id, Map.of("nights", 3));
   Assert.assertEquals(p.status(), 200);
-  Assert.assertEquals(m.readTree(p.text()).get("nights").asInt(), 3);
+  Assert.assertEquals(mapper.readTree(p.text()).get("nights").asInt(), 3);
 
   Assert.assertEquals(api.cancel(id).status(), 204);
   cancelled = true;
-  Assert.assertEquals(api.get(id).status(), 404);
+  Assert.assertEquals(api.read(id).status(), 404);
 } finally {
   if (id != null && !cancelled) api.cancel(id);
 }
@@ -485,15 +549,56 @@ Chạy thử từng nhánh:
 
 | Tình huống | `id` | `cancelled` | `finally` làm gì |
 |---|---|---|---|
-| Đặt phòng lỗi (không ra 201) | `null` | `false` | Không xoá, vì chưa có booking |
+| Không có ID để dọn | `null` | `false` | Không thể gọi cancel |
 | PATCH lỗi | `105` | `false` | Gọi `cancel(105)` để dọn |
 | Chạy hết, đúng hết | `105` | `true` | Không xoá lần 2, vì đã huỷ rồi |
 
-## Câu bị cắt đề hoặc chưa có ảnh {#m4-de-thi-s3}
+## Hai câu mới từ lượt QA {#m4-de-thi-s8}
 
-| Câu | Vấn đề | Khi thi lại |
+### N8 (API-EXAM-14). InvoiceLookupProbe · Spot the Bug · 10/10
+
+Base URL kết thúc bằng `/api/v2`. Đường dẫn bắt đầu bằng `/` sẽ bỏ cả tiền tố. Nếu chỉ xóa dấu `/` ở đầu đường dẫn thì `v2` vẫn có thể bị thay thế. Dùng base có dấu `/` cuối, path tương đối và giải phóng context ngay cả khi có lỗi.
+
+```java
+public int fetchInvoiceStatus(String invoiceNumber, String apiKey) {
+  var api = engine.request().newContext(
+      new APIRequest.NewContextOptions().setBaseURL(BILLING_ROOT + "/"));
+  try {
+    return api.get("invoices/" + invoiceNumber,
+        RequestOptions.create().setHeader("X-Api-Key", apiKey)).status();
+  } finally {
+    api.dispose();
+  }
+}
+```
+
+### N9 (API-EXAM-23). verifyOpenOrdersContract · Write Snippet · 10/10
+
+Thân hàm REST Assured. Khác Q13 Postman ở cấu trúc `items`, schema, phân trang và ngưỡng 2 giây.
+
+```java
+given().spec(shopSpec)
+  .queryParam("state", "open").queryParam("pageSize", 50)
+.when().get("/orders")
+.then().statusCode(200).contentType(ContentType.JSON)
+  .body(matchesJsonSchemaInClasspath("schemas/order-page.json"))
+  .body("items.state", everyItem(equalTo("open")))
+  .body("page.size", equalTo(50))
+  .time(lessThan(2000L));
+```
+
+## Lịch sử review bản 45 phút {#m4-de-thi-s3}
+
+**Ưu tiên sửa ảnh trước khi chấm lại.** Kiểm tra dòng cuối và chiều rộng từng ảnh so với source, giữ thụt dòng và cho phép phóng to trong bài. Với câu yêu cầu output chính xác, cung cấp cả dữ liệu, thứ tự gọi và chuỗi định dạng. Nếu thiếu, tạm loại câu hoặc chấm lại tiêu chí bị ảnh hưởng.
+
+| Mã và mục | Khác biệt giữa bài QA và ghi chú | Sửa đề hoặc barem |
 |---|---|---|
-| Q10 (API-EXAM-03) | Ảnh dừng ở dòng 16, không thấy dữ liệu `profileU42` và lệnh in | Ghi giả định ở dòng đầu, viết đủ 4 nhãn và giải thích |
-| Q9 (API-EXAM-27) | Ảnh dừng ở dòng 16, không thấy dòng log response | Nêu đủ 3 secret theo barem (header, request body, response body) |
-| Q14 | Lần 1 bỏ trống, chưa chụp đề | Chụp lại ảnh đề để bổ sung output chính xác |
-| N1, N6, N7 | Trang kết quả không có ảnh code, đáp án dựa vào giả định | Chép URL/body, các lệnh gọi, tên hàm client từ ảnh đề rồi áp khung đáp án |
+| 06 · Q15 | Giải thích đúng thứ tự 401/403/429. Thiếu dòng output (4 điểm) và nhóm status cùng Retry-After (3 điểm). Ghi chú có cả hai từ barem cũ. | Hiện cả main và nhánh sau dòng 16. Hỏi rõ nhóm mã và cách xử lý 429 nếu chấm thêm 3 điểm. |
+| 30 · N5 | Giải thích đúng 401/403 và lần xóa thứ hai. Thiếu chuỗi tám mã (4 điểm) đã có trong ghi chú từ barem. | Hiện cả thứ tự gọi, token và ID từng bước. Không khẳng định học viên thấy đủ code khi ảnh chỉ đến create. |
+| 09 · Q13 | Lệnh Newman có environment và JUnit. Bài QA bỏ qua cách lên lịch dù đề có chữ nightly. Ghi chú cũ đã có non-zero, đề chưa hỏi rõ ý này. Mất cả 3 điểm. | Chia điểm cho lệnh, lịch CI và exit code. Làm rõ pageSize trong ảnh có bắt buộc hay không. |
+| 27 · Q9 | Nêu đủ ba nguồn lộ bí mật. Bài QA chỉ log method, route mẫu và status, dùng routeTemplate chưa định nghĩa. Barem yêu cầu che khóa bất kể hoa thường và giới hạn body khi lỗi. Mất 3 điểm. | Hiện đoạn log response. Chấp nhận bỏ hẳn payload nếu đủ dữ liệu debug, hoặc yêu cầu rõ masking và ví dụ log lỗi đã che. Hàm maskJson trong ghi chú là mã minh họa. |
+| 03 · Q10 | Sai cố ý ở PUT/PATCH. Ảnh cũng thiếu profile và bốn lệnh in. Ví dụ Linh trong ghi chú chỉ là giả định. | Hiện thứ tự khóa, dữ liệu và lệnh in. Hỏi rõ về 400/422 và PATCH lặp lại. Kiểm tra lại với một lỗi duy nhất khi ảnh đầy đủ. |
+
+**Vẫn làm được dù ảnh thiếu** ở mã 13 nhờ chữ ký trong editor, mã 01 nhờ URL và mô tả, mã 27 nhờ luồng xác thực trong đề. Với mã 06, 30, 03 chỉ giải thích được một phần, không thể suy ra toàn bộ output từ ảnh. Mã 14 và 26 có đủ phần cần dùng dù ảnh kết thúc ở dòng 16.
+
+Đã đối chiếu Q14, N1 và N6 ngày 19/12. Xem bảng bản 60 phút đầu trang để biết trạng thái hiện tại.

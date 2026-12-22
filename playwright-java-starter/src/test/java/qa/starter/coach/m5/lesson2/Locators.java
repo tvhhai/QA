@@ -1,0 +1,24 @@
+package qa.starter.coach.m5.lesson2;
+
+import java.util.Properties;
+
+/** Bản sao của core/utils/Locators: create() ghi tên "Class/method" của hàm gọi nó bằng StackWalker. */
+public class Locators {
+    private static final ThreadLocal<Properties> threadLocalProperties = ThreadLocal.withInitial(Properties::new);
+
+    public static String create(String locator) {
+        StackWalker walker = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+        StackWalker.StackFrame frame = walker.walk(frames -> frames.skip(1).findFirst().get());
+        threadLocalProperties.get().setProperty("LOCATOR",
+                String.format("%s/%s", frame.getDeclaringClass().getSimpleName(), frame.getMethodName()));
+        return locator;
+    }
+
+    public static String getLocatorName() {
+        return threadLocalProperties.get().getProperty("LOCATOR", "No Locator Value");
+    }
+
+    public static void clearProperties() {
+        threadLocalProperties.remove();
+    }
+}

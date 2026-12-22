@@ -5,9 +5,12 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useStorage } from '@vueuse/core'
 import SpeakingPractice from '@/features/interview/SpeakingPractice.vue'
+import QuickScript from '@/features/interview/QuickScript.vue'
 import bank from '@/content/interview.json'
 
 const route = useRoute()
+// /phong-van không có chủ đề = bảng tra nhanh
+const quick = computed(() => !route.params.topic)
 const language = useStorage('qa-interview-language', 'both')
 const progress = useProgress()
 const { saved } = storeToRefs(progress)
@@ -75,7 +78,7 @@ function toggle(id: string) {
   <div class="desk">
     <header>
       <h1>Phỏng vấn QA</h1>
-      <div class="switch" aria-label="Ngôn ngữ" role="group">
+      <div v-if="!quick" class="switch" aria-label="Ngôn ngữ" role="group">
         <button
           v-for="[key, label] in modes"
           :key="key"
@@ -86,32 +89,34 @@ function toggle(id: string) {
         </button>
       </div>
     </header>
-    <p>
+    <p v-if="!quick">
       {{ all.length }} câu hỏi. Chọn một chủ đề, dùng ba từ khóa để nói thành câu rồi đối chiếu với câu mẫu.
     </p>
     <nav @click="practicing = false" aria-label="Chủ đề phỏng vấn">
+      <RouterLink to="/phong-van" :class="{ active: quick }">⚡ Tra nhanh</RouterLink>
       <RouterLink
         v-for="t in topics"
         :key="t.id"
         :to="'/phong-van/' + t.id"
-        :class="{ active: group.id === t.id }"
+        :class="{ active: !quick && group.id === t.id }"
         >{{ t.title }} <small>{{ t.questions.length }}</small></RouterLink
       >
       <RouterLink to="/phong-van/saved" :class="{ active: group.id === 'saved' }"
         ><i class="pi pi-bookmark"></i> Cần luyện thêm {{ marked.length }}</RouterLink
       >
     </nav>
-    <div class="mock">
+    <QuickScript v-if="quick" />
+    <div v-if="!quick" class="mock">
       <button v-if="!practicing && due.length" @click="start">
         Phỏng vấn thử · {{ Math.min(5, due.length) }} câu trộn
       </button>
       <button v-if="practicing" @click="practicing = false">Về chủ đề</button>
       <small>{{ due.length }} câu mới hoặc đến hạn</small>
     </div>
-    <p v-if="practicing && !card" role="status">
+    <p v-if="!quick && practicing && !card" role="status">
       Đã luyện {{ session.length }} câu. Các câu chưa nhớ nằm trong Cần luyện thêm.
     </p>
-    <template v-else-if="card">
+    <template v-else-if="!quick && card">
       <article>
         <div class="line">
           <span
@@ -173,7 +178,7 @@ function toggle(id: string) {
         </li>
       </ol>
     </template>
-    <p v-else>
+    <p v-else-if="!quick">
       Chưa có câu nào được lưu. Chọn <RouterLink to="/phong-van/qa">QA căn bản</RouterLink> rồi bấm “Luyện
       lại” trên câu bạn muốn ôn thêm.
     </p>
