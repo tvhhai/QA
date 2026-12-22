@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { useStorage, onKeyStroke } from '@vueuse/core'
 import { groups, rescue, type Script } from '@/content/dryrun'
 import { vi } from '@/content/dryrun.vi'
+import { layout } from '@/content/dryrun.layout'
 
 const all = groups.flatMap((g) => g.items)
 const openId = useStorage('qa-dryrun-open', '')
@@ -10,9 +11,16 @@ const onlyHot = useStorage('qa-dryrun-hot', false)
 const showVi = useStorage('qa-dryrun-vi', true)
 const current = computed(() => all.find((s) => s.id === openId.value))
 const tr = computed(() => (showVi.value && current.value ? vi[current.value.id] : undefined))
+const byId = new Map(all.map((s) => [s.id, s]))
+const tab = useStorage('qa-dryrun-tab', 'start')
+const active = computed(() => layout.find((g) => g.id === tab.value) ?? layout[0])
+// "Chỉ câu hay hỏi" lọc trong tab đang mở
 const shown = computed(() =>
-  groups
-    .map((g) => ({ ...g, items: onlyHot.value ? g.items.filter((s) => s.hot) : g.items }))
+  active.value.sections
+    .map(([title, ids]) => ({
+      title,
+      items: ids.map((id) => byId.get(id)!).filter((s) => !onlyHot.value || s.hot),
+    }))
     .filter((g) => g.items.length),
 )
 
@@ -108,13 +116,18 @@ async function copy(text: string) {
     </article>
 
     <div ref="list" class="list">
+    <div class="tabs" role="group" aria-label="Nhóm câu hỏi">
+      <button v-for="g in layout" :key="g.id" :aria-pressed="active.id === g.id" @click="tab = g.id">
+        {{ g.title }}
+      </button>
+    </div>
     <div class="opts">
       <button :aria-pressed="onlyHot" @click="onlyHot = !onlyHot">★ Chỉ câu hay hỏi</button>
       <button :aria-pressed="showVi" @click="showVi = !showVi">Dịch tiếng Việt</button>
       <button v-if="done.length" @click="done = []">Xóa dấu đã hỏi</button>
     </div>
 
-    <section v-for="g in shown" :key="g.id">
+    <section v-for="g in shown" :key="g.title">
       <h3>{{ g.title }}</h3>
       <div class="chips">
         <button
@@ -200,6 +213,7 @@ h2 { font-size: 17px; line-height: 1.35; color: var(--primary); }
 .words div { padding: 4px 10px; border-left: 3px solid var(--tk-tag); background: var(--code-chip); }
 .words dt { font-weight: 700; color: var(--tk-tag); }
 .words dd { margin: 0; font-size: 13px; color: var(--secondary); }
+.tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 4px; }
 .tools, .opts, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .tools { margin-top: 10px; }
 pre { margin: 10px 0 0; padding: 10px; overflow-x: auto; border-radius: 8px; background: var(--code-bg); font: 13px/1.5 var(--font-mono); }
