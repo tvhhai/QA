@@ -45,7 +45,6 @@ a { color: var(--primary); }
 .note-box { margin-top: 12px; }
 .note-box textarea { width: 100%; font-family: var(--font-sans); }
 
-.prose p,.prose li { max-width:78ch }
 .doc-body .section { scroll-margin-top:72px }
 @media (prefers-reduced-motion: reduce) {
  html { scroll-behavior:auto }

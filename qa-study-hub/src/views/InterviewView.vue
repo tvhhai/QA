@@ -199,8 +199,6 @@ function toggle(id: string) {
   color: var(--primary);
 }
 .desk {
-  max-width: 980px;
-  margin: auto;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -237,7 +235,6 @@ li span + span {
 }
 p {
   margin-top: 6px;
-  max-width: 74ch;
 }
 button,
 a {
@@ -299,7 +296,6 @@ h2 {
   line-height: 1.24;
   letter-spacing: -0.02em;
   margin-top: 12px;
-  max-width: 42ch;
   text-wrap: balance;
 }
 .words {

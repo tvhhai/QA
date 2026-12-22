@@ -86,7 +86,6 @@ function grade(recalled: boolean) {
 </template>
 
 <style scoped>
-.review { max-width: 860px;margin:auto; }
 section { margin: 12px 0; padding: var(--space); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere; }
 h2 { font-size: clamp(20px, 3vw, 25px); line-height: 1.4; outline: none; }
 label, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
