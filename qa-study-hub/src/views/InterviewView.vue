@@ -94,14 +94,15 @@ function toggle(id: string) {
     </p>
     <nav @click="practicing = false" aria-label="Chủ đề phỏng vấn">
       <RouterLink to="/phong-van" :class="{ active: quick }">⚡ Tra nhanh</RouterLink>
+      <RouterLink v-if="quick" to="/phong-van/qa">Luyện nói theo chủ đề</RouterLink>
       <RouterLink
-        v-for="t in topics"
+        v-for="t in quick ? [] : topics"
         :key="t.id"
         :to="'/phong-van/' + t.id"
         :class="{ active: !quick && group.id === t.id }"
         >{{ t.title }} <small>{{ t.questions.length }}</small></RouterLink
       >
-      <RouterLink to="/phong-van/saved" :class="{ active: group.id === 'saved' }"
+      <RouterLink v-if="!quick" to="/phong-van/saved" :class="{ active: group.id === 'saved' }"
         ><i class="pi pi-bookmark"></i> Cần luyện thêm {{ marked.length }}</RouterLink
       >
     </nav>

@@ -1,0 +1,51 @@
+// Cách xếp nút trên trang Tra nhanh: nhóm lớn (tab) → mục nhỏ → id câu hỏi trong dryrun.ts.
+export const layout: { id: string; title: string; sections: [string, string[]][] }[] = [
+  {
+    id: 'start',
+    title: 'Mở đầu',
+    sections: [['Giới thiệu, bản thân', ['self', 'strength', 'challenge', 'why', 'ask']]],
+  },
+  {
+    id: 'element',
+    title: 'Element',
+    sections: [
+      ['Thao tác', ['input', 'click', 'checkbox', 'dropdown', 'keyboard', 'signup']],
+      ['Đọc và kiểm tra', ['gettext', 'visible', 'state', 'disabled', 'placeholder', 'color']],
+      ['Tìm element', ['locator', 'many', 'xp', 'trello', 'handle']],
+    ],
+  },
+  {
+    id: 'event',
+    title: 'Popup · Chờ',
+    sections: [
+      ['Cửa sổ và file', ['alert', 'popup', 'auth', 'download', 'frame']],
+      ['Chờ và flaky', ['auto', 'wait', 'timeout', 'flk']],
+    ],
+  },
+  {
+    id: 'fw',
+    title: 'Framework',
+    sections: [
+      ['Playwright', ['adv', 'selenium', 'context', 'methods', 'headless', 'shot']],
+      ['Cấu trúc dự án', ['pom', 'allure', 'data', 'exception', 'testng', 'env', 'parallel']],
+      ['CI và Git', ['jenkins', 'git']],
+    ],
+  },
+  {
+    id: 'qa',
+    title: 'QA · Jira',
+    sections: [
+      ['Kiến thức', ['lifecycle', 'testcase', 'severity', 'regression', 'levels', 'stlc', 'design', 'plan', 'choose']],
+      ['Công việc hằng ngày', ['ticket', 'bug', 'jira', 'agile', 'figma', 'ai']],
+      ['Tình huống', ['notime', 'reject', 'regbug', 'prod', 'norepro', 'noreq']],
+    ],
+  },
+  {
+    id: 'code',
+    title: 'Java · API',
+    sections: [
+      ['Java', ['oop', 'collection', 'verify', 'iface']],
+      ['API và SQL', ['http', 'validate', 'getapi', 'sql']],
+    ],
+  },
+]
