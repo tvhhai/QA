@@ -52,7 +52,7 @@ const coach = PAGE_GROUPS.map(g => ({
 </template>
 
 <style scoped>
-.course { container-type:inline-size;max-width:1360px;margin:auto; line-height: 1.5; }
+.course { container-type:inline-size; line-height: 1.5; }
 
 h2 { font-size: 18px; margin: 0; }
 p { margin: 1px 0 0; color: var(--secondary); }

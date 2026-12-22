@@ -2,12 +2,14 @@
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { useStorage, onKeyStroke } from '@vueuse/core'
 import { groups, rescue, type Script } from '@/content/dryrun'
+import { vi } from '@/content/dryrun.vi'
 
 const all = groups.flatMap((g) => g.items)
 const openId = useStorage('qa-dryrun-open', '')
 const onlyHot = useStorage('qa-dryrun-hot', false)
 const showVi = useStorage('qa-dryrun-vi', true)
 const current = computed(() => all.find((s) => s.id === openId.value))
+const tr = computed(() => (showVi.value && current.value ? vi[current.value.id] : undefined))
 const shown = computed(() =>
   groups
     .map((g) => ({ ...g, items: onlyHot.value ? g.items.filter((s) => s.hot) : g.items }))
@@ -78,11 +80,24 @@ async function copy(text: string) {
         <h2 lang="en">{{ current.q }}</h2>
         <button class="x" aria-label="Đóng câu trả lời" @click="close">✕</button>
       </div>
-      <p v-if="showVi" class="vi">{{ current.vi }}</p>
-      <ul class="say" lang="en">
-        <li v-for="line in current.say" :key="line">{{ line }}</li>
+      <p v-if="tr" class="vi">{{ tr.q }}</p>
+      <p v-if="showVi" class="vi">💡 {{ current.vi }}</p>
+      <ul class="say">
+        <li v-for="(line, i) in current.say" :key="line">
+          <span lang="en">{{ line }}</span>
+          <small v-if="tr">{{ tr.say[i] }}</small>
+        </li>
       </ul>
-      <p v-if="current.end" class="end" lang="en">{{ current.end }}</p>
+      <p v-if="current.end" class="end">
+        <span lang="en">{{ current.end }}</span>
+        <small v-if="tr">{{ tr.end }}</small>
+      </p>
+      <dl v-if="tr" class="words">
+        <div v-for="[en, meaning] in tr.words" :key="en">
+          <dt lang="en">{{ en }}</dt>
+          <dd>{{ meaning }}</dd>
+        </div>
+      </dl>
       <div class="tools">
         <button v-if="canSpeak" @click="listen(current.say.join(' ') + ' ' + (current.end ?? ''))">
           {{ speaking ? 'Dừng đọc' : '🔊 Nghe đọc' }}
@@ -95,7 +110,7 @@ async function copy(text: string) {
     <div ref="list" class="list">
     <div class="opts">
       <button :aria-pressed="onlyHot" @click="onlyHot = !onlyHot">★ Chỉ câu hay hỏi</button>
-      <button :aria-pressed="showVi" @click="showVi = !showVi">Tiếng Việt</button>
+      <button :aria-pressed="showVi" @click="showVi = !showVi">Dịch tiếng Việt</button>
       <button v-if="done.length" @click="done = []">Xóa dấu đã hỏi</button>
     </div>
 
@@ -180,6 +195,11 @@ h2 { font-size: 17px; line-height: 1.35; color: var(--primary); }
 .say { margin: 10px 0 0; padding-left: 20px; font-size: 19px; line-height: 1.55; }
 .say li { margin-bottom: 5px; }
 .end { margin-top: 8px; padding: 8px 12px; border-left: 4px solid var(--success); background: var(--code-chip); font-size: 19px; font-weight: 600; }
+.say small, .end small { display: block; font: 400 14px/1.45 var(--font-sans); color: var(--secondary); }
+.words { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.words div { padding: 4px 10px; border-left: 3px solid var(--tk-tag); background: var(--code-chip); }
+.words dt { font-weight: 700; color: var(--tk-tag); }
+.words dd { margin: 0; font-size: 13px; color: var(--secondary); }
 .tools, .opts, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .tools { margin-top: 10px; }
 pre { margin: 10px 0 0; padding: 10px; overflow-x: auto; border-radius: 8px; background: var(--code-bg); font: 13px/1.5 var(--font-mono); }

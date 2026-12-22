@@ -128,7 +128,6 @@ section {
   margin-top: 32px;
 }
 p {
-  max-width: 70ch;
   color: var(--secondary);
 }
 div {
