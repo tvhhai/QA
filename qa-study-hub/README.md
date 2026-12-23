@@ -3,6 +3,12 @@
 Web học Java (JDK 21; chương nâng cao giới thiệu tính năng Java 21): 15 chương, đối chiếu JS/TS trong từng phần, trang tham khảo Java 17 vs 21, mỗi chương chia section, có sơ đồ **AntV G6**, bài tập + gợi ý, đánh dấu / ghi chú / tiến độ (lưu trong trình duyệt), tìm kiếm, cheatsheet, dark mode.
 Bài tập thật nằm ở `../02-java-basic` — web đọc trực tiếp các file `.java` ở đó (đề, file chạy thử, đáp án). Kết quả nằm ngay sau lệnh in. Với ví dụ chưa ghi đủ kết quả tại chỗ, chạy `02-java-basic/tools/lay-output.ps1` để cập nhật khối kết quả riêng.
 
+## Ôn phỏng vấn trên điện thoại
+
+[Tải PDF Anh–Việt gồm 120 câu và 58 ví dụ](output/pdf/QA-Interview-Mobile.pdf). Trên GitHub, chọn **Download raw file** và lưu vào điện thoại trước khi đi. Mở tệp bằng trình đọc PDF có hỗ trợ liên kết nội bộ.
+
+Trang đầu có 20 câu ôn trong 30 phút. Chạm **Câu tiếp** để luyện lần lượt, **Xem ví dụ** để xem code hoặc mẫu ticket và **Khi bí** để xem cách xin nhắc lại câu hỏi. PDF là bản tĩnh, không đồng bộ tiến độ.
+
 ## Chạy
 
 Dùng Node.js 24 và pnpm 11.11.0. Nếu lệnh pnpm bị lỗi đường dẫn và máy có Corepack, dùng `corepack pnpm i` và `corepack pnpm dev`. File `pnpm-workspace.yaml` giữ dự án độc lập khi thư mục cha cũng là workspace.
