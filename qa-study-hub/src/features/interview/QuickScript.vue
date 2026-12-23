@@ -75,12 +75,17 @@ async function copy(text: string) {
   <div class="wrap">
   <div class="quick" :class="{ open: current }">
     <details class="rescue">
-      <summary>Câu cứu nguy (không hiểu, cần thời gian)</summary>
-      <ul>
-        <li v-for="[en, vi] in rescue" :key="en">
-          <strong lang="en">{{ en }}</strong> <span>{{ vi }}</span>
-        </li>
-      </ul>
+      <summary>Cứu nguy · Chưa làm, chưa biết</summary>
+      <div class="cols">
+        <section v-for="col in rescue" :key="col.title">
+          <h3>{{ col.title }}</h3>
+          <ul>
+            <li v-for="[en, vi] in col.items" :key="en">
+              <strong lang="en">{{ en }}</strong> <span>{{ vi }}</span>
+            </li>
+          </ul>
+        </section>
+      </div>
     </details>
 
     <article v-if="current" ref="card" class="card" aria-live="polite">
@@ -193,11 +198,14 @@ button:hover { border-color: var(--primary); color: var(--primary); }
 button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .rescue { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--code-chip); }
 .rescue summary { cursor: pointer; font-weight: 600; color: var(--primary); }
-.rescue ul { list-style: none; padding: 6px 0 0; display: grid; gap: 8px 20px; }
+.rescue .cols { display: grid; gap: 12px 20px; padding-top: 8px; }
+.rescue section + section { border-top: 2px solid var(--line); padding-top: 10px; }
+.rescue ul { list-style: none; padding: 0; display: grid; gap: 8px; }
 .rescue strong, .rescue span { display: block; }
 .rescue span, .vi { color: var(--secondary); font-size: 13px; }
 @container (min-width: 480px) {
-  .rescue ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rescue .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .rescue section + section { border-top: 0; border-left: 2px solid var(--line); padding: 0 0 0 20px; }
 }
 .card {
   border: 2px solid var(--primary);

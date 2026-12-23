@@ -17,26 +17,36 @@ export interface ScriptGroup {
   items: Script[]
 }
 
-export const rescue: [string, string][] = [
-  ['Could you please repeat the question?', 'Nhờ hỏi lại'],
-  ['Could you please clarify what you mean?', 'Chưa hiểu ý'],
-  ['Could you speak a little more slowly, please?', 'Nói chậm lại'],
-  ['Let me think for a few seconds.', 'Xin vài giây'],
-  ['Do you mean the action timeout or the assertion timeout?', 'Hỏi lại cho rõ'],
-  ['I have not used it in a real project, but I understand the idea.', 'Chưa làm thật'],
-  ['I have only practiced it in training, not in a real project.', 'Mới tập'],
-  ['As far as I understand, …', 'Theo tôi hiểu thì'],
-  ['I think …', 'Tôi nghĩ là'],
-  ['It usually includes …', 'Thường gồm'],
-  ['I would …', 'Tôi sẽ làm'],
-  ['My approach would be …', 'Cách của tôi'],
-  ['I would first check the logs, then the locator and the waits.', 'Sẽ kiểm tra lỗi thế nào'],
-  ['I am not sure, but I would check the official documentation first.', 'Chưa chắc'],
-  ["Sorry, I don't know this yet. I will learn it.", 'Không biết'],
-  ['As a front-end developer, I fixed bugs reported by QA, so I know what a good bug report needs.', 'Liên hệ FE (chỉ nói nếu đúng)'],
-  ['I am new to QA, but I learn fast, and my front-end background helps me.', 'Câu chốt'],
-  ['Sorry, my English is not very good. Let me say it in a simple way.', 'Xin nói đơn giản'],
-  ['That is my answer. Thank you.', 'Kết thúc'],
+export const rescue: { title: string; items: [string, string][] }[] = [
+  {
+    title: 'Cứu nguy',
+    items: [
+      ['Could you please repeat the question?', 'Nhờ hỏi lại'],
+      ['Could you please clarify what you mean?', 'Chưa hiểu ý'],
+      ['Could you speak a little more slowly, please?', 'Nói chậm lại'],
+      ['Let me think for a few seconds.', 'Xin vài giây'],
+      ['Do you mean the action timeout or the assertion timeout?', 'Hỏi lại cho rõ'],
+      ['Sorry, my English is not very good. Let me say it in a simple way.', 'Xin nói đơn giản'],
+      ['That is my answer. Thank you.', 'Kết thúc'],
+    ],
+  },
+  {
+    title: 'Chưa làm, chưa biết',
+    items: [
+      ['I have not used it in a real project, but I understand the idea.', 'Chưa làm thật'],
+      ['I have only practiced it in training, not in a real project.', 'Mới tập'],
+      ['As far as I understand, …', 'Theo tôi hiểu thì'],
+      ['I think …', 'Tôi nghĩ là'],
+      ['It usually includes …', 'Thường gồm'],
+      ['I would …', 'Tôi sẽ làm'],
+      ['My approach would be …', 'Cách của tôi'],
+      ['I would first check the logs, then the locator and the waits.', 'Sẽ kiểm tra lỗi thế nào'],
+      ['I am not sure, but I would check the official documentation first.', 'Chưa chắc'],
+      ["Sorry, I don't know this yet. I will learn it.", 'Không biết'],
+      ['As a front-end developer, I fixed bugs reported by QA, so I know what a good bug report needs.', 'Liên hệ FE (chỉ nói nếu đúng)'],
+      ['I am new to QA, but I learn fast, and my front-end background helps me.', 'Câu chốt'],
+    ],
+  },
 ]
 
 export const groups: ScriptGroup[] = [
