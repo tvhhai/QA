@@ -4,45 +4,6 @@ import { lessons } from '@/content/lifecycle'
 
 // A compact speaking version, with the full original available alongside it.
 const short: Record<string, [string, string][]> = {
-  self: [
-    [
-      'Hi, I’m Hai. I’m a front-end developer. I’ve worked with Vue, building forms and connecting them to APIs.',
-      'Tôi là Hải, lập trình viên front-end làm form với Vue và tích hợp API.',
-    ],
-    [
-      'When I build a form, I also think about what could go wrong. What if the user clicks Save twice?',
-      'Khi làm form, tôi tự hỏi nếu người dùng bấm Lưu hai lần thì sao.',
-    ],
-    [
-      'That’s why I want to build my QA skills. I’m practicing login tests with Playwright and Java so I can help the team catch bugs earlier.',
-      'Tôi muốn học thêm QA và đang luyện test đăng nhập với Playwright và Java để giúp nhóm tìm lỗi sớm.',
-    ],
-  ],
-  whyqa: [
-    [
-      'I want to learn how to test a feature from a user’s point of view.',
-      'Tôi muốn học cách kiểm thử tính năng từ góc nhìn người dùng.',
-    ],
-    [
-      'Working in QA would give me hands-on experience with test design and automation.',
-      'Làm QA sẽ cho tôi kinh nghiệm thực tế về thiết kế ca kiểm thử và kiểm thử tự động.',
-    ],
-    [
-      'I can use those skills to spot risks early and build features with fewer bugs.',
-      'Tôi có thể áp dụng những kỹ năng đó để nhận ra rủi ro sớm và phát triển tính năng ít lỗi hơn.',
-    ],
-  ],
-  ai: [
-    ['I mainly use Codex and Claude.', 'Tôi chủ yếu dùng Codex và Claude.'],
-    [
-      'For a login test, I’d ask what cases I might have missed.',
-      'Khi test đăng nhập, tôi sẽ hỏi xem mình có thể đã bỏ sót trường hợp nào.',
-    ],
-    [
-      'I’d check each idea against the requirements and run the tests myself.',
-      'Tôi sẽ đối chiếu từng gợi ý với yêu cầu rồi tự chạy test.',
-    ],
-  ],
   readreq: [
     ['I’d ask what counts as a failed login.', 'Tôi hỏi trường hợp nào được tính là đăng nhập sai.'],
     [
@@ -121,17 +82,6 @@ const short: Record<string, [string, string][]> = {
       'Tôi chạy thử login trên máy và trên Jenkins để xác nhận cấu hình.',
     ],
   ],
-  switchqa: [
-    ['My background is in front-end development with Vue.', 'Tôi làm front-end với Vue.'],
-    [
-      'I’m new to QA, but I know how forms and APIs can fail.',
-      'Tôi mới chuyển sang QA nhưng hiểu các lỗi thường gặp với form và API.',
-    ],
-    [
-      'I’m learning to test those risks with Playwright and Java.',
-      'Tôi đang học kiểm thử các rủi ro đó bằng Playwright và Java.',
-    ],
-  ],
   fehelp: [
     ['I know how a web page talks to an API.', 'Tôi hiểu cách giao diện gọi API.'],
     [
@@ -188,15 +138,13 @@ const short: Record<string, [string, string][]> = {
   ],
 }
 const cues: Record<string, string[]> = {
-  self: ['Vue', 'Double-click', 'Playwright Java'],
-  whyqa: ['User perspective', 'Hands-on QA', 'Fewer bugs'],
-  ai: ['Codex & Claude', 'Missed cases', 'Verify'],
+  self: ['Vue & UI', 'Back-end API', 'QA automation'],
+  ai: ['Codex & Claude', 'MCP & commits', 'Test cases'],
   readreq: ['Failures', 'Limits', 'Reset'],
   locator: ['Role', 'Scope', 'Test ID'],
   xp: ['Row', 'Text', 'Unique'],
   pom: ['Locators', 'Actions', 'Reuse'],
   env: ['Tools', 'Config', 'Smoke test'],
-  switchqa: ['Front-end', 'Risk', 'Automation'],
   fehelp: ['UI', 'API', 'Evidence'],
   doublepay: ['Sandbox', 'Double-click', 'One charge'],
   qty: ['Limits', 'Valid range', 'Invalid input'],

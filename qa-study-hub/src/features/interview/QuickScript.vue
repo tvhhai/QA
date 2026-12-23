@@ -2,11 +2,11 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useStorage, useEventListener } from '@vueuse/core'
 import { rescue } from '@/content/dryrun'
-import { topics, localized, findScripts } from './quickIndex'
+import { topics, localized, findScripts, resolveId } from './quickIndex'
 
 import { useRoute } from 'vue-router'
 import { useProgress } from '@/stores/progress'
-import { nextQuestions } from '@/content/interviewRound'
+import { related } from './related'
 import { entryById, practicePath, type Entry } from './catalog'
 import { spoken } from './answers'
 import RecallActions from './RecallActions.vue'
@@ -17,6 +17,7 @@ const tab = useStorage('qa-dryrun-topic-v2', 'focus')
 const openId = useStorage('qa-dryrun-open', '')
 const onlyHot = useStorage('qa-dryrun-hot', false)
 const showVi = useStorage('qa-dryrun-vi', true)
+openId.value = resolveId(openId.value)
 const migrated: Record<string, string> = {
   start: 'frontend',
   fe: 'frontend',
@@ -33,7 +34,7 @@ const migrated: Record<string, string> = {
 const home = (id: string) =>
   topics.slice(1).find((t) => t.sections.some((g) => g.items.some((s) => s.id === id)))
 if (migrated[tab.value]) tab.value = home(openId.value)?.id ?? migrated[tab.value]
-const linked = String(route.query.q ?? '')
+const linked = resolveId(String(route.query.q ?? ''))
 if (route.query.round === 'start' || (!linked && tab.value === 'focus')) {
   tab.value = 'focus'
   openId.value = 'self'
@@ -98,10 +99,17 @@ const rehearsal = ref(false)
 const reveal = ref(false)
 const hidden = computed(() => inRound.value && rehearsal.value && !reveal.value)
 const trail = ref<string[]>([])
-const branches = computed(() => (current.value ? nextQuestions(current.value.id).map(entryById) : []))
+const branches = computed(() =>
+  current.value ? related(current.value.id, inRound.value).map(entryById) : [],
+)
 function follow(id: string, back = false) {
   if (!back && current.value && id !== current.value.id) trail.value.push(current.value.id)
   resetFilters()
+  // Câu tiếp theo có thể nằm ở nhóm khác: chuyển sang nhóm đó, vẫn giữ đường quay lại.
+  if (!inRound.value && (searching.value || !results.value.some((s) => s.id === id))) {
+    query.value = ''
+    tab.value = home(id)?.id ?? 'focus'
+  }
   select(entryById(id))
   nextTick(() => {
     list.value?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' })
@@ -135,7 +143,8 @@ function toggleRehearsal() {
   expanded.value = false
   variant.value = 0
 }
-watch([tab, query], () => {
+watch(query, (value) => {
+  if (!value) return
   trail.value = []
   rehearsal.value = false
 })
@@ -173,6 +182,8 @@ function clearSearch() {
 }
 function topic(id: string) {
   query.value = ''
+  trail.value = []
+  rehearsal.value = false
   tab.value = id
   if (id === 'focus') restart()
   help.value = false
@@ -435,16 +446,19 @@ async function copy(text: string) {
               v-if="!inRound && !example && !variant && current.code && inlineCode"
               class="inline-example"
             ><code>{{current.code}}</code></pre>
-            <div v-if="inRound && !example" class="follow-ups">
+            <div v-if="!example && branches.length" class="follow-ups">
               <h3>{{ current.id === 'ask' ? 'Kết thúc buổi tập' : 'Có thể được hỏi tiếp' }}</h3>
               <button
                 v-for="item in branches"
                 :key="item.id"
                 :title="localized[item.id].q"
-                @click="item.id === 'self' ? restart() : follow(item.id)"
+                @click="inRound && item.id === 'self' ? restart() : follow(item.id)"
               >
                 <span v-if="showVi">{{ item.tag }}</span><span lang="en">{{ item.q }}</span
                 ><i class="pi pi-angle-right"></i>
+              </button>
+              <button v-if="!inRound && trail.length" @click="previous">
+                <i class="pi pi-arrow-left"></i> Quay lại câu trước
               </button>
             </div>
             <div class="answer-actions">

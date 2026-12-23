@@ -192,6 +192,10 @@ const scenarios: Scenario[] = [
         'For example, I’d check what happens if someone clicks Save twice before the first request finishes.',
         'Ví dụ, tôi sẽ thử bấm Lưu lần nữa khi yêu cầu trước vẫn đang chạy.',
       ],
+      [
+        'After a fix, I choose tests that use the same logic, like login, logout and password reset.',
+        'Sau khi sửa, tôi chọn các ca dùng chung logic, như đăng nhập, đăng xuất và đặt lại mật khẩu.',
+      ],
     ],
     words: [
       ['Open to it', 'để ngỏ khả năng'],
@@ -433,34 +437,6 @@ assertThat(page.getByTestId("order-42")).hasCount(0);`,
     code: 'List<String> expected = List.of("Tea", "Milk", "Tea");\nLocator names = page.getByTestId("product-name");\nassertThat(names).hasText(expected.toArray(String[]::new));',
   },
   {
-    id: 'switchqa',
-    tag: 'Từ FE sang QA',
-    q: ['How much QA experience do you have?', 'Bạn có bao nhiêu kinh nghiệm làm QA?'],
-    lines: [
-      [
-        'My background is in front-end development with Vue.',
-        'Tôi xuất phát từ lập trình giao diện với Vue.',
-      ],
-      [
-        'I’m new to a dedicated QA role. As a developer, I worked on forms, API calls and error handling.',
-        'Tôi mới chuyển sang vai trò QA chuyên trách. Khi làm FE, tôi xử lý biểu mẫu, gọi API và xử lý lỗi.',
-      ],
-      [
-        'For example, I’d check what happens if a user clicks Save twice on a slow connection.',
-        'Ví dụ, tôi sẽ kiểm tra chuyện gì xảy ra khi người dùng bấm Lưu hai lần lúc mạng chậm.',
-      ],
-      [
-        'I’m practicing how to turn these risks into test cases with Playwright and Java.',
-        'Tôi đang luyện chuyển những rủi ro này thành ca kiểm thử bằng Playwright và Java.',
-      ],
-    ],
-    words: [
-      ['background', 'nền tảng'],
-      ['dedicated QA role', 'QA chuyên trách'],
-      ['risk', 'rủi ro'],
-    ],
-  },
-  {
     id: 'savebtn',
     tag: 'Tìm nút Save',
     q: ['Find the Save button and verify the change.', 'Hãy tìm nút Lưu và xác minh dữ liệu đã được lưu.'],
@@ -637,6 +613,10 @@ assertThat(save).isEnabled();`,
       [
         'For example, “Still failing on build 42 in Chrome. I clicked Save once and got two records. I expected one.”',
         'Ví dụ ghi rõ bản build, trình duyệt, thao tác, thực tế và kỳ vọng.',
+      ],
+      [
+        'Before I close it, I reset the test data, and I record the build number and result.',
+        'Trước khi đóng, tôi đặt lại dữ liệu test, và ghi số build cùng kết quả.',
       ],
     ],
     words: [

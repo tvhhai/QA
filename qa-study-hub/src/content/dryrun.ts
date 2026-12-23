@@ -62,23 +62,15 @@ export const groups: ScriptGroup[] = [
         tag: 'Giới thiệu',
         hot: true,
         q: 'Can you introduce yourself?',
-        vi: 'Kinh nghiệm front-end và mục tiêu học QA',
+        vi: 'Kinh nghiệm front-end với Vue, rồi nối sang QA',
         say: [
-          'Hello, my name is Hai. Thank you for giving me this chance.',
-          'I have 5 years of experience as a front-end developer, mainly with Vue.',
-          'I built UI features from designs, and I worked with back-end developers on forms and API integration.',
-          'I also fixed bugs, so I know how a feature works and where it often breaks.',
-          'One question I ask is what happens if a user clicks Save twice.',
-          'I’d check the network requests and make sure only one record is created.',
-          'Now I am moving to QA, because I like to check quality and find problems early.',
-          'I want to learn how to find risks like this when the team first discusses a requirement.',
-          'I am learning manual testing: test cases, bug reports and regression testing.',
-          'For automation, I have practiced Java, Playwright and TestNG, including login tests for valid and invalid passwords.',
-          'I have also practiced Page Object Model, API testing and Allure report.',
-          'My strength is that I understand both the code and the user interface.',
-          'I am still new to QA, but I learn fast and I am not afraid to ask.',
+          'Hello, my name is Hai. I’m a front-end developer with 5 years of experience, mainly with Vue.',
+          'My main work is designing the UI and turning those designs into features for users.',
+          'To make those features work, I collaborate with the back-end team to design the APIs.',
+          'After building features for years, I now have a chance to learn QA automation with Playwright and Java, and expand my role.',
+          'This helps me see a feature not only as a developer, but also as a tester.',
         ],
-        end: 'I’d like to use my coding skills in QA and help the team prevent bugs early.',
+        end: 'So when I build features in the future, I can prevent more bugs and think in a new way.',
       },
       {
         id: 'ask',
@@ -225,20 +217,195 @@ popup.close();`,
       },
       {
         id: 'color',
-        tag: 'Text + màu',
+        tag: 'Nút màu gì?',
         hot: true,
-        q: 'How do you get the text of the "Click me" button and verify its color is blue?',
-        vi: 'Lấy chữ và kiểm màu nền. demoqa hiện là rgb(13, 110, 253)',
+        q: 'How do you verify that a button is green?',
+        vi: 'hasCSS · RGB, không phải hex hay tên màu',
         say: [
-          'I get the text with textContent or innerText.',
-          'Color is a CSS property, so I verify it with assertThat hasCSS.',
-          'The browser returns the color in RGB format. I check the real value in DevTools first.',
+          'Color is a CSS property, so I use assertThat hasCSS with background-color.',
+          'The browser returns RGB, so I compare with RGB, not the word green or a hex code.',
+          'I check the real value in DevTools, in the Computed tab, or ask for the design color.',
+          'If the color comes from a class like btn-success, checking the class is more stable.',
+          'For a hover color, I hover first and then check.',
         ],
-        end: 'On demoqa, the blue background is rgb(13, 110, 253).',
-        code: `Locator button = page.locator("#alertButton");
-String text = button.innerText();          // "Click me"
-assertThat(button).hasCSS("background-color", "rgb(13, 110, 253)");
-// text color would be: hasCSS("color", "rgb(255, 255, 255)")`,
+        end: 'CSS checks the real color. The class only checks the style name.',
+        code: `Locator btn = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Save"));
+
+// 1) màu thật (hex #28a745 = rgb(40, 167, 69))
+assertThat(btn).hasCSS("background-color", "rgb(40, 167, 69)");
+
+// 2) theo class (ít gãy khi đổi mã màu)
+assertThat(btn).hasClass(Pattern.compile("\\\\bbtn-success\\\\b"));
+
+// 3) màu khi hover
+btn.hover();
+assertThat(btn).hasCSS("background-color", "rgb(33, 136, 56)");
+
+// chữ: "color" · viền: "border-color" · có opacity: "rgba(40, 167, 69, 0.5)"
+// đọc giá trị để debug:
+String c = (String) btn.evaluate("e => getComputedStyle(e).backgroundColor");`,
+      },
+      {
+        id: 'toast',
+        tag: 'Toast · tooltip',
+        hot: true,
+        q: 'How do you verify a toast message or a tooltip?',
+        vi: 'Chờ hiện · kiểm chữ · chờ biến mất',
+        say: [
+          'A toast appears for a few seconds, so I assert it right after the action.',
+          'assertThat waits for it to appear, so I do not use sleep.',
+          'If it should close by itself, I also check that it is hidden.',
+          'For a tooltip, I hover on the element first.',
+        ],
+        end: 'Assert the text, not only that something popped up.',
+        code: `page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Save")).click();
+Locator toast = page.getByRole(AriaRole.ALERT);      // hoặc getByText("Saved")
+assertThat(toast).hasText("Saved successfully");
+assertThat(toast).isHidden();                        // tự đóng
+
+page.getByTestId("info").hover();
+assertThat(page.getByRole(AriaRole.TOOLTIP)).containsText("Required");`,
+      },
+      {
+        id: 'datepicker',
+        tag: 'Chọn ngày',
+        hot: true,
+        q: 'How do you select a date in a date picker?',
+        vi: 'input date: fill · lịch tự vẽ: click',
+        say: [
+          'If it is a native date input, I use fill with the format year, month, day.',
+          'If it is a custom calendar, I open it and click the month and the day.',
+          'I use a date relative to today, so the test does not expire.',
+          'I also test past dates, the last day of a month and February 29.',
+        ],
+        end: 'After selecting, I assert the value in the field.',
+        code: `String day = LocalDate.now().plusDays(7).toString();   // 2026-12-31
+page.getByLabel("Start date").fill(day);
+assertThat(page.getByLabel("Start date")).hasValue(day);
+
+// lịch tự vẽ
+page.locator("#datepicker").click();
+page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Next")).click();
+page.getByRole(AriaRole.GRIDCELL, new Page.GetByRoleOptions().setName("15").setExact(true)).click();`,
+      },
+      {
+        id: 'sorttable',
+        tag: 'Kiểm tra sắp xếp',
+        hot: true,
+        q: 'How do you verify that a table column is sorted?',
+        vi: 'Đọc cột · so với bản tự sắp',
+        say: [
+          'I click the column header and wait for the table to update.',
+          'I read all values of that column into a list.',
+          'I sort a copy in code and compare the two lists.',
+          'For prices, I convert text to numbers first.',
+        ],
+        end: 'Text sorting puts 100 before 9, so the data type matters.',
+        code: `page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Price")).click();
+Locator cells = page.locator("#products tbody td:nth-child(3)");
+assertThat(cells.first()).hasText("$5.99");   // chờ bảng sắp xong
+
+List<Double> actual = cells.allInnerTexts().stream()
+    .map(t -> Double.parseDouble(t.replaceAll("[^0-9.]", "")))
+    .toList();
+assertEquals(actual.stream().sorted().toList(), actual);`,
+      },
+      {
+        id: 'visual',
+        tag: 'So sánh giao diện',
+        hot: true,
+        q: 'How do you do visual testing with Playwright Java?',
+        vi: 'Java không có toHaveScreenshot',
+        say: [
+          'Visual testing compares a screenshot with an approved baseline image.',
+          'The built-in screenshot assertion is in the JavaScript test runner, not in Java.',
+          'In Java, I take a screenshot and compare it with an image library or a visual testing tool.',
+          'I hide dynamic parts like time and use the same screen size.',
+        ],
+        end: 'I use it for layout. For one color or text, a normal assertion is better.',
+        code: `page.setViewportSize(1280, 720);
+byte[] actual = page.locator("#header").screenshot(
+    new Locator.ScreenshotOptions().setMask(List.of(page.locator(".clock"))));
+// so bytes chỉ đúng khi cùng máy, cùng trình duyệt; thực tế dùng thư viện so pixel có ngưỡng
+BufferedImage now = ImageIO.read(new ByteArrayInputStream(actual));`,
+      },
+      {
+        id: 'mockapi',
+        tag: 'Mock API',
+        hot: true,
+        q: 'How do you test the UI when the API returns an error?',
+        vi: 'page.route · fulfill',
+        say: [
+          'I mock the response with page.route, so I do not need a broken server.',
+          'I return status 500 or an empty list and check what the user sees.',
+          'I register the route before the action that calls the API.',
+          'Mocks do not replace a real end to end test.',
+        ],
+        end: 'This lets me test errors that are hard to create for real.',
+        code: `page.route("**/api/orders", route -> route.fulfill(new Route.FulfillOptions()
+    .setStatus(500).setBody("{}")));
+page.navigate("https://shop.test/orders");
+assertThat(page.getByText("Something went wrong")).isVisible();
+
+// danh sách rỗng
+page.route("**/api/orders", route -> route.fulfill(new Route.FulfillOptions()
+    .setContentType("application/json").setBody("[]")));`,
+      },
+      {
+        id: 'brokenimg',
+        tag: 'Ảnh bị hỏng',
+        hot: true,
+        q: 'How do you verify that an image is loaded and not broken?',
+        vi: 'naturalWidth > 0 · isVisible chưa đủ',
+        say: [
+          'A broken image can still be visible, so isVisible is not enough.',
+          'I check that the natural width of the image is greater than zero.',
+          'I also check the alt text for accessibility.',
+          'For many images, I loop over all of them.',
+        ],
+        end: 'Visible does not mean loaded.',
+        code: `Locator logo = page.getByAltText("Logo");
+assertThat(logo).isVisible();
+page.waitForCondition(() -> (boolean) logo.evaluate("i => i.complete && i.naturalWidth > 0"));
+
+for (Locator img : page.locator("img").all()) {
+    boolean ok = (boolean) img.evaluate("i => i.complete && i.naturalWidth > 0");
+    assertTrue(ok, img.getAttribute("src"));
+}`,
+      },
+      {
+        id: 'shadow',
+        tag: 'Shadow DOM',
+        hot: true,
+        q: 'Can Playwright find elements inside a Shadow DOM?',
+        vi: 'CSS xuyên được · XPath không',
+        say: [
+          'Yes. CSS and role locators go into an open shadow root automatically.',
+          'XPath does not go into a shadow root.',
+          'A closed shadow root cannot be reached this way.',
+        ],
+        end: 'So I avoid XPath for web components.',
+        code: `page.locator("search-widget #query").fill("shoes");     // được
+page.getByPlaceholder("Search").fill("shoes");           // được
+// page.locator("//search-widget//input")                // 0 kết quả`,
+      },
+      {
+        id: 'bold',
+        tag: 'Chữ in đậm',
+        q: 'How do you verify that a text is bold?',
+        vi: 'hasCSS font-weight = 700',
+        say: [
+          'Bold is a CSS property, so I use assertThat hasCSS with font-weight.',
+          'The browser returns a number, so I compare with 700, not the word bold.',
+          'For the First Name header, I find it by the column header role.',
+        ],
+        end: 'Normal text is usually 400 and bold text is 700.',
+        code: `Locator header = page.getByRole(AriaRole.COLUMNHEADER,
+    new Page.GetByRoleOptions().setName("First Name"));
+assertThat(header).hasCSS("font-weight", "700");
+
+// Debug: xem giá trị thật
+header.evaluate("e => getComputedStyle(e).fontWeight");`,
       },
       {
         id: 'placeholder',
@@ -566,15 +733,18 @@ soft.assertAll();                                  // report all errors`,
         code: 'After five failed sign-ins, the account is locked for 15 minutes.\nSuggest boundary tests for attempts 4, 5 and 6.\nList test data, steps and expected results.\nFlag unclear rules instead of guessing.',
         tag: 'AI',
         hot: true,
-        q: 'Which AI tools do you use, and how would you use them for testing?',
-        vi: 'Codex và Claude trong kiểm thử',
+        q: 'Do you use AI? How do you use it in your work?',
+        vi: 'Dùng AI khi làm dev và khi làm QA',
         say: [
-          'I mainly use Codex and Claude.',
-          'For a login feature, I’d share a sample rule without private data and ask for edge cases.',
-          'If a Playwright test failed, I’d ask for possible causes and check them against the trace.',
-          'I’d review any suggested code and run the test myself.',
+          'Yes, I do. I mainly use Codex and Claude.',
+          'As a developer, I use them to shorten functions, optimize code and design shared components.',
+          'I connect them to Jira with MCP to read tickets, and to GitLab to create merge requests.',
+          'I also use AI to check my commits and write clearer commit messages.',
+          'In QA, I would use AI to read a ticket and suggest test cases, especially edge cases.',
+          'With Playwright MCP, AI can open the page and help me find locators and write draft tests.',
+          'When a test fails, I would give it the error log to find possible causes.',
         ],
-        end: 'AI saves time, but I am responsible for the quality.',
+        end: 'But I always check the result, run the tests myself, and never share sensitive data.',
       },
     ],
   },
@@ -582,6 +752,30 @@ soft.assertAll();                                  // report all errors`,
     id: 'api',
     title: 'API',
     items: [
+      {
+        id: 'apipost',
+        tag: 'Test POST',
+        hot: true,
+        q: 'You have a POST API that creates a record. What positive cases would you cover, and how do you verify it?',
+        vi: 'Đủ trường → chỉ trường bắt buộc → giá trị biên; kiểm 201 rồi GET lại',
+        say: [
+          'First, I send all valid fields.',
+          'Second, I send only the required fields.',
+          'Third, I send boundary values, like the maximum length.',
+          'I check status 201, the response body and the new ID.',
+          'Then I send a GET with that ID and compare the data.',
+        ],
+        end: 'So the record is created and can be read back.',
+        code: `APIResponse res = request.post("/users", RequestOptions.create()
+    .setData(Map.of("email", "a@test.com", "name", "Hai")));
+assertEquals(201, res.status());
+String id = JsonParser.parseString(res.text())
+    .getAsJsonObject().get("id").getAsString();
+
+APIResponse get = request.get("/users/" + id);
+assertEquals(200, get.status());
+assertTrue(get.text().contains("a@test.com"));`,
+      },
       {
         id: 'validate',
         tag: 'Validate gì',
@@ -1464,37 +1658,6 @@ for (String name : List.of("Features", "Solutions", "Plans", "Pricing", "Resourc
     title: "Front-end",
     items: [
       {
-        id: "selffe",
-        tag: "Giới thiệu (Vue)",
-        hot: true,
-        q: "Can you tell me about your front-end experience?",
-        vi: "Bản FE: nói rõ đã dùng Vue làm gì, rồi nối sang QA",
-        say: [
-          "My name is Hai. I worked as a front-end developer for 5 years.",
-          "In my projects, I used Vue to build features and reusable components.",
-          "I turned designs into working UI features.",
-          "The features included dashboards, data tables with search, filter and paging, detail pages and forms.",
-          "I worked with back-end developers to agree on the API and complete each feature.",
-          "I called the APIs, and I handled loading, empty and error states.",
-          "I also handled what each user role can see and do.",
-          "I used Git, reviewed code with the team, and fixed bugs with browser DevTools.",
-        ],
-        end: "Now I use this experience to test web applications better.",
-      },
-      {
-        id: "whyqa",
-        tag: "Vì sao chuyển QA",
-        hot: true,
-        q: "Why do you want to move from front-end to QA?",
-        vi: "Trải nghiệm vai trò QA để phát triển kỹ năng kiểm thử",
-        say: [
-          "I want to build on my development skills by working in QA.",
-          "I’d like to learn how to review requirements, design test cases and decide what to automate.",
-          "For example, before building a Save button, I’d ask how the system should handle a second click while the first request is still running.",
-        ],
-        end: "That helps the team agree on the expected behavior early and build features with fewer bugs.",
-      },
-      {
         id: "fehelp",
         tag: "FE giúp gì",
         hot: true,
@@ -1547,6 +1710,7 @@ for (String name : List.of("Features", "Solutions", "Plans", "Pricing", "Resourc
           "In Console, I look for JavaScript errors.",
           "In Network, I check the request, the status code and the response.",
           "In Application, I check cookies and local storage.",
+          "If a button does nothing, I check if it is enabled, then the console and the request.",
         ],
         end: "This helps me know if a bug is front-end or back-end.",
       },
@@ -1560,6 +1724,7 @@ for (String name : List.of("Features", "Solutions", "Plans", "Pricing", "Resourc
           "The data comes later from the API, so elements appear late or change.",
           "I wait for a real condition, like an element or a response.",
           "I do not use a fixed sleep.",
+          "A re-render can replace an element, so I use locators, not old element handles.",
         ],
         end: "Playwright auto-waiting and assertions help a lot.",
       },

@@ -3,13 +3,14 @@ import bank from '../../src/content/interview.json'
 import { practiceAll, catalog, cycleIds } from '../../src/features/interview/catalog'
 import { spoken } from '../../src/features/interview/answers'
 import { expect, it } from 'vitest'
+import { related } from '../../src/features/interview/related'
 import { findScripts, topics, localized } from '../../src/features/interview/quickIndex'
 
 it('keeps all scripts reachable, with matching translations', () => {
   const catalog = findScripts('')
   const ids = topics.flatMap((g) => g.sections.flatMap((s) => s.items.map((i) => i.id)))
   expect(new Set(ids)).toEqual(new Set(catalog.map((i) => i.id)))
-  expect(topics[0].sections.flatMap((s) => s.items)).toHaveLength(20)
+  expect(topics[0].sections.flatMap((s) => s.items)).toHaveLength(19)
   for (const s of catalog) expect(localized[s.id]?.say.length, s.id).toBe(s.say.length)
 })
 
@@ -28,7 +29,7 @@ it.each([
   ['btn delete', 'rowbtn'],
   ['aria-label', 'iconbtn'],
   ['jira reopen', 'fixjira'],
-  ['agile model', 'agilemodel'],
+  ['agile model', 'agile'],
   ['bien so luong', 'qty'],
   ['api loi 500', 'failedsave'],
 ])('ranks %s first', (q, id) => {
@@ -54,6 +55,15 @@ it('preserves the original practice IDs and groups related answers under one pri
     ).toBe(true)
   }
   for (const [step, id] of Object.entries(cycleIds)) expect(catalog.find((s) => s.id === id)?.step).toBe(step)
+})
+
+it('suggests existing next questions for every card', () => {
+  const ids = new Set(findScripts('').map((s) => s.id))
+  for (const id of ids) {
+    const next = related(id, false)
+    expect(next.length, id).toBeGreaterThan(0)
+    for (const n of next) expect(ids.has(n) && n !== id, `${id} -> ${n}`).toBe(true)
+  }
 })
 
 it('can reach every question from the introduction by following answers', () => {

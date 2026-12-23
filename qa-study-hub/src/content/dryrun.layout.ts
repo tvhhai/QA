@@ -16,7 +16,7 @@ export const layout: Topic[] = [
     sections: [
       [
         'Giới thiệu & chuyển nghề',
-        ['switchqa', 'self', 'selffe', 'fehelp', 'whyqa', 'career', 'strength', 'challenge', 'why', 'ask'],
+        ['self', 'fehelp', 'career', 'strength', 'challenge', 'why', 'ask'],
       ],
       ['Dùng AI', ['ai']],
       ['Kinh nghiệm front-end', ['vue', 'vif', 'spa', 'devtools', 'storage']],
@@ -78,10 +78,11 @@ export const layout: Topic[] = [
           'xp',
           'trello',
           'handle',
+          'shadow',
         ],
       ],
-      ['Thao tác', ['click', 'input', 'checkbox', 'dropdown', 'keyboard', 'frame']],
-      ['Kiểm tra trạng thái', ['visible', 'state', 'disabled', 'gettext', 'placeholder', 'color']],
+      ['Thao tác', ['click', 'input', 'checkbox', 'dropdown', 'keyboard', 'frame', 'datepicker']],
+      ['Kiểm tra trạng thái', ['visible', 'state', 'disabled', 'gettext', 'placeholder', 'color', 'bold', 'toast', 'sorttable', 'brokenimg', 'visual']],
       [
         'Chờ & cửa sổ',
         [
@@ -96,6 +97,7 @@ export const layout: Topic[] = [
           'popup',
           'auth',
           'download',
+          'mockapi',
         ],
       ],
       ['Trình duyệt', ['context', 'adv', 'selenium', 'methods', 'headless', 'shot']],
@@ -118,5 +120,5 @@ export const layout: Topic[] = [
       ['Allure', ['allurewhat', 'allure', 'allureanno', 'allureattach', 'allurerun']],
     ],
   },
-  { id: 'api', title: 'API & SQL', sections: [['HTTP & dữ liệu', ['http', 'validate', 'getapi', 'sql']]] },
+  { id: 'api', title: 'API & SQL', sections: [['HTTP & dữ liệu', ['http', 'apipost', 'validate', 'getapi', 'sql']]] },
 ]

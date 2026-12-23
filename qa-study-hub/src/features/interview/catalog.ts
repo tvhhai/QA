@@ -32,7 +32,7 @@ const matches: Record<string, string> = {
   'jira-reproduce': 'norepro',
   'agile-scrum': 'agilemodel',
   'agile-sprint': 'agile',
-  'frontend-intro': 'whyqa',
+  'frontend-intro': 'self',
 }
 export const cycleIds: Record<Step, string> = {
   overview: 'flow',
@@ -235,7 +235,6 @@ for (const step of Object.keys(cycleIds) as Step[]) {
 // Distinguish related questions when scanning the same topic.
 for (const [id, tag] of Object.entries({
   self: 'Giới thiệu',
-  whyqa: 'Từ dev sang QA',
   ai: 'Codex & Claude',
   pom: 'Page Object Model',
   env: 'Setup môi trường',
