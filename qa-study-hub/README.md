@@ -5,9 +5,9 @@ Bài tập thật nằm ở `../02-java-basic` — web đọc trực tiếp các
 
 ## Ôn phỏng vấn trên điện thoại
 
-[Tải PDF Anh–Việt gồm 120 câu và 58 ví dụ](output/pdf/QA-Interview-Mobile.pdf). Trên GitHub, chọn **Download raw file** và lưu vào điện thoại trước khi đi. Mở tệp bằng trình đọc PDF có hỗ trợ liên kết nội bộ.
+[Tải PDF Anh–Việt gồm 179 câu và 64 ví dụ](output/pdf/QA-Interview-Mobile.pdf). Trên GitHub, chọn **Download raw file** và lưu vào điện thoại trước khi đi. Mở tệp bằng trình đọc PDF có hỗ trợ liên kết nội bộ.
 
-Trang đầu có 20 câu ôn trong 30 phút. Chạm **Câu tiếp** để luyện lần lượt, **Xem ví dụ** để xem code hoặc mẫu ticket và **Khi bí** để xem cách xin nhắc lại câu hỏi. PDF là bản tĩnh, không đồng bộ tiến độ.
+Trang đầu có 20 câu ôn trong 30 phút. Bắt đầu bằng giới thiệu bản thân, sau đó chọn câu hỏi tiếp theo dựa trên ý vừa nói. Khi chạy `pnpm dev`, mở [Ôn 30 phút](http://localhost:5173/#/phong-van?round=start) và bật **Tự nói** để ẩn đáp án, chỉ giữ câu hỏi và ba từ khóa. Mục lục gồm Bản thân, Test Skills, Jira & Agile, Playwright, Java, Framework và API & SQL. Trên web, mục Life Cycle và Luyện nói dùng chung đánh dấu và lịch ôn với Tra nhanh. Chạm **Câu tiếp** để luyện lần lượt, **Xem ví dụ** để xem code hoặc mẫu ticket và **Khi bí** để xem cách xin nhắc lại câu hỏi. PDF là bản tĩnh, không đồng bộ tiến độ.
 
 ## Chạy
 

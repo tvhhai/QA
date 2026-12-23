@@ -5,6 +5,7 @@ const router=createRouter({
   routes: [
     { path: '/', name: 'home', component: () => import('./views/HomeView.vue') },
     { path: '/roadmap/:tab?', name: 'roadmap', component: () => import('./views/RoadmapView.vue') },
+    { path: '/phong-van/life-cycle', name: 'life-cycle', component: () => import('./views/LifeCycleView.vue') },
     { path: '/phong-van/:topic?/:question?', name: 'interview', component: () => import('./views/InterviewView.vue') },
     { path: '/on-nhanh', name: 'review', component: () => import('./views/ReviewView.vue') },
     { path: '/tai-lieu/jsts', redirect: '/chuong/ch01' },

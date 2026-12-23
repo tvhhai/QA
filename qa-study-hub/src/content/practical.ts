@@ -12,6 +12,371 @@ type Scenario = {
 
 const scenarios: Scenario[] = [
   {
+    id: 'qaPhases',
+    q: ['What does QA do in each phase of the SDLC?', 'QA làm gì ở từng giai đoạn của SDLC?'],
+    lines: [
+      [
+        'Planning and requirements. I’d identify risks, ask about missing rules and agree on acceptance criteria.',
+        'Lập kế hoạch và phân tích yêu cầu. Tôi sẽ xác định rủi ro, hỏi về quy tắc còn thiếu và thống nhất tiêu chí nghiệm thu.',
+      ],
+      [
+        'Design. I’d review user flows and error states. For example, what should happen if a user clicks Save twice?',
+        'Thiết kế. Tôi sẽ xem luồng thao tác và các trạng thái lỗi. Ví dụ, nếu người dùng bấm Lưu hai lần thì sao?',
+      ],
+      [
+        'Development. I’d prepare test cases and data, and agree with developers on which checks to automate.',
+        'Lập trình. Tôi sẽ chuẩn bị ca kiểm thử, dữ liệu và thống nhất với dev những gì cần tự động hóa.',
+      ],
+      [
+        'Testing. I’d run the tests, report bugs, retest fixes and check related features.',
+        'Kiểm thử. Tôi sẽ chạy test, báo lỗi, kiểm tra lại bản sửa và các chức năng liên quan.',
+      ],
+      [
+        'Release and maintenance. I’d check key flows after deployment, review reported issues and add tests to prevent repeat bugs.',
+        'Phát hành và bảo trì. Tôi sẽ kiểm tra luồng chính sau triển khai, xem lỗi được báo và thêm test để ngăn lỗi tái diễn.',
+      ],
+    ],
+    tag: 'QA trong SDLC',
+    words: [
+      ['Risks', 'rủi ro'],
+      ['Test design', 'thiết kế test'],
+      ['Release', 'phát hành'],
+    ],
+  },
+  {
+    id: 'functional',
+    q: [
+      'What is the difference between functional and non-functional testing?',
+      'Kiểm thử chức năng khác kiểm thử phi chức năng thế nào?',
+    ],
+    lines: [
+      [
+        'Functional testing checks what the system does. For example, can an Admin create a user while a Normal User is blocked?',
+        'Kiểm thử chức năng kiểm tra hệ thống làm gì. Ví dụ, Admin có tạo được tài khoản và Normal User có bị chặn không?',
+      ],
+      [
+        'Non-functional testing checks how well it works. For example, if the target is two seconds, does the page load that fast with 100 users online?',
+        'Kiểm thử phi chức năng đánh giá chất lượng hoạt động. Ví dụ, nếu mục tiêu là hai giây, trang có tải kịp khi có 100 người dùng trực tuyến không?',
+      ],
+    ],
+    tag: 'Functional vs Non-functional',
+    words: [
+      ['Behavior', 'hành vi'],
+      ['Quality', 'chất lượng'],
+      ['Load', 'tải'],
+    ],
+  },
+  {
+    id: 'verifyValidate',
+    q: [
+      'What is the difference between verification and validation?',
+      'Verification và validation khác nhau thế nào?',
+    ],
+    lines: [
+      [
+        'Verification asks, “Did we build it according to the specification?” I’d check that the password reset link expires after the required 15 minutes.',
+        'Verification kiểm tra sản phẩm có đúng đặc tả không. Tôi sẽ xác minh liên kết đặt lại mật khẩu hết hạn sau 15 phút như yêu cầu.',
+      ],
+      [
+        'Validation asks, “Does it meet the user’s real need?” I’d check whether users can actually recover access in time, even if the email arrives late.',
+        'Validation kiểm tra sản phẩm có đáp ứng nhu cầu thực tế không. Tôi sẽ xem người dùng có kịp lấy lại quyền truy cập khi email đến muộn không.',
+      ],
+    ],
+    tag: 'Verification vs Validation',
+    words: [
+      ['Specification', 'đặc tả'],
+      ['User need', 'nhu cầu người dùng'],
+      ['Evidence', 'bằng chứng'],
+    ],
+  },
+  {
+    id: 'whenRegression',
+    q: [
+      'When do you perform regression testing and sanity testing?',
+      'Khi nào bạn chạy regression test và sanity test?',
+    ],
+    lines: [
+      [
+        'After a small change, I’d run a focused sanity check first to see if the changed area works well enough to continue.',
+        'Sau thay đổi nhỏ, tôi sẽ kiểm tra nhanh vùng vừa sửa để xem có thể test tiếp không.',
+      ],
+      [
+        'I’d run regression tests after changes that could affect existing features and before release. The higher the risk, the wider the coverage.',
+        'Tôi sẽ chạy hồi quy sau thay đổi có thể ảnh hưởng tính năng cũ và trước khi phát hành. Rủi ro càng cao thì phạm vi càng rộng.',
+      ],
+      [
+        'For example, after a tax change, I’d check the new calculation first, then discounts, invoices and refunds.',
+        'Ví dụ, sau khi thay đổi thuế, tôi sẽ kiểm tra cách tính mới trước, sau đó kiểm tra giảm giá, hóa đơn và hoàn tiền.',
+      ],
+    ],
+    tag: 'Khi nào hồi quy?',
+    words: [
+      ['Sanity', 'kiểm tra hẹp'],
+      ['Risk', 'rủi ro'],
+      ['Regression', 'hồi quy'],
+    ],
+  },
+  {
+    id: 'urgentBug',
+    q: ['How would you handle a P1/P2 or S1/S2 issue?', 'Bạn xử lý lỗi P1/P2 hoặc S1/S2 thế nào?'],
+    lines: [
+      [
+        'I’d quickly check who is affected and whether data or a critical flow is at risk. I’d avoid repeating any action that could cause more damage.',
+        'Tôi sẽ nhanh chóng xác định ai bị ảnh hưởng và liệu dữ liệu hay luồng chính có gặp rủi ro không. Tôi tránh lặp lại thao tác có thể gây thêm thiệt hại.',
+      ],
+      [
+        'For an active critical incident, I’d alert the on-call team immediately, even before I have every detail. I’d log the evidence and follow the team’s escalation rules for other urgent issues.',
+        'Nếu sự cố nghiêm trọng đang diễn ra, tôi sẽ báo ngay cho đội trực dù chưa đủ chi tiết. Tôi sẽ ghi bằng chứng và theo quy trình báo cấp trên cho các lỗi khẩn khác.',
+      ],
+      [
+        'I’d help verify a workaround or fix, retest the original case, run focused regression tests and update the team on remaining risks.',
+        'Tôi sẽ hỗ trợ xác minh biện pháp tạm thời hoặc bản sửa, test lại lỗi gốc, chạy hồi quy có trọng tâm và báo rủi ro còn lại.',
+      ],
+    ],
+    tag: 'Xử lý P1/P2, S1/S2',
+    words: [
+      ['Impact', 'ảnh hưởng'],
+      ['Escalate', 'báo cấp xử lý'],
+      ['Verify', 'xác minh'],
+    ],
+  },
+  {
+    id: 'adminCreate',
+    q: [
+      'Only Admin can create users. The roles are Admin, Business and Normal User. The fields are Email, Display Name and Role. What would you test?',
+      'Chỉ Admin được tạo người dùng. Hệ thống có ba vai trò Admin, Business và Normal User. Form có Email, Display Name và Role. Bạn test gì?',
+    ],
+    lines: [
+      [
+        'I’d confirm which roles an Admin can assign, which fields are required and whether email addresses must be unique.',
+        'Tôi sẽ xác nhận Admin được gán vai trò nào, trường nào bắt buộc và email có phải duy nhất không.',
+      ],
+      [
+        'As Admin, I’d create a user for each allowed role. I’d verify the saved email, name and role, then check the new user’s actual permissions.',
+        'Với Admin, tôi sẽ tạo tài khoản cho từng vai trò được phép, kiểm tra email, tên và vai trò đã lưu, rồi xác minh quyền thực tế của tài khoản mới.',
+      ],
+      [
+        'For both Business and Normal User, I’d check the button, the direct page URL and the create request. The server must deny creation and no account should appear.',
+        'Với cả Business và Normal User, tôi sẽ kiểm tra nút tạo, đường dẫn trực tiếp và yêu cầu tạo tài khoản. Máy chủ phải từ chối và không có tài khoản mới.',
+      ],
+      [
+        'I’d test missing fields, invalid or duplicate emails, blank and maximum-length names, and missing or unsupported roles against the agreed rules.',
+        'Tôi sẽ đối chiếu quy tắc với trường bỏ trống, email sai hoặc trùng, tên chỉ có khoảng trắng hoặc dài tối đa, vai trò thiếu hoặc không hợp lệ.',
+      ],
+      [
+        'I’d also double-click Submit and retry after a timeout. I’d expect clear feedback and no duplicate or partially created accounts.',
+        'Tôi cũng sẽ bấm gửi hai lần và thử lại sau timeout. Tôi mong đợi thông báo rõ, không tạo trùng hay lưu tài khoản dở dang.',
+      ],
+    ],
+    tag: 'Admin tạo user',
+    words: [
+      ['Permissions', 'quyền'],
+      ['Validation', 'kiểm tra dữ liệu'],
+      ['Duplicates', 'bản ghi trùng'],
+    ],
+  },
+  {
+    id: 'career',
+    tag: 'Quay lại dev?',
+    q: ['Do you see yourself going back to development?', 'Bạn có nghĩ mình sẽ quay lại làm dev không?'],
+    lines: [
+      [
+        'I’m open to it. Right now, I want to grow in QA and help the team catch bugs early.',
+        'Tôi để ngỏ khả năng đó. Hiện tại, tôi muốn phát triển kỹ năng QA và giúp nhóm phát hiện lỗi sớm.',
+      ],
+      [
+        'If I return to development, I’ll use what I learn in QA to build features with fewer bugs.',
+        'Nếu quay lại làm dev, tôi sẽ áp dụng những gì học được từ QA để làm ra tính năng ít lỗi hơn.',
+      ],
+      [
+        'For example, I’d check what happens if someone clicks Save twice before the first request finishes.',
+        'Ví dụ, tôi sẽ thử bấm Lưu lần nữa khi yêu cầu trước vẫn đang chạy.',
+      ],
+    ],
+    words: [
+      ['Open to it', 'để ngỏ khả năng'],
+      ['QA skills', 'kỹ năng kiểm thử'],
+      ['Fewer bugs', 'ít lỗi hơn'],
+    ],
+  },
+  {
+    id: 'handoff',
+    tag: 'Nhận yêu cầu',
+    q: [
+      'Another team sends you a requirement. What do you do first?',
+      'Nhóm khác gửi yêu cầu, bạn xử lý thế nào?',
+    ],
+    lines: [
+      [
+        'I’d ask who will use the feature and what they need to do.',
+        'Tôi hỏi ai sẽ dùng tính năng và mục tiêu của họ.',
+      ],
+      [
+        'I’d confirm the acceptance criteria with the team using an example.',
+        'Tôi dùng ví dụ để chốt tiêu chí chấp nhận với bên gửi.',
+      ],
+      [
+        'I’d record the rules in Jira and prepare test cases for the main risks.',
+        'Tôi ghi quy tắc đã thống nhất vào Jira rồi viết test cho rủi ro chính.',
+      ],
+    ],
+    words: [
+      ['Goal', 'mục tiêu'],
+      ['Confirm', 'xác nhận'],
+      ['Test cases', 'ca kiểm thử'],
+    ],
+  },
+  {
+    id: 'noUI',
+    tag: 'Chưa có màn hình',
+    q: ['How would you write tests if the UI isn’t ready yet?', 'Chưa có màn hình thì viết test thế nào?'],
+    lines: [
+      [
+        'I can write test cases from the business rules before the UI is ready.',
+        'Tôi có thể viết test case từ quy tắc nghiệp vụ khi chưa có UI.',
+      ],
+      [
+        'For example, after five failed logins, the correct password should still be blocked during the lock period.',
+        'Ví dụ, sau 5 lần sai, nhập đúng khi còn thời hạn khóa vẫn phải bị chặn.',
+      ],
+      [
+        'If the API is ready, I’d test it first. I’d add browser checks once the UI is available.',
+        'Có API thì kiểm tra trước. Khi UI sẵn sàng, tôi mới kiểm tra trên trình duyệt.',
+      ],
+    ],
+    words: [
+      ['Rules', 'quy tắc'],
+      ['API first', 'thử API nếu có'],
+      ['UI later', 'xác minh UI sau'],
+    ],
+    code: 'Given an active account with no failed attempts\nWhen I enter a wrong password five times\nAnd I enter the correct password one minute later\nThen sign-in is blocked and no session is created.\n\nNếu chưa có cả API, xác nhận ví dụ với BA và chuẩn bị dữ liệu. Chưa thể kết luận tính năng đã pass.',
+  },
+  {
+    id: 'ciFail',
+    tag: 'Local pass, CI fail',
+    q: [
+      'Your test passes locally but fails on Jenkins. How would you investigate?',
+      'Test chạy ở máy bạn thì pass nhưng Jenkins lại fail. Bạn làm gì?',
+    ],
+    lines: [
+      [
+        'I’d find the first failing step in the Jenkins log and check the Playwright trace if available.',
+        'Tôi tìm bước lỗi đầu tiên trong log Jenkins và xem trace nếu có.',
+      ],
+      [
+        'I’d compare the commit, environment, browser version and test data.',
+        'Tôi so sánh phiên bản code, môi trường, trình duyệt và dữ liệu.',
+      ],
+      [
+        'I’d run the same test locally in headless mode, fix the cause and rerun it on Jenkins.',
+        'Tôi chạy lại cùng test ở chế độ không mở cửa sổ trình duyệt, sửa nguyên nhân rồi kiểm tra trên Jenkins.',
+      ],
+    ],
+    words: [
+      ['Logs', 'nhật ký'],
+      ['Compare', 'so sánh'],
+      ['Reproduce', 'tái hiện'],
+    ],
+    code: 'Ví dụ: Jenkins dừng ở bước chờ Dashboard.\n1. Trace cho thấy màn hình vẫn ở Login.\n2. Kiểm tra phản hồi đăng nhập và cấu hình tài khoản CI.\n3. Nếu API trả 401, xử lý lỗi xác thực trước khi đổi timeout.\n4. Chạy lại trên cùng môi trường và xác minh kết quả.',
+  },
+  {
+    id: 'waitFail',
+    tag: 'Xử lý timeout',
+    q: [
+      'Playwright times out when clicking Save. What would you check?',
+      'Playwright bị timeout khi bấm Save. Bạn kiểm tra gì?',
+    ],
+    lines: [
+      [
+        'I’d check the trace to see what Playwright was waiting for.',
+        'Tôi xem trace để biết Playwright đang chờ điều kiện gì.',
+      ],
+      [
+        'I’d check the locator, the button state and any overlay blocking the click.',
+        'Kiểm tra locator, trạng thái nút và lớp phủ có chặn click không.',
+      ],
+      [
+        'I’d fix the cause. I’d only increase the timeout if the extra wait is expected.',
+        'Tôi xử lý nguyên nhân. Chỉ tăng timeout khi thời gian chờ dài hơn là hợp lý.',
+      ],
+    ],
+    words: [
+      ['Trace', 'xem bước lỗi'],
+      ['State', 'trạng thái'],
+      ['Cause', 'nguyên nhân'],
+    ],
+    code: 'Locator save = page.getByRole(AriaRole.BUTTON,\n    new Page.GetByRoleOptions().setName("Save"));\nassertThat(save).isEnabled();\nsave.click();\nassertThat(page.getByRole(AriaRole.STATUS)).hasText("Saved");',
+  },
+  {
+    id: 'xpathAlert',
+    tag: 'XPath → Alert',
+    q: [
+      'Use XPath to click Delete. How would you handle the browser alert?',
+      'Dùng XPath bấm Delete. Bạn xử lý hộp thoại trình duyệt thế nào?',
+    ],
+    lines: [
+      [
+        'I’d use XPath to find the button. A browser alert is outside the page DOM.',
+        'Tôi dùng XPath tìm nút. Alert gốc của trình duyệt nằm ngoài DOM.',
+      ],
+      [
+        'I’d register the dialog handler before clicking, then accept the alert.',
+        'Tôi đăng ký xử lý dialog trước khi bấm, rồi chấp nhận alert.',
+      ],
+      [
+        'I’d check the message and verify that the item is gone.',
+        'Tôi kiểm tra nội dung thông báo và xác nhận mục đã biến mất.',
+      ],
+    ],
+    words: [
+      ['Locate', 'tìm nút'],
+      ['Listen', 'đăng ký trước'],
+      ['Verify', 'xác minh'],
+    ],
+    code: `// Ví dụ alert thông báo sau khi xóa
+Locator row = page.getByTestId("order-42");
+assertThat(row).isVisible();
+var message = new java.util.concurrent.atomic.AtomicReference<String>();
+page.onceDialog(d -> {
+    message.set(d.message());
+    d.accept();
+});
+row.locator("xpath=.//button[normalize-space(.)='Delete']").click();
+assertThat(row).hasCount(0);
+org.testng.Assert.assertEquals(message.get(), "Order deleted");`,
+  },
+  {
+    id: 'modal',
+    tag: 'Alert hay modal?',
+    q: ['What if the popup is an HTML modal instead?', 'Nếu hộp thoại là modal HTML thì sao?'],
+    lines: [
+      [
+        'I’d inspect the page to see if the dialog is in the DOM.',
+        'Tôi dùng DevTools xem hộp thoại có nằm trong DOM không.',
+      ],
+      [
+        'For an HTML modal, I’d find the Confirm button inside the dialog and click it.',
+        'Nếu là HTML, tôi tìm và bấm nút Confirm bên trong hộp thoại.',
+      ],
+      [
+        'I’d verify that the modal closes and the correct item disappears.',
+        'Tôi xác minh modal đóng và đúng mục đã biến mất.',
+      ],
+    ],
+    words: [
+      ['Inspect', 'xem DOM'],
+      ['Scope', 'giới hạn vùng tìm'],
+      ['Verify', 'kiểm tra'],
+    ],
+    code: `// Sau khi bấm Delete, nếu modal có role="dialog"
+Locator modal = page.getByRole(AriaRole.DIALOG);
+assertThat(modal).isVisible();
+modal.getByRole(AriaRole.BUTTON,
+    new Locator.GetByRoleOptions().setName("Confirm")).click();
+assertThat(modal).isHidden();
+assertThat(page.getByTestId("order-42")).hasCount(0);`,
+  },
+  {
     id: 'iconbtn',
     tag: 'Nút chỉ có icon',
     q: [

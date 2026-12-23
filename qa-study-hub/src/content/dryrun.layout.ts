@@ -1,148 +1,122 @@
-// Cách xếp nút trên trang Tra nhanh: nhóm lớn (tab) → mục nhỏ → id câu hỏi trong dryrun.ts.
+import { interviewRound } from './interviewRound'
 type Topic = { id: string; title: string; sections: [string, string[]][] }
-// Lối tắt tham chiếu câu trong danh mục, không nhân bản nội dung.
 export const shortcuts: Topic[] = [
   {
     id: 'focus',
     title: 'Ôn 30 phút',
+    sections: interviewRound.map(([name, ids]) => [name, [...ids]]),
+  },
+]
+
+// A script has one home. Only the timed review reuses questions across topics.
+export const layout: Topic[] = [
+  {
+    id: 'frontend',
+    title: 'Bản thân',
     sections: [
-      ['3 phút · FE sang QA', ['switchqa', 'fehelp']],
-      ['9 phút · Kỹ năng test', ['doublepay', 'qty', 'severity', 'retest', 'logincases', 'notime']],
-      ['9 phút · Playwright Java', ['savebtn', 'rowbtn', 'failedsave', 'javaList', 'auto', 'flk']],
-      ['5 phút · Jira', ['ticket', 'bugsample', 'fixjira', 'reject']],
-      ['4 phút · Agile', ['agilemodel', 'sprintend']],
+      [
+        'Giới thiệu & chuyển nghề',
+        ['switchqa', 'self', 'selffe', 'fehelp', 'whyqa', 'career', 'strength', 'challenge', 'why', 'ask'],
+      ],
+      ['Dùng AI', ['ai']],
+      ['Kinh nghiệm front-end', ['vue', 'vif', 'spa', 'devtools', 'storage']],
     ],
   },
   {
-    id: 'live',
-    title: 'Playwright Java',
+    id: 'qa',
+    title: 'Test Skills',
+    sections: [
+      ['Thiết kế test', ['testcase', 'casesample', 'scenario', 'design', 'form', 'adminCreate', 'qty']],
+      ['Tình huống thực tế', ['logincases', 'listcases', 'cartcases', 'uploadcases', 'doublepay', 'notime', 'anyfeature', 'choose', 'stop']],
+      [
+        'Phạm vi kiểm thử',
+        [
+          'retest',
+          'regression',
+          'sanity',
+          'whenRegression',
+          'functional',
+          'verifyValidate',
+          'types6',
+          'levels',
+          'qaqc',
+        ],
+      ],
+      [
+        'Quy trình & kế hoạch',
+        ['flow', 'sdlc', 'qaPhases', 'stlc', 'plan', 'handoff', 'noUI', 'readreq', 'noreq', 'figma'],
+      ],
+    ],
+  },
+  {
+    id: 'jira',
+    title: 'Jira & Agile',
     sections: [
       [
-        'Tìm và kiểm tra',
+        'Từ ticket đến đóng lỗi',
+        ['ticket', 'jira', 'bug', 'bugsample', 'lifecycle', 'fixjira', 'severity', 'prio'],
+      ],
+      ['Xử lý tình huống', ['reject', 'norepro', 'regbug', 'urgentBug', 'prod']],
+      ['Agile & Scrum', ['agilemodel', 'agile', 'sprintend']],
+    ],
+  },
+  {
+    id: 'playwright',
+    title: 'Playwright',
+    sections: [
+      [
+        'Tìm và xác minh',
         [
           'savebtn',
           'rowbtn',
           'iconbtn',
           'failedsave',
-          'javaList',
+          'signup',
           'locator',
           'testid',
-          'visible',
-          'state',
-          'disabled',
-          'verify',
+          'many',
+          'xp',
+          'trello',
+          'handle',
         ],
       ],
-      ['Chờ và tổ chức test', ['auto', 'wait', 'flk', 'context', 'pom', 'data', 'parallel']],
-    ],
-  },
-  {
-    id: 'jiraFlow',
-    title: 'Jira',
-    sections: [
+      ['Thao tác', ['click', 'input', 'checkbox', 'dropdown', 'keyboard', 'frame']],
+      ['Kiểm tra trạng thái', ['visible', 'state', 'disabled', 'gettext', 'placeholder', 'color']],
       [
-        'Từ ticket đến đóng lỗi',
-        ['ticket', 'jira', 'bug', 'bugsample', 'severity', 'prio', 'fixjira', 'retest'],
+        'Chờ & cửa sổ',
+        [
+          'auto',
+          'wait',
+          'flk',
+          'waitFail',
+          'timeout',
+          'xpathAlert',
+          'modal',
+          'alert',
+          'popup',
+          'auth',
+          'download',
+        ],
       ],
-      ['Tình huống', ['reject', 'norepro', 'regbug', 'prod']],
+      ['Trình duyệt', ['context', 'adv', 'selenium', 'methods', 'headless', 'shot']],
     ],
   },
   {
-    id: 'scrum',
-    title: 'Agile',
+    id: 'java',
+    title: 'Java',
     sections: [
-      [
-        'Scrum và công việc QA',
-        ['agilemodel', 'agile', 'sprintend', 'readreq', 'noreq', 'notime', 'stop', 'ask'],
-      ],
-    ],
-  },
-]
-
-export const layout: Topic[] = [
-  {
-    id: 'start',
-    title: 'Mở đầu',
-    sections: [['Giới thiệu, bản thân', ['self', 'strength', 'challenge', 'why', 'ask']]],
-  },
-  {
-    id: 'fe',
-    title: 'Front-end',
-    sections: [
-      ['Bản thân (FE)', ['switchqa', 'selffe', 'whyqa', 'fehelp']],
-      ['Vue', ['vue', 'vif', 'spa']],
-      ['Web và công cụ', ['devtools', 'testid', 'storage']],
+      ['OOP & cấu trúc', ['oop', 'iface', 'exception']],
+      ['Collections', ['javaList', 'collection']],
     ],
   },
   {
-    id: 'qawork',
-    title: 'Nghiệp vụ QA',
-    sections: [
-      ['Thực hành', ['doublepay', 'qty']],
-      ['Đã bị hỏi ở dry run', ['retest', 'types6', 'prio', 'sdlc', 'ticket', 'form', 'bug']],
-      ['Quy trình và mẫu viết', ['flow', 'readreq', 'casesample', 'bugsample']],
-      [
-        'Tập test nhiều tính năng',
-        ['anyfeature', 'listcases', 'cartcases', 'uploadcases', 'logincases'],
-      ],
-      ['Khái niệm hay bị hỏi', ['qaqc', 'scenario', 'sanity', 'stop']],
-    ],
-  },
-  {
-    id: 'element',
-    title: 'Element',
-    sections: [
-      ['Thực hành', ['savebtn', 'rowbtn', 'iconbtn', 'failedsave']],
-      ['Thao tác', ['input', 'click', 'checkbox', 'dropdown', 'keyboard', 'signup']],
-      ['Đọc và kiểm tra', ['gettext', 'visible', 'state', 'disabled', 'placeholder', 'color']],
-      ['Tìm element', ['locator', 'many', 'xp', 'trello', 'handle']],
-    ],
-  },
-  {
-    id: 'event',
-    title: 'Popup · Chờ',
-    sections: [
-      ['Cửa sổ và file', ['alert', 'popup', 'auth', 'download', 'frame']],
-      ['Chờ và flaky', ['auto', 'wait', 'timeout', 'flk']],
-    ],
-  },
-  {
-    id: 'fw',
+    id: 'framework',
     title: 'Framework',
     sections: [
-      ['Playwright', ['adv', 'selenium', 'context', 'methods', 'headless', 'shot']],
-      ['Cấu trúc dự án', ['pom', 'data', 'exception', 'env', 'parallel']],
-      ['CI và Git', ['jenkins', 'git']],
-    ],
-  },
-  {
-    id: 'tools',
-    title: 'Allure · TestNG',
-    sections: [
+      ['Tổ chức dự án', ['pom', 'data', 'env', 'parallel', 'git', 'jenkins', 'ciFail']],
+      ['TestNG', ['testng', 'order', 'tgattr', 'provider', 'tgassert', 'verify', 'suite', 'common']],
       ['Allure', ['allurewhat', 'allure', 'allureanno', 'allureattach', 'allurerun']],
-      ['TestNG', ['testng', 'order', 'tgattr', 'provider', 'tgassert', 'suite']],
-      ['Method hay dùng', ['common']],
     ],
   },
-  {
-    id: 'qa',
-    title: 'QA cơ bản',
-    sections: [
-      [
-        'Kiến thức',
-        ['lifecycle', 'testcase', 'severity', 'regression', 'levels', 'stlc', 'design', 'plan', 'choose'],
-      ],
-      ['Jira và Scrum', ['fixjira', 'agilemodel', 'sprintend']],
-      ['Công việc hằng ngày', ['jira', 'agile', 'figma', 'ai']],
-      ['Tình huống', ['notime', 'reject', 'regbug', 'prod', 'norepro', 'noreq']],
-    ],
-  },
-  {
-    id: 'code',
-    title: 'Java · API',
-    sections: [
-      ['Java', ['javaList', 'oop', 'collection', 'verify', 'iface']],
-      ['API và SQL', ['http', 'validate', 'getapi', 'sql']],
-    ],
-  },
+  { id: 'api', title: 'API & SQL', sections: [['HTTP & dữ liệu', ['http', 'validate', 'getapi', 'sql']]] },
 ]

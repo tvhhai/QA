@@ -63,6 +63,7 @@ export function useNavigation() {
       icon: 'pi pi-microphone',
       items: [
         { key: 'interview', label: 'Phỏng vấn Anh – Việt', to: { name: 'interview' } },
+        { key: 'life-cycle', label: 'Life Cycle · QA', to: { name: 'life-cycle' } },
         { key: 'review', label: 'Ôn nhanh', to: { name: 'review' } },
         { key: 'cheat', label: 'Cheatsheet', to: { name: 'cheatsheet' } },
       ],

@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 import { paused, syncEnabled } from '@/stores/gitSync'
 import BackupPanel from '@/components/BackupPanel.vue'
-import bank from '@/content/interview.json'
+import { practiceAll } from '@/features/interview/catalog'
 import Button from 'primevue/button'
 import { getChapters, getPages } from '@/content'
 import { useProgress } from '@/stores/progress'
@@ -67,11 +67,7 @@ const groups = computed(() => [
   { title: 'Đã đánh dấu', entries: items.value },
   { title: items.value.length ? 'Ghi chú khác' : 'Ghi chú', entries: notes.value },
 ])
-const prompts = computed(() =>
-  bank
-    .flatMap((t) => t.questions.map((q) => ({ ...q, topic: t.id, id: t.id + '-' + q.key })))
-    .filter((q) => progress.saved.includes(q.id)),
-)
+const prompts = computed(() => practiceAll.filter((q) => progress.saved.includes(q.id)))
 const resetAll = () => {
   if (window.confirm('Xóa tiến độ, Roadmap, câu đã lưu và ghi chú trên máy này?')) {
     if (syncEnabled) paused.value = true
@@ -111,7 +107,7 @@ const resetAll = () => {
     <section v-if="prompts.length">
       <h2>Phỏng vấn · Luyện lại</h2>
       <div class="saved-row" v-for="q in prompts" :key="q.id">
-        <RouterLink :to="'/phong-van/' + q.topic + '/' + q.id"
+        <RouterLink :to="'/phong-van/' + q.groupId + '/' + q.id"
           ><strong>{{ q.en }}</strong
           ><small>{{ q.vi }}</small></RouterLink
         >

@@ -1,12 +1,18 @@
 <script setup lang="ts">
 import { useProgress } from '@/stores/progress'
 import { storeToRefs } from 'pinia'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, watchPostEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { useStorage } from '@vueuse/core'
+import RecallActions from '@/features/interview/RecallActions.vue'
 import SpeakingPractice from '@/features/interview/SpeakingPractice.vue'
 import QuickScript from '@/features/interview/QuickScript.vue'
-import bank from '@/content/interview.json'
+import {
+  practiceTopics as topics,
+  practiceAll as all,
+  legacyTopics,
+  entryById,
+} from '@/features/interview/catalog'
 
 const route = useRoute()
 // /phong-van không có chủ đề = bảng tra nhanh
@@ -19,11 +25,6 @@ const modes = [
   ['vi', 'Tiếng Việt'],
   ['both', 'Song ngữ'],
 ]
-const topics = bank.map((t) => ({
-  ...t,
-  questions: t.questions.map((q) => ({ ...q, id: t.id + '-' + q.key, topic: t.title })),
-}))
-const all = topics.flatMap((t) => t.questions)
 const marked = computed(() => all.filter((q) => saved.value.includes(q.id)))
 const due = computed(() => all.filter((q) => (progress.reviews['itv-' + q.id]?.due ?? 0) <= Date.now()))
 const session = ref<typeof all>([])
@@ -51,19 +52,35 @@ function start() {
   turn.value = 0
   practicing.value = true
 }
-const group = computed(() =>
-  route.params.topic === 'saved'
-    ? { id: 'saved', title: 'Cần luyện thêm', questions: marked.value }
-    : (topics.find((t) => t.id === route.params.topic) ?? topics[0]),
-)
+const target = computed(() => all.find((q) => q.id === route.params.question))
+const group = computed(() => {
+  if (route.params.topic === 'saved') return { id: 'saved', title: 'Đã lưu', questions: marked.value }
+  const id = target.value?.groupId ?? route.params.topic
+  return (
+    topics.find((t) => t.id === id) ??
+    topics.find((t) => t.id === (id === 'xpath' ? 'playwright' : id === 'agile' ? 'jira' : 'qa'))!
+  )
+})
 const pool = computed(() => group.value.questions)
-const index = computed(() =>
-  Math.max(
+const index = computed(() => {
+  const legacy = legacyTopics[String(route.params.topic)]
+  const id = target.value?.id ?? (legacy ? entryById(legacy).progressId : '')
+  return Math.max(
     0,
-    pool.value.findIndex((q) => q.id === route.params.question),
-  ),
-)
+    pool.value.findIndex((q) => q.id === id),
+  )
+})
 const card = computed(() => (practicing.value ? session.value[turn.value] : pool.value[index.value]))
+const questions = ref<HTMLElement>()
+watchPostEffect(() => {
+  const el = questions.value
+  if (!el || !card.value || el.scrollHeight <= el.clientHeight) return
+  const current = el.querySelector<HTMLElement>('[aria-current=step]')
+  if (current) {
+    const y = current.getBoundingClientRect().top - el.getBoundingClientRect().top
+    if (y < 0 || y + current.offsetHeight > el.clientHeight) el.scrollTop += y - el.clientHeight / 3
+  }
+})
 const revealed = ref(false)
 const path = (i: number) => '/phong-van/' + group.value.id + '/' + pool.value[i].id
 watch(card, () => {
@@ -78,7 +95,7 @@ function toggle(id: string) {
   <QuickScript v-if="quick" />
   <div v-else class="desk">
     <header>
-      <h1>Phỏng vấn QA</h1>
+      <h1>{{ group.id === 'saved' ? 'Đã lưu' : 'Luyện nói' }}</h1>
       <div class="switch" aria-label="Ngôn ngữ" role="group">
         <button
           v-for="[key, label] in modes"
@@ -90,11 +107,13 @@ function toggle(id: string) {
         </button>
       </div>
     </header>
-    <p>
-      {{ all.length }} câu hỏi. Chọn một chủ đề, dùng ba từ khóa để nói thành câu rồi đối chiếu với câu mẫu.
-    </p>
     <nav @click="practicing = false" aria-label="Chủ đề phỏng vấn">
-      <RouterLink to="/phong-van">Tra nhanh</RouterLink>
+      <RouterLink :to="card ? { path: '/phong-van', query: { q: card.script.id } } : '/phong-van'"
+        >Tra nhanh</RouterLink
+      >
+      <RouterLink :to="{ path: '/phong-van/life-cycle', query: { step: card?.script.step } }"
+        >Life Cycle</RouterLink
+      >
       <RouterLink
         v-for="t in topics"
         :key="t.id"
@@ -103,7 +122,7 @@ function toggle(id: string) {
         >{{ t.title }} <small>{{ t.questions.length }}</small></RouterLink
       >
       <RouterLink to="/phong-van/saved" :class="{ active: group.id === 'saved' }"
-        ><i class="pi pi-bookmark"></i> Cần luyện thêm {{ marked.length }}</RouterLink
+        ><i class="pi pi-bookmark"></i> Đã lưu {{ marked.length }}</RouterLink
       >
     </nav>
     <div class="mock">
@@ -114,10 +133,10 @@ function toggle(id: string) {
       <small>{{ due.length }} câu mới hoặc đến hạn</small>
     </div>
     <p v-if="practicing && !card" role="status">
-      Đã luyện {{ session.length }} câu. Các câu chưa nhớ nằm trong Cần luyện thêm.
+      Đã luyện {{ session.length }} câu. Các câu chưa nhớ nằm trong Đã lưu.
     </p>
-    <template v-else-if="card">
-      <article>
+    <div v-else-if="card" class="pair" :class="{ solo: practicing }">
+      <article :key="card.id">
         <div class="line">
           <span
             >{{ card.topic }} · Câu {{ (practicing ? turn : index) + 1 }} /
@@ -148,12 +167,18 @@ function toggle(id: string) {
         <div v-if="revealed" id="answer">
           <p v-if="language !== 'vi'" lang="en">{{ card.answer }}</p>
           <p v-if="language !== 'en'">{{ card.translation }}</p>
-          <RouterLink :to="card.lesson"><i class="pi pi-book"></i> Xem lại kiến thức</RouterLink>
+          <RouterLink v-if="card.lesson" :to="card.lesson"
+            ><i class="pi pi-book"></i> Xem lại kiến thức</RouterLink
+          >
+          <RouterLink v-else :to="{ path: '/phong-van', query: { q: card.script.id } }"
+            >Tra nhanh câu này</RouterLink
+          >
         </div>
         <footer>
           <button class="answer" :aria-expanded="revealed" @click="revealed = !revealed">
             {{ revealed ? 'Ẩn câu mẫu' : 'Xem câu mẫu' }}
           </button>
+          <RecallActions v-if="!practicing && revealed" :id="card.id" hide-save />
           <template v-if="practicing">
             <button v-if="revealed" @click="judge(false)">Chưa nhớ</button>
             <button v-if="revealed" @click="judge(true)">Đã nhớ</button>
@@ -164,22 +189,23 @@ function toggle(id: string) {
           ></RouterLink>
         </footer>
       </article>
-      <h3 v-if="!practicing">{{ group.title }}</h3>
-      <ol v-if="!practicing">
+
+      <ol v-if="!practicing" ref="questions" :aria-label="group.title">
         <li v-for="(q, i) in pool" :key="q.id">
           <RouterLink :to="path(i)" :aria-current="q.id === card.id ? 'step' : undefined">
             <span>{{ i + 1 }}</span>
             <div>
-              <span v-if="language !== 'vi'" lang="en">{{ q.en }}</span
-              ><span v-if="language !== 'en'">{{ q.vi }}</span>
+              <span v-if="language !== 'vi'" lang="en">{{ q.en }}</span><span v-if="language !== 'en'">{{
+                q.vi
+              }}</span>
             </div>
             <i v-if="saved.includes(q.id)" class="pi pi-bookmark-fill" aria-label="Đã lưu"></i>
           </RouterLink>
         </li>
       </ol>
-    </template>
+    </div>
     <p v-else>
-      Chưa có câu nào được lưu. Chọn <RouterLink to="/phong-van/qa">QA căn bản</RouterLink> rồi bấm “Luyện
+      Chưa có câu nào được lưu. Chọn <RouterLink to="/phong-van/qa">Test Skills</RouterLink> rồi bấm “Luyện
       lại” trên câu bạn muốn ôn thêm.
     </p>
   </div>
@@ -262,11 +288,12 @@ button {
   box-shadow: 0 1px 3px var(--line);
 }
 nav {
-  margin: 12px 0 8px;
+  margin: 6px 0;
   gap: 4px 8px;
 }
 nav a {
-  padding: 9px;
+  padding: 6px 4px;
+  font-size: 13px;
   border-bottom: 3px solid transparent;
 }
 small {
@@ -292,7 +319,7 @@ article {
   color: var(--primary);
 }
 h2 {
-  font-size: clamp(20px,2vw,24px);
+  font-size: clamp(20px, 2vw, 24px);
   line-height: 1.24;
   letter-spacing: -0.02em;
   margin-top: 12px;
@@ -398,6 +425,88 @@ li [aria-current] {
   }
   footer {
     justify-content: space-between;
+  }
+}
+.desk {
+  container-type: inline-size;
+}
+@container (min-width:760px) {
+  .pair:not(.solo) {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .pair:not(.solo) article {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  ol {
+    grid-column: 1;
+    grid-row: 1;
+    max-height: calc(100dvh - 256px);
+    overflow: auto;
+    scrollbar-width: thin;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  li a {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  li span + span {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  article {
+    max-height: calc(100dvh - 256px);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  h1 {
+    font-size: 20px;
+  }
+  h2 {
+    font-size: 18px;
+    margin-top: 6px;
+  }
+  .words {
+    margin: 8px 0;
+    gap: 5px;
+  }
+  .words div {
+    padding: 3px 7px;
+  }
+  .words strong {
+    font-size: 14px;
+  }
+  .words strong + span {
+    font-size: 12px;
+  }
+  .mock {
+    margin-bottom: 6px;
+  }
+  .mock button,
+  .switch button,
+  footer a,
+  footer button {
+    font-size: 13px;
+    min-height: 32px;
+    padding: 6px 8px;
+  }
+  article :deep(.speech) {
+    margin: 5px 0;
+  }
+  #answer {
+    margin-bottom: 7px;
+  }
+  #answer p {
+    font-size: 15px;
+  }
+  #answer a {
+    margin-top: 5px;
+    font-size: 13px;
   }
 }
 </style>
