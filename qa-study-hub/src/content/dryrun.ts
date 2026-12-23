@@ -336,6 +336,35 @@ context.storageState(new BrowserContext.StorageStateOptions().setPath(Paths.get(
           'The benefits are: easy to maintain, reusable code and readable tests.',
         ],
         end: 'If the UI changes, I only update one page class.',
+        code: `// LoginPage.java: locator + hành động của 1 trang
+public class LoginPage {
+    private final Page page;
+    private final Locator username;
+    private final Locator password;
+    private final Locator loginButton;
+
+    public LoginPage(Page page) {
+        this.page = page;
+        username = page.getByPlaceholder("Username");
+        password = page.getByPlaceholder("Password");
+        loginButton = page.getByRole(AriaRole.BUTTON,
+            new Page.GetByRoleOptions().setName("Login"));
+    }
+
+    public void login(String user, String pass) {
+        username.fill(user);
+        password.fill(pass);
+        loginButton.click();
+    }
+}
+
+// LoginTest.java: chỉ gọi method rồi kiểm tra
+@Test
+public void loginSuccess() {
+    LoginPage loginPage = new LoginPage(page);
+    loginPage.login("Admin", "admin123"); // tài khoản demo OrangeHRM
+    assertThat(page).hasURL(Pattern.compile(".*/dashboard.*"));
+}`,
       },
       {
         id: 'allure',
