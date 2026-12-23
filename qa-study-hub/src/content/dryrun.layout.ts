@@ -6,6 +6,15 @@ export const layout: { id: string; title: string; sections: [string, string[]][]
     sections: [['Giới thiệu, bản thân', ['self', 'strength', 'challenge', 'why', 'ask']]],
   },
   {
+    id: 'fe',
+    title: 'Front-end',
+    sections: [
+      ['Bản thân (FE)', ['selffe', 'whyqa', 'fehelp']],
+      ['Vue', ['vue', 'vif', 'spa']],
+      ['Web và công cụ', ['devtools', 'testid', 'storage']],
+    ],
+  },
+  {
     id: 'element',
     title: 'Element',
     sections: [
