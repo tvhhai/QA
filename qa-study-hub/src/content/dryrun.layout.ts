@@ -80,9 +80,10 @@ export const layout: Topic[] = [
     sections: [
       ['Thực hành', ['doublepay', 'qty']],
       ['Đã bị hỏi ở dry run', ['retest', 'types6', 'prio', 'sdlc', 'ticket', 'form', 'bug']],
+      ['Quy trình và mẫu viết', ['flow', 'readreq', 'casesample', 'bugsample']],
       [
-        'Làm một feature (ví dụ Login)',
-        ['flow', 'readreq', 'logincases', 'casesample', 'bugsample', 'anyfeature'],
+        'Tập test nhiều tính năng',
+        ['anyfeature', 'listcases', 'cartcases', 'uploadcases', 'logincases'],
       ],
       ['Khái niệm hay bị hỏi', ['qaqc', 'scenario', 'sanity', 'stop']],
     ],
