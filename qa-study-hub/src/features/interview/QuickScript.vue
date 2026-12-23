@@ -193,8 +193,12 @@ button:hover { border-color: var(--primary); color: var(--primary); }
 button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .rescue { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--code-chip); }
 .rescue summary { cursor: pointer; font-weight: 600; color: var(--primary); }
-.rescue ul { list-style: none; padding: 6px 0 0; display: grid; gap: 4px; }
+.rescue ul { list-style: none; padding: 6px 0 0; display: grid; gap: 8px 20px; }
+.rescue strong, .rescue span { display: block; }
 .rescue span, .vi { color: var(--secondary); font-size: 13px; }
+@container (min-width: 480px) {
+  .rescue ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .card {
   border: 2px solid var(--primary);
   border-radius: 12px;
