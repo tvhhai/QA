@@ -923,4 +923,102 @@ export const vi: Record<string, Translation> = {
     end: "Nhớ theo: mở, tìm, thao tác, đọc, kiểm tra.",
     words: [["every day", "hằng ngày"], ["act", "thao tác"], ["read", "đọc"], ["verify", "kiểm tra"]],
   },
+  selffe: {
+    q: "Bạn kể về kinh nghiệm front-end được không?",
+    say: [
+      "Tôi tên Hải. Tôi đã làm lập trình viên front-end 5 năm.",
+      "Trong dự án, tôi dùng Vue để làm trang web và các component tái sử dụng.",
+      "Tôi làm form, bảng, popup và kiểm tra dữ liệu nhập.",
+      "Tôi gọi REST API để hiển thị và lưu dữ liệu.",
+      "Tôi dùng Git, và sửa lỗi bằng DevTools của trình duyệt.",
+    ],
+    end: "Giờ tôi dùng kinh nghiệm này để kiểm thử web tốt hơn.",
+    words: [["reusable", "tái sử dụng được"], ["input validation", "kiểm tra dữ liệu nhập"], ["browser", "trình duyệt"]],
+  },
+  whyqa: {
+    q: "Vì sao bạn chuyển từ front-end sang QA?",
+    say: [
+      "Khi làm dev, tôi thấy kiểm thử tốt tiết kiệm rất nhiều thời gian.",
+      "Tôi thích tìm ra lỗi trước khi người dùng gặp.",
+      "Kiểm thử tự động cũng dùng code, nên tôi tận dụng được kỹ năng.",
+    ],
+    end: "Vì vậy QA automation là bước tiếp theo phù hợp với tôi.",
+    words: [["move", "chuyển"], ["save time", "tiết kiệm thời gian"], ["next step", "bước tiếp theo"]],
+  },
+  fehelp: {
+    q: "Kinh nghiệm front-end giúp gì cho bạn khi kiểm thử?",
+    say: [
+      "Tôi hiểu HTML và CSS, nên viết được locator ổn định.",
+      "Tôi dùng DevTools để biết lỗi nằm ở giao diện hay ở API.",
+      "Tôi biết lỗi hay xảy ra ở đâu: kiểm tra dữ liệu, lúc đang tải và khi không có dữ liệu.",
+      "Tôi cũng trao đổi với lập trình viên dễ dàng.",
+    ],
+    end: "Nhờ vậy tôi viết báo cáo lỗi rõ hơn.",
+    words: [["stable", "ổn định"], ["loading", "đang tải"], ["empty state", "trạng thái không có dữ liệu"]],
+  },
+  vue: {
+    q: "Vue là gì? Component là gì?",
+    say: [
+      "Vue là framework JavaScript để xây dựng giao diện.",
+      "Component là một phần tái sử dụng của trang, ví dụ nút hay form.",
+      "Vue có tính phản ứng: dữ liệu đổi thì màn hình tự cập nhật.",
+      "Cha truyền dữ liệu bằng props, con gửi sự kiện lên bằng emit.",
+    ],
+    end: "Khi kiểm thử, tôi chờ màn hình cập nhật rồi mới kiểm tra.",
+    words: [["framework", "bộ khung"], ["user interface", "giao diện người dùng"], ["reactive", "tự cập nhật theo dữ liệu"], ["parent / child", "cha / con"]],
+  },
+  vif: {
+    q: "v-if khác v-show thế nào? Có ảnh hưởng kiểm thử không?",
+    say: [
+      "v-if xóa phần tử khỏi DOM.",
+      "v-show giữ phần tử và ẩn bằng display none.",
+      "Cả hai trường hợp phần tử đều không nhìn thấy được.",
+      "Nhưng với v-show, count vẫn là 1. Với v-if, count là 0.",
+    ],
+    end: "Vậy để kiểm tra đã ẩn, tôi dùng isHidden, không dùng count.",
+    words: [["remove", "xóa"], ["hide", "ẩn"], ["visible", "nhìn thấy được"], ["affect", "ảnh hưởng"]],
+  },
+  devtools: {
+    q: "Bạn dùng DevTools của trình duyệt thế nào?",
+    say: [
+      "Ở Elements, tôi xem HTML, CSS và tìm locator.",
+      "Ở Console, tôi tìm lỗi JavaScript.",
+      "Ở Network, tôi kiểm tra request, mã trạng thái và dữ liệu trả về.",
+      "Ở Application, tôi xem cookie và local storage.",
+    ],
+    end: "Nhờ đó tôi biết lỗi ở front-end hay back-end.",
+    words: [["request", "yêu cầu gửi đi"], ["response", "dữ liệu trả về"], ["status code", "mã trạng thái"]],
+  },
+  spa: {
+    q: "Vì sao ứng dụng một trang có thể làm test chập chờn?",
+    say: [
+      "Ứng dụng một trang không tải lại toàn bộ trang.",
+      "Dữ liệu từ API về sau, nên phần tử hiện trễ hoặc thay đổi.",
+      "Tôi chờ một điều kiện thật, như một phần tử hoặc một response.",
+      "Tôi không dùng lệnh ngủ cố định.",
+    ],
+    end: "Tự chờ và assertion của Playwright giúp rất nhiều.",
+    words: [["reload", "tải lại"], ["appear", "xuất hiện"], ["condition", "điều kiện"], ["fixed sleep", "chờ cố định"]],
+  },
+  testid: {
+    q: "Lập trình viên có thể làm gì để trang dễ kiểm thử hơn?",
+    say: [
+      "Họ có thể thêm data-testid cho các phần tử quan trọng.",
+      "Họ có thể dùng nhãn rõ ràng và đúng thẻ HTML.",
+      "Khi đó locator không hỏng khi giao diện đổi.",
+    ],
+    end: "Tôi từng làm dev nên có thể đề xuất với nhóm.",
+    words: [["important", "quan trọng"], ["label", "nhãn"], ["break", "hỏng"], ["suggest", "đề xuất"]],
+  },
+  storage: {
+    q: "Cookie, localStorage và sessionStorage khác nhau thế nào?",
+    say: [
+      "Cookie nhỏ, trình duyệt gửi nó lên server kèm request.",
+      "localStorage vẫn còn sau khi đóng trình duyệt.",
+      "sessionStorage bị xóa khi đóng tab.",
+      "Trong Playwright, storageState lưu cookie và localStorage để dùng lại đăng nhập.",
+    ],
+    end: "Nó không lưu sessionStorage.",
+    words: [["stay", "còn lại"], ["remove", "xóa"], ["reuse", "dùng lại"]],
+  },
 }
