@@ -15,6 +15,15 @@ export const layout: { id: string; title: string; sections: [string, string[]][]
     ],
   },
   {
+    id: 'qawork',
+    title: 'Nghiệp vụ QA',
+    sections: [
+      ['Đã bị hỏi ở dry run', ['retest', 'types6', 'prio', 'sdlc', 'ticket', 'form', 'bug']],
+      ['Làm một feature (ví dụ Login)', ['flow', 'readreq', 'logincases', 'casesample', 'bugsample', 'anyfeature']],
+      ['Khái niệm hay bị hỏi', ['qaqc', 'scenario', 'sanity', 'stop']],
+    ],
+  },
+  {
     id: 'element',
     title: 'Element',
     sections: [
@@ -54,7 +63,7 @@ export const layout: { id: string; title: string; sections: [string, string[]][]
     title: 'QA · Jira',
     sections: [
       ['Kiến thức', ['lifecycle', 'testcase', 'severity', 'regression', 'levels', 'stlc', 'design', 'plan', 'choose']],
-      ['Công việc hằng ngày', ['ticket', 'bug', 'jira', 'agile', 'figma', 'ai']],
+      ['Công việc hằng ngày', ['jira', 'agile', 'figma', 'ai']],
       ['Tình huống', ['notime', 'reject', 'regbug', 'prod', 'norepro', 'noreq']],
     ],
   },
