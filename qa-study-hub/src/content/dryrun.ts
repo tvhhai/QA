@@ -1,3 +1,4 @@
+import { practical } from './practical'
 // Kịch bản trả lời phỏng vấn / dry run: câu ngắn, từ dễ đọc, có câu chốt.
 // say = đọc nguyên văn · vi = ý chính · code = chỉ mở khi bị hỏi sâu.
 export interface Script {
@@ -51,6 +52,7 @@ export const rescue: { title: string; items: [string, string][] }[] = [
 ]
 
 export const groups: ScriptGroup[] = [
+  { id: 'practical', title: 'Thực hành phỏng vấn', items: practical },
   {
     id: 'intro',
     title: 'Mở đầu',
@@ -332,8 +334,8 @@ context.storageState(new BrowserContext.StorageStateOptions().setPath(Paths.get(
         q: 'What is auto-waiting?',
         vi: 'Playwright tự chờ element sẵn sàng rồi mới thao tác',
         say: [
-          'Before an action, Playwright checks that the element is visible, stable, enabled and can receive events.',
-          'For fill, it also checks that the element is editable.',
+          'Before a click, Playwright checks that the element is visible, stable, enabled and can receive events.',
+          'For fill, it checks that the field is visible, enabled and editable.',
           'So I do not need Thread.sleep.',
         ],
         end: 'Auto-waiting makes tests more stable.',
@@ -741,9 +743,9 @@ api.dispose();`,
         say: [
           'Severity is how badly the bug affects the system.',
           'Priority is how soon we need to fix it.',
-          'For example, a wrong company logo is low severity but high priority.',
+          'A wrong logo before a public launch can have low severity but high priority.',
         ],
-        end: 'QA usually sets severity. The PO often decides priority.',
+        end: 'I would explain the impact and agree on priority with the team.',
       },
     ],
   },
@@ -1702,7 +1704,7 @@ for (String name : List.of("Features", "Solutions", "Plans", "Pricing", "Resourc
         say: [
           "First, the positive case: a correct email and password.",
           "Then negative cases: wrong password, unknown email and empty fields.",
-          "I would check boundaries, like 4, 5 and 6 wrong tries.",
+          "If the account locks after five failures, I would check attempts four, five and six.",
           "For security, the password is hidden and the error does not say which field is wrong.",
           "I would also check the UI, the Enter key and different browsers.",
         ],

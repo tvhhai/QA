@@ -1,3 +1,4 @@
+import { translations } from './practical'
 // Bản dịch của dryrun.ts: q = câu hỏi, say[i] dịch đúng câu thứ i, end = câu chốt, words = từ khóa cần thuộc.
 export interface Translation {
   q: string
@@ -7,6 +8,7 @@ export interface Translation {
 }
 
 export const vi: Record<string, Translation> = {
+  ...translations,
   self: {
     q: 'Bạn giới thiệu về bản thân được không?',
     say: [
@@ -172,8 +174,8 @@ export const vi: Record<string, Translation> = {
   auto: {
     q: 'Auto-waiting (tự động chờ) là gì?',
     say: [
-      'Trước khi thao tác, Playwright kiểm tra phần tử đã hiển thị, đứng yên, bật được và nhận được sự kiện.',
-      'Với fill, nó còn kiểm tra phần tử cho sửa được.',
+      'Trước khi bấm, Playwright kiểm tra phần tử đã hiển thị, đứng yên, bật được và nhận được sự kiện.',
+      'Với fill, ô phải hiển thị, được bật và cho phép chỉnh sửa.',
       'Vì vậy tôi không cần Thread.sleep.',
     ],
     end: 'Tự động chờ giúp test ổn định hơn.',
@@ -423,9 +425,9 @@ export const vi: Record<string, Translation> = {
     say: [
       'Severity là bug ảnh hưởng hệ thống nặng tới đâu.',
       'Priority là cần sửa gấp tới đâu.',
-      'Ví dụ, sai logo công ty thì severity thấp nhưng priority cao.',
+      'Sai logo ngay trước khi ra mắt có thể ít ảnh hưởng chức năng nhưng cần sửa gấp.',
     ],
-    end: 'QA thường đặt severity. PO thường quyết priority.',
+    end: 'Tôi sẽ giải thích tác động rồi cùng nhóm thống nhất mức ưu tiên.',
     words: [['badly', 'nặng'], ['affect', 'ảnh hưởng'], ['soon', 'sớm, gấp'], ['decide', 'quyết định']],
   },
   trello: {
@@ -1051,7 +1053,7 @@ export const vi: Record<string, Translation> = {
     say: [
       "Đầu tiên, trường hợp đúng: email và mật khẩu chính xác.",
       "Rồi trường hợp sai: sai mật khẩu, email không tồn tại, để trống.",
-      "Tôi kiểm tra giá trị biên, ví dụ sai 4, 5 và 6 lần.",
+      "Nếu quy định khóa sau 5 lần sai, tôi kiểm tra lần thứ 4, 5 và 6.",
       "Về bảo mật, mật khẩu được che và lỗi không nói ô nào sai.",
       "Tôi cũng kiểm tra giao diện, phím Enter và nhiều trình duyệt.",
     ],
