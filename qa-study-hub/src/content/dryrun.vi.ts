@@ -927,13 +927,15 @@ export const vi: Record<string, Translation> = {
     q: "Bạn kể về kinh nghiệm front-end được không?",
     say: [
       "Tôi tên Hải. Tôi đã làm lập trình viên front-end 5 năm.",
-      "Trong dự án, tôi dùng Vue để làm trang web và các component tái sử dụng.",
+      "Trong dự án, tôi dùng Vue để làm các tính năng và component tái sử dụng.",
+      "Tôi chuyển bản thiết kế thành tính năng giao diện chạy được.",
+      "Tôi phối hợp với lập trình viên back-end để hoàn thành từng tính năng.",
+      "Tôi gọi API của họ để hiển thị và lưu dữ liệu, và xử lý lúc đang tải, lúc lỗi.",
       "Tôi làm form, bảng, popup và kiểm tra dữ liệu nhập.",
-      "Tôi gọi REST API để hiển thị và lưu dữ liệu.",
       "Tôi dùng Git, và sửa lỗi bằng DevTools của trình duyệt.",
     ],
     end: "Giờ tôi dùng kinh nghiệm này để kiểm thử web tốt hơn.",
-    words: [["reusable", "tái sử dụng được"], ["input validation", "kiểm tra dữ liệu nhập"], ["browser", "trình duyệt"]],
+    words: [["feature", "tính năng"], ["design", "bản thiết kế"], ["turn into", "chuyển thành"], ["handle", "xử lý"], ["reusable", "tái sử dụng được"], ["input validation", "kiểm tra dữ liệu nhập"]],
   },
   whyqa: {
     q: "Vì sao bạn chuyển từ front-end sang QA?",
