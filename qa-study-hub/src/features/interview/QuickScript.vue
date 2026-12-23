@@ -1,47 +1,110 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
-import { useStorage, onKeyStroke } from '@vueuse/core'
-import { groups, rescue, type Script } from '@/content/dryrun'
-import { vi } from '@/content/dryrun.vi'
-import { layout } from '@/content/dryrun.layout'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { useStorage, useEventListener } from '@vueuse/core'
+import { rescue, type Script } from '@/content/dryrun'
+import { topics, localized, findScripts } from './quickIndex'
 
-const all = groups.flatMap((g) => g.items)
+const tab = useStorage('qa-dryrun-topic-v2', 'focus')
 const openId = useStorage('qa-dryrun-open', '')
 const onlyHot = useStorage('qa-dryrun-hot', false)
 const showVi = useStorage('qa-dryrun-vi', true)
-const current = computed(() => all.find((s) => s.id === openId.value))
-const tr = computed(() => (showVi.value && current.value ? vi[current.value.id] : undefined))
-const byId = new Map(all.map((s) => [s.id, s]))
-const tab = useStorage('qa-dryrun-tab', 'start')
-const active = computed(() => layout.find((g) => g.id === tab.value) ?? layout[0])
-// "Chỉ câu hay hỏi" lọc trong tab đang mở
-const shown = computed(() =>
-  active.value.sections
-    .map(([title, ids]) => ({
-      title,
-      items: ids.map((id) => byId.get(id)!).filter((s) => !onlyHot.value || s.hot),
-    }))
-    .filter((g) => g.items.length),
-)
-
-// Câu đã trả lời trong buổi này, để khỏi lạc
-const done = ref<string[]>([])
-const card = ref<HTMLElement>()
-async function open(s: Script) {
-  stop()
-  openId.value = s.id
-  if (!done.value.includes(s.id)) done.value.push(s.id)
-  await nextTick()
-  card.value?.scrollIntoView({ block: 'start' })
-}
-function close() {
-  stop()
-  openId.value = ''
-}
-onKeyStroke('Escape', close)
+const query = ref('')
+const search = ref<HTMLInputElement>()
 const list = ref<HTMLElement>()
-const toList = () => list.value?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+const card = ref<HTMLElement>()
+const help = ref(false)
+const example = ref(false)
+const exampleTitles: Record<string, string> = {
+  logincases: '7 ca kiểm thử',
+  bugsample: 'Mẫu Jira',
+  casesample: 'Mẫu test case',
+  retest: 'Ví dụ Login',
+  severity: 'Ví dụ',
+  form: '10 ca kiểm thử',
+  anyfeature: 'Ví dụ tìm kiếm',
+}
+const exampleTitle = computed(() => current.value?.code && exampleTitles[current.value.id])
+const done = ref(new Set<string>())
+const active = computed(() => topics.find((g) => g.id === tab.value) ?? topics[0])
+const searching = computed(() => !!query.value.trim())
+const shown = computed(() =>
+  searching.value
+    ? [{ title: 'Tất cả chủ đề', items: findScripts(query.value, onlyHot.value) }]
+    : active.value.sections
+        .map((g) => ({ ...g, items: g.items.filter((item) => !onlyHot.value || item.hot) }))
+        .filter((g) => g.items.length),
+)
+const results = computed(() => shown.value.flatMap((g) => g.items))
+const current = computed(() => results.value.find((s) => s.id === openId.value) ?? results.value[0])
+const tr = computed(() => (showVi.value && current.value ? localized[current.value.id] : undefined))
 
+watch([query, tab, onlyHot], () => {
+  help.value = false
+  if (searching.value || !results.value.some((s) => s.id === openId.value))
+    openId.value = results.value[0]?.id ?? ''
+  list.value?.scrollTo(0, 0)
+})
+watch([current, help], () => {
+  stop()
+  example.value = false
+  copied.value = false
+  card.value?.scrollTo(0, 0)
+})
+function clearSearch() {
+  query.value = ''
+  search.value?.focus()
+}
+function topic(id: string) {
+  query.value = ''
+  tab.value = id
+  help.value = false
+}
+function select(item: Script) {
+  help.value = false
+  openId.value = item.id
+  done.value.add(item.id)
+}
+function step(delta: number) {
+  const items = results.value
+  if (!items.length) return
+  select(items[(items.indexOf(current.value) + delta + items.length) % items.length])
+  nextTick(() => list.value?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' }))
+}
+useEventListener(
+  window,
+  'keydown',
+  (event: KeyboardEvent) => {
+    if (
+      event.isComposing ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      document.querySelector('[aria-modal="true"]')
+    )
+      return
+    const target = event.target as HTMLElement
+    if (target !== search.value && target.closest('input,textarea,select,[contenteditable]')) return
+    if (event.key !== '/' && target !== document.body && !target.closest('.quick')) return
+    if (event.key === '/' && target !== search.value) {
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      search.value?.focus()
+      search.value?.select()
+    } else if (event.key === 'Escape') {
+      if (help.value) help.value = false
+      else if (query.value) query.value = ''
+      else search.value?.blur()
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      step(event.key === 'ArrowDown' ? 1 : -1)
+    } else if (event.key === 'Enter' && target === search.value && current.value) {
+      event.preventDefault()
+      select(current.value)
+      search.value?.blur()
+    }
+  },
+  { capture: true },
+)
 const canSpeak = 'speechSynthesis' in window
 const speaking = ref('')
 function stop() {
@@ -73,164 +136,128 @@ async function copy(text: string) {
 
 <template>
   <div class="wrap">
-  <div class="quick" :class="{ open: current }">
-    <details class="rescue">
-      <summary>Cứu nguy · Chưa làm, chưa biết</summary>
-      <div class="cols">
-        <section v-for="col in rescue" :key="col.title">
-          <h3>{{ col.title }}</h3>
-          <ul>
-            <li v-for="[en, vi] in col.items" :key="en">
-              <strong lang="en">{{ en }}</strong> <span>{{ vi }}</span>
-            </li>
-          </ul>
-        </section>
-      </div>
-    </details>
-
-    <article v-if="current" ref="card" class="card" aria-live="polite">
-      <div class="head">
-        <h2 lang="en">{{ current.q }}</h2>
-        <button class="x" aria-label="Đóng câu trả lời" @click="close">✕</button>
-      </div>
-      <p v-if="tr" class="vi">{{ tr.q }}</p>
-      <p v-if="showVi" class="vi">💡 {{ current.vi }}</p>
-      <ul class="say">
-        <li v-for="(line, i) in current.say" :key="line">
-          <span lang="en">{{ line }}</span>
-          <small v-if="tr">{{ tr.say[i] }}</small>
-        </li>
-      </ul>
-      <p v-if="current.end" class="end">
-        <span lang="en">{{ current.end }}</span>
-        <small v-if="tr">{{ tr.end }}</small>
-      </p>
-      <dl v-if="tr" class="words">
-        <div v-for="[en, meaning] in tr.words" :key="en">
-          <dt lang="en">{{ en }}</dt>
-          <dd>{{ meaning }}</dd>
-        </div>
-      </dl>
-      <div class="tools">
-        <button v-if="canSpeak" @click="listen(current.say.join(' ') + ' ' + (current.end ?? ''))">
-          {{ speaking ? 'Dừng đọc' : '🔊 Nghe đọc' }}
-        </button>
-        <button v-if="current.code" @click="copy(current.code!)">{{ copied ? 'Đã chép' : 'Chép code' }}</button>
-      </div>
-      <pre v-if="current.code"><code>{{ current.code }}</code></pre>
-    </article>
-
-    <div ref="list" class="list">
-    <div class="tabs" role="group" aria-label="Nhóm câu hỏi">
-      <button v-for="g in layout" :key="g.id" :aria-pressed="active.id === g.id" @click="tab = g.id">
-        {{ g.title }}
-      </button>
-    </div>
-    <div class="opts">
-      <button :aria-pressed="onlyHot" @click="onlyHot = !onlyHot">★ Chỉ câu hay hỏi</button>
-      <button :aria-pressed="showVi" @click="showVi = !showVi">Dịch tiếng Việt</button>
-      <button v-if="done.length" @click="done = []">Xóa dấu đã hỏi</button>
-    </div>
-
-    <section v-for="g in shown" :key="g.title">
-      <h3>{{ g.title }}</h3>
-      <div class="chips">
-        <button
-          v-for="s in g.items"
-          :key="s.id"
-          :title="s.q"
-          :aria-pressed="openId === s.id"
-          :class="{ done: done.includes(s.id) }"
-          @click="open(s)"
+    <div class="quick">
+      <div class="bar">
+        <h1>Tra nhanh</h1>
+        <label class="lookup"
+          ><i class="pi pi-search"></i>
+          <input
+            ref="search"
+            v-model="query"
+            type="search"
+            aria-label="Tìm câu phỏng vấn"
+            placeholder="Tìm mọi chủ đề · nút lưu, Jira, verify…"
+            autocomplete="off"
+          />
+          <kbd v-if="!query">/</kbd></label
         >
-          <span v-if="s.hot && !onlyHot" aria-label="hay hỏi">★</span> {{ s.tag }}
+        <button :aria-pressed="onlyHot" @click="onlyHot = !onlyHot">
+          <i class="pi pi-star"></i> Hay hỏi
+        </button>
+        <button :aria-pressed="showVi" @click="showVi = !showVi">Dịch Việt</button>
+        <button :aria-pressed="help" @click="help = !help">Khi bí</button>
+        <RouterLink to="/phong-van/qa">Luyện nói <i class="pi pi-arrow-right"></i></RouterLink>
+      </div>
+      <div class="tabs" role="group" aria-label="Nhóm câu hỏi">
+        <button
+          v-for="g in topics"
+          :key="g.id"
+          :aria-pressed="!searching && active.id === g.id"
+          @click="topic(g.id)"
+        >
+          {{ g.title }}
         </button>
       </div>
-    </section>
+      <div class="panes">
+        <div class="browse">
+          <div class="info">
+            <span role="status">{{ results.length }} câu{{ searching ? ' tìm thấy' : '' }}</span>
+            <button v-if="done.size" title="Xóa dấu đã xem" @click="done.clear()">
+              {{ done.size }} đã xem <i class="pi pi-refresh"></i>
+            </button>
+            <span class="keys">↑ ↓ chọn câu</span>
+          </div>
+          <div ref="list" class="list">
+            <section v-for="g in shown" :key="g.title">
+              <h3 v-if="g.items.length">{{ g.title }}</h3>
+              <div class="chips">
+                <button
+                  v-for="s in g.items"
+                  :key="s.id"
+                  :aria-pressed="current?.id === s.id && !help"
+                  :title="s.q"
+                  @click="select(s)"
+                >
+                  <i v-if="done.has(s.id)" class="pi pi-check"></i>
+                  <span>{{ s.tag }}</span><i
+                    v-if="s.hot && !onlyHot && active.id !== 'focus'"
+                    class="pi pi-star-fill"
+                  ></i>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+        <article ref="card" tabindex="0" aria-label="Câu trả lời">
+          <div v-if="help" class="rescue">
+            <button class="back" @click="help = false">Quay lại</button>
+            <section v-for="col in rescue" :key="col.title">
+              <h2>{{ col.title }}</h2>
+              <p v-for="[en, meaning] in col.items" :key="en">
+                <span lang="en">{{ en }}</span><small v-if="showVi">{{ meaning }}</small>
+              </p>
+            </section>
+          </div>
+          <template v-else-if="current">
+            <div class="head">
+              <h2 lang="en" style="flex: 1">{{ current.q }}</h2>
+              <button v-if="exampleTitle" :aria-pressed="example" @click="example = !example">
+                {{ example ? 'Câu trả lời' : exampleTitle }}
+              </button>
+              <button v-if="canSpeak" @click="listen(current.say.join(' ') + ' ' + (current.end ?? ''))">
+                <i :class="speaking ? 'pi pi-stop' : 'pi pi-volume-up'"></i> {{ speaking ? 'Dừng' : 'Nghe' }}
+              </button>
+            </div>
+            <small v-if="tr">{{ tr.q }}</small>
+            <template v-if="!example">
+              <div v-if="tr" class="words">
+                <span v-for="[en, meaning] in tr.words" :key="en"
+                  ><b lang="en">{{ en }}</b> {{ meaning }}</span
+                >
+              </div>
+              <p v-else-if="showVi">{{ current.vi }}</p>
+              <ol>
+                <li v-for="(line, i) in current.say" :key="i">
+                  <span lang="en">{{ line }}</span><small v-if="tr">{{ tr.say[i] }}</small>
+                </li>
+              </ol>
+              <p v-if="current.end" class="end">
+                <span lang="en">{{ current.end }}</span><small v-if="tr">{{ tr.end }}</small>
+              </p>
+            </template>
+            <template v-if="current.code && (!exampleTitle || example)">
+              <div class="snippet">
+                <strong>Ví dụ</strong
+                ><button @click="copy(current.code)">
+                  <i class="pi pi-copy"></i> {{ copied ? 'Đã chép' : 'Sao chép' }}
+                </button>
+              </div>
+              <pre><code>{{current.code}}</code></pre>
+            </template>
+            <details v-if="showVi && tr && current.vi">
+              <summary>Gợi ý trả lời</summary>
+              {{ current.vi }}
+            </details>
+          </template>
+          <div v-else>
+            <h2>Chưa tìm thấy câu phù hợp</h2>
+            <p>Thử một từ như “login”, “bug” hoặc “Save”.</p>
+            <button v-if="onlyHot" @click="onlyHot = false">Bỏ lọc câu hay hỏi</button>
+            <button v-if="query" @click="clearSearch">Xóa tìm kiếm</button>
+          </div>
+        </article>
+      </div>
     </div>
-    <button v-if="current" class="jump" @click="toList">☰ Câu khác</button>
-  </div>
   </div>
 </template>
-
-<style scoped>
-.wrap { container-type: inline-size; }
-.quick, .list { display: flex; flex-direction: column; gap: 10px; }
-.list { scroll-margin-top: calc(var(--top-h) + 8px); }
-.jump {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 5;
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
-  box-shadow: 0 4px 14px var(--overlay);
-}
-.jump:hover { color: var(--on-primary); }
-/* Đủ rộng: danh sách bên trái, câu trả lời đứng yên bên phải */
-@container (min-width: 820px) {
-  .quick.open { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; }
-  .quick.open .rescue { grid-column: 1 / -1; }
-  .quick.open .list { grid-column: 1; grid-row: 2; }
-  .quick.open .card {
-    grid-column: 2;
-    grid-row: 2;
-    position: sticky;
-    top: calc(var(--top-h) + 8px);
-    max-height: calc(100vh - var(--top-h) - 20px);
-    overflow-y: auto;
-  }
-  .jump { display: none; }
-}
-ul, h2, h3, p { margin: 0; }
-button {
-  font: 600 14px var(--font-sans);
-  color: var(--text);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  min-height: 36px;
-  padding: 5px 11px;
-  cursor: pointer;
-}
-button:hover { border-color: var(--primary); color: var(--primary); }
-button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-.rescue { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--code-chip); }
-.rescue summary { cursor: pointer; font-weight: 600; color: var(--primary); }
-.rescue .cols { display: grid; gap: 12px 20px; padding-top: 8px; }
-.rescue section + section { border-top: 2px solid var(--line); padding-top: 10px; }
-.rescue ul { list-style: none; padding: 0; display: grid; gap: 8px; }
-.rescue strong, .rescue span { display: block; }
-.rescue span, .vi { color: var(--secondary); font-size: 13px; }
-@container (min-width: 480px) {
-  .rescue .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .rescue section + section { border-top: 0; border-left: 2px solid var(--line); padding: 0 0 0 20px; }
-}
-.card {
-  border: 2px solid var(--primary);
-  border-radius: 12px;
-  background: var(--card);
-  padding: 10px var(--space) 14px;
-  scroll-margin-top: calc(var(--top-h) + 8px);
-}
-.head { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
-h2 { font-size: 17px; line-height: 1.35; color: var(--primary); }
-.x { flex: none; min-width: 36px; }
-.say { margin: 10px 0 0; padding-left: 20px; font-size: 19px; line-height: 1.55; }
-.say li { margin-bottom: 5px; }
-.end { margin-top: 8px; padding: 8px 12px; border-left: 4px solid var(--success); background: var(--code-chip); font-size: 19px; font-weight: 600; }
-.say small, .end small { display: block; font: 400 14px/1.45 var(--font-sans); color: var(--secondary); }
-.words { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
-.words div { padding: 4px 10px; border-left: 3px solid var(--tk-tag); background: var(--code-chip); }
-.words dt { font-weight: 700; color: var(--tk-tag); }
-.words dd { margin: 0; font-size: 13px; color: var(--secondary); }
-.tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 4px; }
-.tools, .opts, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.tools { margin-top: 10px; }
-pre { margin: 10px 0 0; padding: 10px; overflow-x: auto; border-radius: 8px; background: var(--code-bg); font: 13px/1.5 var(--font-mono); }
-h3 { font-size: 13px; color: var(--secondary); margin-bottom: 5px; }
-.chips button span { color: var(--warning); }
-.chips button[aria-pressed='true'] span { color: inherit; }
-.chips button.done:not([aria-pressed='true']) { opacity: 0.5; }
-</style>
+<style scoped src="./quickScript.css"></style>

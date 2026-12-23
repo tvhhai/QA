@@ -75,10 +75,11 @@ function toggle(id: string) {
 </script>
 
 <template>
-  <div class="desk">
+  <QuickScript v-if="quick" />
+  <div v-else class="desk">
     <header>
       <h1>Phỏng vấn QA</h1>
-      <div v-if="!quick" class="switch" aria-label="Ngôn ngữ" role="group">
+      <div class="switch" aria-label="Ngôn ngữ" role="group">
         <button
           v-for="[key, label] in modes"
           :key="key"
@@ -89,35 +90,33 @@ function toggle(id: string) {
         </button>
       </div>
     </header>
-    <p v-if="!quick">
+    <p>
       {{ all.length }} câu hỏi. Chọn một chủ đề, dùng ba từ khóa để nói thành câu rồi đối chiếu với câu mẫu.
     </p>
     <nav @click="practicing = false" aria-label="Chủ đề phỏng vấn">
-      <RouterLink to="/phong-van" :class="{ active: quick }">⚡ Tra nhanh</RouterLink>
-      <RouterLink v-if="quick" to="/phong-van/qa">Luyện nói theo chủ đề</RouterLink>
+      <RouterLink to="/phong-van">Tra nhanh</RouterLink>
       <RouterLink
-        v-for="t in quick ? [] : topics"
+        v-for="t in topics"
         :key="t.id"
         :to="'/phong-van/' + t.id"
-        :class="{ active: !quick && group.id === t.id }"
+        :class="{ active: group.id === t.id }"
         >{{ t.title }} <small>{{ t.questions.length }}</small></RouterLink
       >
-      <RouterLink v-if="!quick" to="/phong-van/saved" :class="{ active: group.id === 'saved' }"
+      <RouterLink to="/phong-van/saved" :class="{ active: group.id === 'saved' }"
         ><i class="pi pi-bookmark"></i> Cần luyện thêm {{ marked.length }}</RouterLink
       >
     </nav>
-    <QuickScript v-if="quick" />
-    <div v-if="!quick" class="mock">
+    <div class="mock">
       <button v-if="!practicing && due.length" @click="start">
         Phỏng vấn thử · {{ Math.min(5, due.length) }} câu trộn
       </button>
       <button v-if="practicing" @click="practicing = false">Về chủ đề</button>
       <small>{{ due.length }} câu mới hoặc đến hạn</small>
     </div>
-    <p v-if="!quick && practicing && !card" role="status">
+    <p v-if="practicing && !card" role="status">
       Đã luyện {{ session.length }} câu. Các câu chưa nhớ nằm trong Cần luyện thêm.
     </p>
-    <template v-else-if="!quick && card">
+    <template v-else-if="card">
       <article>
         <div class="line">
           <span
@@ -179,7 +178,7 @@ function toggle(id: string) {
         </li>
       </ol>
     </template>
-    <p v-else-if="!quick">
+    <p v-else>
       Chưa có câu nào được lưu. Chọn <RouterLink to="/phong-van/qa">QA căn bản</RouterLink> rồi bấm “Luyện
       lại” trên câu bạn muốn ôn thêm.
     </p>
