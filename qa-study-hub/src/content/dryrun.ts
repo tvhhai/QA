@@ -33,6 +33,7 @@ export const rescue: { title: string; items: [string, string][] }[] = [
   {
     title: 'Chưa làm, chưa biết',
     items: [
+      ["I don't have experience with this yet, but I am willing to learn.", 'Tôi chưa có kinh nghiệm'],
       ['I have not used it in a real project, but I understand the idea.', 'Chưa làm thật'],
       ['I have only practiced it in training, not in a real project.', 'Mới tập'],
       ['As far as I understand, …', 'Theo tôi hiểu thì'],
