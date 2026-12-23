@@ -1460,9 +1460,11 @@ for (String name : List.of("Features", "Solutions", "Plans", "Pricing", "Resourc
         vi: "Bản FE: nói rõ đã dùng Vue làm gì, rồi nối sang QA",
         say: [
           "My name is Hai. I worked as a front-end developer for 5 years.",
-          "In my projects, I used Vue to build web pages and reusable components.",
+          "In my projects, I used Vue to build features and reusable components.",
+          "I turned designs into working UI features.",
+          "I worked with back-end developers to complete each feature.",
+          "I called their APIs to show and save data, and I handled loading and errors.",
           "I worked on forms, tables, popups and input validation.",
-          "I called REST APIs to show and save data.",
           "I used Git, and I fixed bugs with browser DevTools.",
         ],
         end: "Now I use this experience to test web applications better.",
