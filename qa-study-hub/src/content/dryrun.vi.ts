@@ -10,14 +10,14 @@ export const vi: Record<string, Translation> = {
   self: {
     q: 'Bạn giới thiệu về bản thân được không?',
     say: [
-      'Tôi tên Hải. Tôi là kỹ sư QA với [..] năm kinh nghiệm.',
-      'Tôi làm kiểm thử thủ công: viết test case, báo lỗi, kiểm thử hồi quy.',
-      'Tôi đang học tự động hóa với Java và Playwright.',
-      'Tôi đã thực hành TestNG, Page Object Model, kiểm thử API và báo cáo Allure.',
-      'Tôi làm việc với Jira trong một nhóm Agile.',
+      'Tôi tên Hải. Tôi đã làm lập trình viên front-end 5 năm.',
+      'Hiện tôi đang chuyển sang QA, và đang học kiểm thử thủ công lẫn tự động.',
+      'Tôi đã thực hành Java, Playwright, TestNG, Page Object Model, kiểm thử API và báo cáo Allure.',
+      'Kinh nghiệm front-end giúp tôi. Tôi hiểu HTML, CSS và JavaScript, nên tìm locator và gỡ lỗi nhanh hơn.',
+      'Tôi đã làm việc với Jira trong một nhóm Agile.',
     ],
     end: 'Tôi muốn tham gia dự án và phát triển về kiểm thử tự động.',
-    words: [['experience', 'kinh nghiệm'], ['bug report', 'báo cáo lỗi'], ['regression testing', 'kiểm thử hồi quy'], ['practiced', 'đã thực hành']],
+    words: [['front-end developer', 'lập trình viên giao diện'], ['moving to', 'chuyển sang'], ['practiced', 'đã thực hành'], ['experience', 'kinh nghiệm'], ['debug', 'gỡ lỗi']],
   },
   ask: {
     q: 'Bạn có câu hỏi nào cho chúng tôi không?',
