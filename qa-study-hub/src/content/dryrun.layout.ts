@@ -70,7 +70,6 @@ export const layout: Topic[] = [
           'savebtn',
           'rowbtn',
           'iconbtn',
-          'failedsave',
           'signup',
           'locator',
           'testid',
@@ -97,7 +96,6 @@ export const layout: Topic[] = [
           'popup',
           'auth',
           'download',
-          'mockapi',
         ],
       ],
       ['Trình duyệt', ['context', 'adv', 'selenium', 'methods', 'headless', 'shot']],
@@ -120,5 +118,13 @@ export const layout: Topic[] = [
       ['Allure', ['allurewhat', 'allure', 'allureanno', 'allureattach', 'allurerun']],
     ],
   },
-  { id: 'api', title: 'API & SQL', sections: [['HTTP & dữ liệu', ['http', 'apipost', 'validate', 'getapi', 'sql']]] },
+  {
+    id: 'api',
+    title: 'API & SQL',
+    sections: [
+      ['HTTP & xác thực', ['http', 'putpatch', 'auth401', 'apitoken']],
+      ['Test API', ['apipost', 'validate', 'getapi', 'failedsave', 'mockapi']],
+      ['SQL', ['sql']],
+    ],
+  },
 ]

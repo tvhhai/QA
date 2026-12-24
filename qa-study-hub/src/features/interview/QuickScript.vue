@@ -13,10 +13,11 @@ import RecallActions from './RecallActions.vue'
 
 const progress = useProgress()
 const route = useRoute()
-const tab = useStorage('qa-dryrun-topic-v2', 'focus')
-const openId = useStorage('qa-dryrun-open', '')
-const onlyHot = useStorage('qa-dryrun-hot', false)
-const showVi = useStorage('qa-dryrun-vi', true)
+// Mỗi tab trình duyệt giữ chủ đề và câu đang mở riêng (sessionStorage), để mở 2 tab soạn 2 câu.
+const tab = useStorage('qa-dryrun-topic-v2', 'focus', sessionStorage)
+const openId = useStorage('qa-dryrun-open', '', sessionStorage)
+const onlyHot = useStorage('qa-dryrun-hot', false, localStorage, { listenToStorageChanges: false })
+const showVi = useStorage('qa-dryrun-vi', true, localStorage, { listenToStorageChanges: false })
 openId.value = resolveId(openId.value)
 const migrated: Record<string, string> = {
   start: 'frontend',

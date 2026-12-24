@@ -12,14 +12,14 @@ export const vi: Record<string, Translation> = {
   self: {
     q: 'Bạn giới thiệu về bản thân được không?',
     say: [
-      'Xin chào, tôi tên Hải. Tôi là lập trình viên front-end với 5 năm kinh nghiệm, chủ yếu dùng Vue.',
+      'Xin chào, tôi tên Hải. Nền tảng của tôi là lập trình front-end, với 5 năm kinh nghiệm, chủ yếu dùng Vue.',
       'Công việc chính của tôi là thiết kế giao diện và biến các thiết kế đó thành tính năng cho người dùng.',
       'Để các tính năng chạy được, tôi phối hợp với nhóm back-end để thiết kế API.',
       'Sau nhiều năm làm tính năng, giờ tôi có cơ hội học tự động hóa kiểm thử bằng Playwright và Java, để mở rộng vai trò.',
       'Việc này giúp tôi nhìn một tính năng không chỉ như lập trình viên, mà còn như người kiểm thử.',
     ],
     end: 'Nhờ đó sau này khi làm tính năng, tôi ngăn được nhiều lỗi hơn và có góc nhìn mới.',
-    words: [['turn into', 'biến thành'], ['collaborate', 'phối hợp'], ['expand my role', 'mở rộng vai trò'], ['prevent', 'ngăn ngừa']],
+    words: [['background', 'nền tảng, chuyên môn gốc'], ['turn into', 'biến thành'], ['collaborate', 'phối hợp'], ['expand my role', 'mở rộng vai trò'], ['prevent', 'ngăn ngừa']],
   },
   ask: {
     q: 'Bạn có câu hỏi nào cho chúng tôi không?',
@@ -300,9 +300,13 @@ export const vi: Record<string, Translation> = {
       'Tôi tự động hóa các test chạy thường xuyên, như smoke và hồi quy.',
       'Tôi cũng chọn luồng nghiệp vụ quan trọng, tính năng ổn định, và test có nhiều bộ dữ liệu.',
       'Tôi làm tay với tính năng mới còn đổi nhiều, kiểm tra giao diện và tính dễ dùng, kiểm thử khám phá và test chỉ chạy một lần.',
+      'Ví dụ, quét mã QR bằng camera điện thoại thật.',
+      'UI và UX: bố cục, màu, khoảng cách và màn hình có dễ dùng không.',
+      'Cuộc gọi thoại hoặc video: chất lượng âm thanh, độ trễ và mạng yếu.',
+      'Ngoài ra còn OTP qua SMS, in ấn, CAPTCHA và cử chỉ trên máy thật.',
     ],
     end: 'Tôi cân nhắc giá trị mang lại và chi phí bảo trì.',
-    words: [['business flow', 'luồng nghiệp vụ'], ['feature', 'tính năng'], ['usability', 'tính dễ dùng'], ['exploratory', 'kiểm thử khám phá'], ['cost', 'chi phí']],
+    words: [['business flow', 'luồng nghiệp vụ'], ['usability', 'tính dễ dùng'], ['exploratory', 'kiểm thử khám phá'], ['scan', 'quét'], ['sound quality', 'chất lượng âm thanh'], ['delay', 'độ trễ'], ['real device', 'thiết bị thật'], ['cost', 'chi phí']],
   },
   ai: {
     q: 'Bạn có dùng AI không? Áp dụng vào công việc thế nào?',
@@ -1310,5 +1314,38 @@ export const vi: Record<string, Translation> = {
     ],
     end: 'Nên tôi tránh XPath với web component.',
     words: [['shadow root', 'vùng DOM đóng gói'], ['web component', 'thành phần web'], ['open', 'mở']],
+  },
+  putpatch: {
+    q: "PUT và PATCH khác nhau thế nào?",
+    say: [
+      "Cả hai đều dùng để cập nhật dữ liệu.",
+      "PUT thay toàn bộ dữ liệu, nên tôi gửi đủ các trường.",
+      "PATCH chỉ sửa một phần, nên tôi gửi các trường cần đổi.",
+      "Sau đó tôi gọi GET để kiểm tra trường đã đổi và các trường khác.",
+    ],
+    end: "PUT gửi nhiều lần vẫn cùng kết quả. PATCH thì không chắc.",
+    words: [["replace", "thay thế"], ["resource", "tài nguyên, bản ghi"], ["field", "trường"], ["idempotent", "gửi lại không đổi kết quả"]],
+  },
+  auth401: {
+    q: "Mã 401 và 403 khác nhau thế nào?",
+    say: [
+      "401 nghĩa là chưa xác thực được người dùng.",
+      "Ví dụ không có token, hoặc token sai, hết hạn.",
+      "403 là đã đăng nhập nhưng không có quyền.",
+      "Tôi test cả hai: không token, token hết hạn, và user quyền thấp hơn.",
+    ],
+    end: "401 là bạn là ai. 403 là bạn được làm gì.",
+    words: [["authenticated", "đã xác thực"], ["expired", "hết hạn"], ["permission", "quyền"], ["role", "vai trò"]],
+  },
+  apitoken: {
+    q: "Bạn gửi token khi test API bằng Playwright thế nào?",
+    say: [
+      "Đầu tiên, tôi gọi API đăng nhập và lấy token từ response.",
+      "Rồi tôi tạo request context có header Authorization.",
+      "Giá trị là Bearer kèm token.",
+      "Mọi request trong context đó đều gửi token.",
+    ],
+    end: "Tôi không để mật khẩu và token trong code.",
+    words: [["token", "mã xác thực"], ["header", "phần đầu của request"], ["request context", "ngữ cảnh gọi API"], ["source code", "mã nguồn"]],
   },
 }
